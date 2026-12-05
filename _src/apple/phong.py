@@ -186,3 +186,6 @@ def main():
         f.write_text(h.replace("</head>", tai, 1), encoding="utf-8")
     print("[phong] " + " ".join(f"P{k}:{dem[k]}" for k in sorted(dem))
           + f" | so phong cach moi trang: min {min(dung_het.values())}, tb {sum(dung_het.values()) / len(dung_het):.1f}")
+
+# Xem 3D kiểu Inventor trên trang máy (Claude 06/12/2026) — chạy sau cùng, chỉ chèn mục #xem-3d
+exec(compile((HERE / "may3d.py").read_text(encoding="utf-8"), str(HERE / "may3d.py"), "exec"))

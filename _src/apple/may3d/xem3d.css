@@ -1,0 +1,114 @@
+/* xem3d.css — khung xem 3D kiểu Inventor (Claude 06/12/2026). Luật OTL: không gradient, không bóng đổ, không kính mờ. */
+.x3d-sec .x3d-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:28px}
+.x3d-sec .x3d-head .lead{max-width:640px}
+.x3d{--x-bg:#161617;--x-line:#333336;--x-ink:#f5f5f7;--x-ink2:#a1a1a6;--x-on:#dc2626;--x-vp:#e4e5e8;
+  position:relative;border:1px solid var(--x-line);border-radius:18px;overflow:hidden;background:var(--x-bg);color:var(--x-ink);
+  font:400 14px/1.4 Inter,system-ui,sans-serif;outline:none}
+.x3d:focus-visible{outline:2px solid var(--x-on);outline-offset:3px}
+.x3d button,.x3d select{font:inherit;color:inherit}
+
+/* thanh công cụ */
+.x3d-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px 10px;border-bottom:1px solid var(--x-line)}
+.x3d-bar::-webkit-scrollbar{display:none}
+.x3d-bar .sep{flex:0 0 1px;align-self:stretch;margin:4px 6px;background:var(--x-line)}
+.x3d-b{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 11px;border:1px solid transparent;border-radius:9px;
+  background:none;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.x3d-b svg{width:18px;height:18px;flex:0 0 18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.x3d-b:hover{background:#26262a}
+.x3d-b:focus-visible{outline:2px solid var(--x-on);outline-offset:1px}
+.x3d-b[aria-pressed="true"]{background:var(--x-on);color:#fff}
+.x3d-sel{flex:0 0 auto;height:36px;padding:0 30px 0 11px;border:1px solid var(--x-line);border-radius:9px;background:#1f1f22;cursor:pointer;
+  appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a1a1a6' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center}
+.x3d-sel:focus-visible{outline:2px solid var(--x-on);outline-offset:1px}
+.x3d-lbl{flex:0 0 auto;color:var(--x-ink2);font-size:12px;margin:0 2px 0 6px}
+
+/* hàng phụ: mặt cắt, tách rời */
+.x3d-sub{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:9px 14px;border-bottom:1px solid var(--x-line);background:#1b1b1d}
+.x3d-sub[hidden]{display:none}
+.x3d-sub b{font-weight:600;font-size:13px}
+.x3d-seg{display:inline-flex;border:1px solid var(--x-line);border-radius:9px;overflow:hidden}
+.x3d-seg button{height:32px;min-width:40px;padding:0 10px;border:0;background:none;cursor:pointer}
+.x3d-seg button[aria-pressed="true"]{background:var(--x-on);color:#fff}
+.x3d-sub input[type=range]{flex:1 1 220px;max-width:420px;accent-color:var(--x-on);height:32px}
+
+/* thân: cây cụm + khung 3D */
+.x3d-body{display:grid;grid-template-columns:248px 1fr;height:min(76vh,760px);min-height:460px}
+.x3d-tree{border-right:1px solid var(--x-line);overflow:auto;padding:10px 0}
+.x3d-th{display:flex;align-items:center;justify-content:space-between;padding:2px 14px 10px}
+.x3d-th b{font-weight:600}
+.x3d-th button{border:0;background:none;color:#5cc4ff;cursor:pointer;font-size:13px;padding:4px 0}
+.x3d-tree ol{list-style:none;margin:0;padding:0}
+.x3d-tree li{display:grid;grid-template-columns:34px 1fr auto;align-items:center;min-height:38px;padding:0 8px 0 4px;opacity:.5}
+.x3d-tree li.ok{opacity:1}
+.x3d-tree li:hover{background:#202023}
+.x3d-tree li.sel{background:#3a1a1c}
+.x3d-tree li.sel .nm{color:#fff;font-weight:600}
+.x3d-tree li.off .nm{color:var(--x-ink2);text-decoration:line-through}
+.x3d-tree .eye,.x3d-tree .nm{border:0;background:none;cursor:pointer;text-align:left}
+.x3d-tree .eye{width:34px;height:34px;display:grid;place-items:center;border-radius:8px}
+.x3d-tree .eye svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6}
+.x3d-tree .eye[aria-pressed="false"]{color:var(--x-ink2)}
+.x3d-tree .eye[aria-pressed="false"] .o{display:none}
+.x3d-tree .eye[aria-pressed="true"] .x{display:none}
+.x3d-tree .nm{padding:8px 4px;font-size:13.5px;line-height:1.25}
+.x3d-tree .nm small{display:block;color:var(--x-ink2);font-size:11.5px;margin-top:2px}
+.x3d-tree .tc{color:var(--x-ink2);font-size:11px;font-variant-numeric:tabular-nums}
+.x3d-tree .eye:focus-visible,.x3d-tree .nm:focus-visible{outline:2px solid var(--x-on);outline-offset:-2px}
+
+.x3d-vp{position:relative;background:var(--x-vp);overflow:hidden;touch-action:none}
+.x3d-cv,.x3d-cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.x3d-vp.drag{cursor:grabbing}
+.x3d-vp.do .x3d-cv{cursor:crosshair}
+.x3d-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s}
+.x3d-ready .x3d-poster{opacity:0;pointer-events:none}
+.x3d-cube{position:absolute;top:10px;right:10px;width:104px;height:104px;z-index:3}
+.x3d-cube canvas{width:104px!important;height:104px!important}
+.x3d-cube .home{position:absolute;left:-30px;top:2px;width:28px;height:28px;border:0;border-radius:7px;background:#ffffffd9;color:#2c2e33;cursor:pointer;display:grid;place-items:center}
+.x3d-cube .home svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7}
+.x3d-loadbox{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(320px,70%);text-align:center;color:#2c2e33;z-index:2}
+.x3d-ready .x3d-loadbox{display:none}
+.x3d-prog{height:3px;background:#c9cacd;border-radius:2px;overflow:hidden;margin-top:8px}
+.x3d-prog i{display:block;height:100%;width:0;background:var(--x-on);transition:width .2s}
+.x3d-go{margin-top:10px;border:1px solid #2c2e33;border-radius:999px;background:none;padding:7px 16px;cursor:pointer;color:#2c2e33}
+.x3d-err .x3d-prog{display:none}
+.x3d-tip{position:absolute;left:0;top:0;z-index:4;pointer-events:none;background:#161617;color:#f5f5f7;font-size:12.5px;padding:5px 9px;border-radius:7px;white-space:nowrap}
+.x3d-dot{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--x-on);border:2px solid #fff;pointer-events:none;z-index:3}
+.x3d-len{position:absolute;left:0;top:0;z-index:3;pointer-events:none;background:var(--x-on);color:#fff;font-weight:600;font-size:13px;padding:4px 9px;border-radius:7px;
+  translate:-50% -140%;font-variant-numeric:tabular-nums}
+.x3d-meas{position:absolute;left:12px;top:12px;z-index:3;background:#161617;color:#f5f5f7;border-radius:10px;padding:9px 12px;max-width:min(320px,60%)}
+.x3d-meas b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.x3d-meas span{color:#a1a1a6;font-size:12.5px}
+.x3d-meas[hidden]{display:none}
+
+/* thanh trạng thái */
+.x3d-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;padding:9px 14px;border-top:1px solid var(--x-line);color:var(--x-ink2);font-size:12.5px}
+.x3d-status{font-variant-numeric:tabular-nums;color:var(--x-ink)}
+.x3d-help kbd{font:inherit;border:1px solid var(--x-line);border-radius:5px;padding:0 5px;color:var(--x-ink)}
+
+/* ảnh render Blender */
+.x3d-shots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.x3d-shots a{display:block;border-radius:14px;overflow:hidden;background:#e4e5e8;color:inherit;text-decoration:none}
+.x3d-shots img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s}
+.x3d-shots a:hover img{transform:scale(1.03)}
+.x3d-shots span{display:block;padding:9px 12px;font-size:13px;background:#161617;color:#f5f5f7}
+.x3d-note{margin-top:14px;color:var(--ink2,#a1a1a6);font-size:12.5px}
+
+.x3d:fullscreen{border-radius:0;display:flex;flex-direction:column}
+.x3d:fullscreen .x3d-body{flex:1;height:auto}
+
+@media (max-width:820px){
+  .x3d-b .t{display:none}
+  .x3d-b{padding:0 9px}
+  .x3d-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .x3d-body{grid-template-columns:1fr;height:min(72vh,620px);min-height:380px}
+  .x3d-tree{position:absolute;z-index:5;left:0;top:0;bottom:0;width:min(280px,82%);background:var(--x-bg);transform:translateX(-102%);transition:transform .25s}
+  .x3d.tree-on .x3d-tree{transform:none}
+  .x3d-body{position:relative}
+  .x3d-cube{width:84px;height:84px}
+  .x3d-cube canvas{width:84px!important;height:84px!important}
+  .x3d-help{display:none}
+  .x3d-shots{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:821px){.x3d-b[data-a="tree"]{display:none}}
+@media (prefers-reduced-motion:reduce){.x3d *{transition:none!important}}
