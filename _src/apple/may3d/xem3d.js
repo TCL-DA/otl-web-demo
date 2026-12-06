@@ -5,9 +5,73 @@
 // Script thường (defer), không phải module: three.js nạp bằng import() động qua import map khi khung 3D sắp hiện.
 (() => {
 const root = document.querySelector('.x3d');
-if (root) init(root);
+if (!root) return;
+// bảng màu dùng chung với Blender (mau_otl30.json): sơn ngoại quan + xi inox; ST = lựa chọn hiện tại
+const MAU = JSON.parse(root.dataset.mau || '{"son":[],"xi":[],"goc_anh":[]}');
+const ST = { son: MAU.son[0] && MAU.son[0].k, xi: MAU.xi[0] && MAU.xi[0].k, tuy: null, ap3d: null, chup: null };
+init(root);
+
+// ---------------------------------------------------------------- chọn màu + dải ảnh render bên dưới (chạy cả khi 3D chưa nạp)
+function mauUI(root) {
+  const sec = root.closest('section') || document;
+  const base = root.dataset.base;
+  const shots = [...sec.querySelectorAll('.x3d-shots a[data-goc]')];
+  const tenAnh = sec.querySelector('.x3d-shots-ten');
+  const tenOf = (ds, k) => (ds.find(x => x.k === k) || {}).ten || '';
+  const duong = (g, s, x, w) => `${base}bt/${g}__${s}__${x}_${w}.webp`;
+  function capNhatAnh() {
+    const xiT = tenOf(MAU.xi, ST.xi);
+    if (ST.tuy) {
+      if (!ST.chup) { if (tenAnh) tenAnh.textContent = 'Màu tự chọn: ảnh xem nhanh hiện sau khi mô hình 3D nạp xong.'; return; }
+      for (const a of shots) {
+        const url = ST.chup(a.dataset.goc);
+        a.querySelector('img').src = url;
+        a.href = url; a.download = `OTL-30_${a.dataset.goc}_${ST.tuy.slice(1)}_${ST.xi}.webp`; a.removeAttribute('target');
+      }
+      if (tenAnh) tenAnh.textContent = `Ảnh xem nhanh từ mô hình 3D · sơn tự chọn ${ST.tuy.toUpperCase()} · ${xiT}. Màu có sẵn trong bảng có ảnh render Blender.`;
+      return;
+    }
+    for (const a of shots) {
+      a.querySelector('img').src = duong(a.dataset.goc, ST.son, ST.xi, 800);
+      a.href = duong(a.dataset.goc, ST.son, ST.xi, 1920); a.removeAttribute('download'); a.target = '_blank';
+    }
+    if (tenAnh) tenAnh.textContent = `Ảnh render Blender (Cycles) · sơn ${tenOf(MAU.son, ST.son)} · ${xiT}`;
+  }
+  function napTruoc(nhom, k) {      // rê lên ô màu → tải sẵn 3 ảnh để bấm là hiện liền
+    for (const a of shots) {
+      const s = nhom === 'son' ? k : ST.son, x = nhom === 'xi' ? k : ST.xi;
+      new Image().src = duong(a.dataset.goc, s, x, 800);
+    }
+  }
+  function nhan(nhom, t) { const e = root.querySelector(`[data-ten-nhom="${nhom}"]`); if (e) e.textContent = t; }
+  root.querySelectorAll('.x3d-sw button[data-nhom]').forEach(b => {
+    b.addEventListener('pointerenter', () => napTruoc(b.dataset.nhom, b.dataset.k));
+    b.addEventListener('click', () => {
+      const nhom = b.dataset.nhom;
+      ST[nhom] = b.dataset.k;
+      if (nhom === 'son') { ST.tuy = null; root.querySelector('.x3d-tuy')?.classList.remove('on'); }
+      root.querySelectorAll(`.x3d-sw button[data-nhom="${nhom}"]`).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      nhan(nhom, tenOf(MAU[nhom], ST[nhom]));
+      ST.ap3d && ST.ap3d(ST);
+      capNhatAnh();
+    });
+  });
+  const tuy = root.querySelector('.x3d-tuy input');
+  let hen = 0;
+  tuy?.addEventListener('input', () => {
+    ST.tuy = tuy.value;
+    root.querySelectorAll('.x3d-sw button[data-nhom="son"]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    root.querySelector('.x3d-tuy').classList.add('on');
+    nhan('son', 'Tự chọn ' + tuy.value.toUpperCase());
+    ST.ap3d && ST.ap3d(ST);
+    clearTimeout(hen); hen = setTimeout(capNhatAnh, 450);       // chụp lại ảnh khi ngừng kéo màu
+  });
+  ST.capNhatAnh = capNhatAnh;
+  capNhatAnh();
+}
 
 function init(root) {
+  mauUI(root);
   if (location.protocol === 'file:') {      // mở file trực tiếp: trình duyệt chặn fetch mô hình → giữ ảnh render
     const m = root.querySelector('.x3d-msg');
     if (m) m.textContent = 'Mở trang qua web (http) để xoay mô hình 3D.';
@@ -46,10 +110,13 @@ const NHAN_MAT = ['PHẢI', 'TRÁI', 'TRÊN', 'DƯỚI', 'TRƯỚC', 'SAU'];   /
 const MAU_CAT = 'vec3(0.80,0.15,0.13)';
 
 async function boot(root) {
-  const [T, { OrbitControls }, { GLTFLoader }, { MeshoptDecoder }, { RoomEnvironment }, BVH] = await Promise.all([
+  const [T, { OrbitControls }, { GLTFLoader }, { MeshoptDecoder }, { RoomEnvironment }, BVH,
+    { EffectComposer }, { RenderPass }, { GTAOPass }, { OutputPass }] = await Promise.all([
     import('three'), import('three/addons/controls/OrbitControls.js'), import('three/addons/loaders/GLTFLoader.js'),
     import('three/addons/libs/meshopt_decoder.module.js'), import('three/addons/environments/RoomEnvironment.js'),
-    import('three-mesh-bvh')]);
+    import('three-mesh-bvh'),
+    import('three/addons/postprocessing/EffectComposer.js'), import('three/addons/postprocessing/RenderPass.js'),
+    import('three/addons/postprocessing/GTAOPass.js'), import('three/addons/postprocessing/OutputPass.js')]);
   T.Mesh.prototype.raycast = BVH.acceleratedRaycast;
   T.BufferGeometry.prototype.computeBoundsTree = BVH.computeBoundsTree;
 
@@ -65,20 +132,23 @@ async function boot(root) {
   const R = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   R.outputColorSpace = T.SRGBColorSpace;
-  R.toneMapping = T.AgXToneMapping;          // cùng AgX với ảnh render Cycles
-  R.toneMappingExposure = 1.05;
+  R.toneMapping = T.NeutralToneMapping;      // = "Khronos PBR Neutral" của ảnh Cycles: giữ đúng màu sơn / xi
+  R.toneMappingExposure = 0.9;
   R.shadowMap.enabled = true;
   R.shadowMap.type = T.PCFSoftShadowMap;
   R.shadowMap.autoUpdate = false;
   cv.appendChild(R.domElement);
+  R.domElement.addEventListener('mousedown', e => { if (e.button === 1) e.preventDefault(); });   // chặn cuộn tự động của Windows
   R.domElement.setAttribute('aria-label', root.dataset.name + ' — mô hình 3D');
   R.domElement.setAttribute('role', 'img');
 
   const S = new T.Scene();
   S.background = new T.Color(0xe4e5e8);
   const pm = new T.PMREMGenerator(R);
-  S.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-  S.environmentIntensity = 0.85;
+  // Phòng studio ảo = đúng 4 đèn khổ lớn của cảnh Cycles (web3d_3: Key, Rim, Top, Fill) trên nền xám.
+  // Kim loại / xi phản chiếu các tấm sáng này như ảnh Blender (HDRI studio.exr phần lớn tối → inox ra đen).
+  S.environment = pm.fromScene(phongStudio(T), 0.01).texture;
+  S.environmentIntensity = 1.0;
   S.add(new T.HemisphereLight(0xffffff, 0x9a9da3, 0.55));
   const sun = new T.DirectionalLight(0xffffff, 1.5);
   sun.castShadow = true;
@@ -109,6 +179,8 @@ async function boot(root) {
     k.minDistance = 0.15;
     k.maxDistance = 40;
     k.autoRotateSpeed = 0.9;
+    // như Blender: chuột giữa = xoay, Shift + chuột giữa = dời (OrbitControls: ROTATE + Shift → PAN); trái xoay, phải dời
+    k.mouseButtons = { LEFT: T.MOUSE.ROTATE, MIDDLE: T.MOUSE.ROTATE, RIGHT: T.MOUSE.PAN };
     if (target) k.target.copy(target);
     k.addEventListener('change', req);
     k.addEventListener('start', () => { stopTween(); vp.classList.add('drag'); });
@@ -130,9 +202,22 @@ async function boot(root) {
   }
   new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen) req(); }).observe(vp);
 
+  // hậu kỳ cho kiểu "Thực tế": đổ bóng khe kẽ GTAO + khử răng cưa MSAA 4× (tắt trên điện thoại cho mượt)
+  const coAO = !matchMedia('(pointer:coarse)').matches;
+  const rt = new T.WebGLRenderTarget(1, 1, { type: T.HalfFloatType, samples: 4 });
+  const comp = new EffectComposer(R, rt);
+  const rp = new RenderPass(S, persp);
+  const ao = new GTAOPass(S, persp, 1, 1);
+  ao.updateGtaoMaterial({ radius: 0.22, distanceExponent: 1.4, thickness: 1.2, scale: 1, samples: 16 });
+  ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
+  ao.blendIntensity = 0.85;
+  comp.addPass(rp); comp.addPass(ao); comp.addPass(new OutputPass());
+
   function size() {
     const w = Math.max(cv.clientWidth, 1), h = Math.max(cv.clientHeight, 1);
     R.setSize(w, h, false);
+    comp.setPixelRatio(R.getPixelRatio());
+    comp.setSize(w, h);
     persp.aspect = w / h;
     persp.updateProjectionMatrix();
     setOrthoFrustum();
@@ -301,7 +386,8 @@ async function boot(root) {
   VS.add(vcHover);
 
   function draw() {
-    R.render(S, cam);
+    if (coAO && kieu === 'real' && cam === persp) comp.render();     // GTAO chỉ dựng cho camera phối cảnh
+    else R.render(S, cam);
     const d = dirNow();
     VC.position.copy(d).multiplyScalar(4);
     VC.up.copy(cam.up);
@@ -386,18 +472,57 @@ async function boot(root) {
     R.shadowMap.needsUpdate = true;
     req();
   }
-  // màu vỏ: chỉ vật liệu sơn vỏ "OTL_SonVo" (đặt tên trong .blend nguồn màu) — inox, gang, tủ điện giữ nguyên
-  function mauVo(v) {
-    const tgt = { black: null, white: new T.Color().setRGB(0.80, 0.80, 0.78), grey: new T.Color().setRGB(0.20, 0.21, 0.22) }[v];
+  // màu sơn ngoại quan (OTL_SonVo / SonTu / Gang) + màu xi (OTL_Inox) — cùng bảng mau_otl30.json với Blender
+  const LA_SON = /^OTL_(SonVo|SonTu|Gang)/, LA_XI = /^OTL_Inox/, XI_ENV = 1.15;
+  function apMau(st) {
+    const son = MAU.son.find(s => s.k === st.son), xi = MAU.xi.find(x => x.k === st.xi);
+    const daLam = new Set();
     for (const m of meshes) {
-      const m0 = m.userData.mat0, c0 = m0.userData.c0;
-      if (!m0.name.startsWith('OTL_SonVo')) continue;
-      m0.color.copy(tgt || c0);
+      const m0 = m.userData.mat0;
+      if (daLam.has(m0)) continue;
+      daLam.add(m0);
+      if (LA_SON.test(m0.name)) {
+        if (st.tuy) m0.color.set(st.tuy);                 // hex sRGB → three tự đổi sang tuyến tính (như Blender)
+        else if (!son || son.goc) m0.color.copy(m0.userData.c0);
+        else m0.color.set(son.hex);
+      } else if (LA_XI.test(m0.name) && xi) {
+        m0.color.setRGB(xi.c[0], xi.c[1], xi.c[2]);      // hệ số phản xạ kim loại thật, tuyến tính
+        m0.roughness = xi.r;
+        m0.envMapIntensity = XI_ENV;                      // bù đèn khổ lớn mà Cycles phản chiếu được, three thì không
+      } else continue;
       const c = cache.get(m0);
-      if (c) for (const k in c) c[k].color.copy(m0.color);
+      if (c) for (const k in c) { c[k].color.copy(m0.color); c[k].roughness = m0.roughness; c[k].envMapIntensity = m0.envMapIntensity; }
     }
+    R.shadowMap.needsUpdate = true;
     req();
   }
+  ST.ap3d = apMau;
+
+  // ảnh "xem nhanh" cho màu tự chọn (chưa có ảnh Blender): chụp từ khung 3D theo đúng 3 góc camera của Cycles
+  function chupGoc(goc) {
+    const tmp = new T.PerspectiveCamera(32, 16 / 9, 0.01, 200);
+    const all = new T.Box3();
+    G.forEach(x => x && all.expandByObject(x.g));
+    let tam = all.getCenter(new T.Vector3()), r = all.getSize(new T.Vector3()).length() / 2;
+    let dir, fov = 32, them = 0.78;                        // hướng Blender (x, y, z) → three (x, z, −y)
+    if (goc === 'truoc') { dir = new T.Vector3(0.22, 0.14, 1); fov = 24; them = 0.74; }
+    else if (goc === 'sau-trai') dir = new T.Vector3(-1, 0.5, -1);
+    else {
+      const b = new T.Box3().setFromObject(G[3].g);
+      tam = b.getCenter(new T.Vector3()); r = b.getSize(new T.Vector3()).length() / 2 * 1.05;
+      dir = new T.Vector3(0.5, 0.3, 1); fov = 30; them = 0.9;
+    }
+    const fv = T.MathUtils.degToRad(fov) / 2, fh = Math.atan(Math.tan(fv) * 16 / 9);
+    tmp.fov = fov; tmp.updateProjectionMatrix();
+    tmp.position.copy(tam).add(dir.normalize().multiplyScalar(Math.max(r / Math.sin(fv), r / Math.sin(fh)) * them));
+    tmp.lookAt(tam);
+    R.setSize(1280, 720, false);
+    R.render(S, tmp);
+    const url = R.domElement.toDataURL('image/webp', 0.9);
+    size(); draw();
+    return url;
+  }
+  ST.chup = chupGoc;
 
   // ---------------------------------------------------------------- cây cụm
   const lis = $$('.x3d-tree li');
@@ -634,7 +759,6 @@ async function boot(root) {
     }
   });
   $('.x3d-style').addEventListener('change', ev => { kieu = ev.target.value; ap(); });
-  $('.x3d-color')?.addEventListener('change', ev => mauVo(ev.target.value));
   // nút Trực giao: aria-pressed = đang trực giao
   root.addEventListener('keydown', ev => {
     if (ev.target.closest('input,select')) return;
@@ -677,13 +801,39 @@ async function boot(root) {
   const loi = kq.filter(k => k.status === 'rejected');
   if (loi.length === DS.length) throw loi[0].reason;
   root.classList.add('x3d-ready');
+  apMau(ST);                                   // áp màu khách đã chọn trong lúc mô hình đang tải
+  if (ST.tuy) ST.capNhatAnh();
   dat(bound(G.filter(Boolean)).clone());      // đèn, bóng, khung trực giao theo CẢ máy (lần đầu chỉ có cụm đến trước)
   fitAll(false, true);
   R.shadowMap.needsUpdate = true;
   msg.textContent = '';
   stt.textContent = loi.length ? `Thiếu ${loi.length} cụm do lỗi mạng — tải lại trang để xem đủ.`
     : `${G.filter(Boolean).length} cụm · ${fmt(G.reduce((a, x) => a + (x ? x.tris : 0), 0))} tam giác`;
-  window.__x3d = { G, cam: () => cam, ctl: () => ctl, M, draw, flyTo, T, mauVo, setStyle: v => { kieu = v; ap(); }, cuaTu, batCat, batTach, batDo, tachSl, catSl, datCat, tachRoi, chonCum };
+  window.__x3d = { S, R, G, cam: () => cam, ctl: () => ctl, M, draw, flyTo, T, apMau, ST, setStyle: v => { kieu = v; ap(); }, cuaTu, batCat, batTach, batDo, tachSl, catSl, datCat, tachRoi, chonCum };
+}
+
+function phongStudio(T) {
+  const sc = new T.Scene();
+  const vo = new T.Mesh(new T.SphereGeometry(30, 48, 24), new T.MeshBasicMaterial({ side: T.BackSide, vertexColors: true }));
+  const pos = vo.geometry.attributes.position, mau = [];
+  for (let i = 0; i < pos.count; i++) {                  // trên xám sáng, dưới (sàn) xám tối như sàn Blender
+    const y = pos.getY(i) / 30, v = y > 0 ? 0.42 + 0.12 * y : 0.2 + 0.22 * (1 + y);
+    mau.push(v, v, v * 1.02);
+  }
+  vo.geometry.setAttribute('color', new T.Float32BufferAttribute(mau, 3));
+  sc.add(vo);
+  // hướng Blender (x, y, z) → three (x, z, −y); khoảng cách ~ R máy × 2,2; độ sáng tương đối theo năng lượng đèn
+  const den = (bx, by, bz, w, h, sang, c = [1, 1, 1]) => {
+    const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c[0] * sang, c[1] * sang, c[2] * sang), side: T.DoubleSide }));
+    m.position.set(bx, bz, -by).multiplyScalar(2.2);
+    m.lookAt(0, 0, 0);
+    sc.add(m);
+  };
+  den(2.4, -3.2, 3.2, 5.6, 3.4, 14, [1, 0.97, 0.93]);     // Key
+  den(-1.0, 3.6, 3.4, 6.4, 2.6, 11);                       // Rim
+  den(0, 0, 4.4, 8.6, 8.6, 4);                             // Top
+  den(-3.6, -2.2, 1.4, 7.2, 5.2, 3, [0.92, 0.96, 1]);      // Fill
+  return sc;
 }
 
 function nhanMat(T, t) {

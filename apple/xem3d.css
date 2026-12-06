@@ -33,6 +33,26 @@
 .x3d-seg button[aria-pressed="true"]{background:var(--x-on);color:#fff}
 .x3d-sub input[type=range]{flex:1 1 220px;max-width:420px;accent-color:var(--x-on);height:32px}
 
+/* hàng chọn màu: sơn ngoại quan + xi inox */
+.x3d-mau{gap:10px 28px}
+.x3d-nhom{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.x3d-nhom b{font-weight:600;font-size:13px;min-width:78px}
+.x3d-sw{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.x3d-sw button{width:34px;height:34px;padding:3px;border:2px solid transparent;border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center}
+.x3d-sw button i{display:block;width:24px;height:24px;border-radius:50%;border:1px solid #ffffff38}
+.x3d-sw button:hover{border-color:#55575c}
+.x3d-sw button[aria-pressed="true"]{border-color:var(--x-on)}
+.x3d-sw button:focus-visible{outline:2px solid var(--x-on);outline-offset:1px}
+.x3d-tuy{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px 0 4px;border:2px solid transparent;border-radius:999px;cursor:pointer;color:var(--x-ink2);font-size:12.5px}
+.x3d-tuy:hover{border-color:#55575c}
+.x3d-tuy.on{border-color:var(--x-on);color:var(--x-ink)}
+.x3d-tuy input{width:26px;height:26px;padding:0;border:1px solid #ffffff38;border-radius:50%;background:none;cursor:pointer;overflow:hidden}
+.x3d-tuy input::-webkit-color-swatch-wrapper{padding:0}
+.x3d-tuy input::-webkit-color-swatch{border:0;border-radius:50%}
+.x3d-tuy input::-moz-color-swatch{border:0;border-radius:50%}
+.x3d-ten{font-size:12.5px;color:var(--x-ink2);min-width:96px}
+.x3d-shots-ten{margin-top:10px;font-size:13px;color:var(--ink2,#a1a1a6)}
+
 /* thân: cây cụm + khung 3D */
 .x3d-body{display:grid;grid-template-columns:1fr;height:min(76vh,760px);min-height:460px}
 .x3d-tree{border-right:1px solid var(--x-line);overflow:auto;padding:10px 0}

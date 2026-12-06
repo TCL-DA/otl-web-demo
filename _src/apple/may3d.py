@@ -27,6 +27,11 @@ MAY3D = {
     ),
 }
 
+# 06/12 Thành: "chọn được màu sơn cho các bộ phận ngoại quan, và chọn được màu xi cho các bộ phận inox",
+# "chọn màu sơn là ở dưới có hình render luôn", "màu y như thật" → bảng màu DÙNG CHUNG với Blender (web3d_5):
+# may3d/mau_otl30.json — sơn hex sRGB; xi = hệ số phản xạ kim loại thật (tuyến tính) + độ nhám.
+MAU = _json.loads((HERE / "may3d" / "mau_otl30.json").read_text(encoding="utf-8"))
+
 _IC = {
     "home": '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
     "fit": '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1"/>',
@@ -55,11 +60,26 @@ def _muc_3d(cfg, kich_thuoc):
     E_ = _html.escape
     ds = [dict(f=f, n=n, bytes=kich_thuoc[f], **({"door": 1} if f.startswith("13") else {})) for f, n, _ in cfg["cum"]]
     tong = sum(kich_thuoc.values()) / 1e6
-    # 06/12 Thành: "chỉ đơn giản là render xem màu máy" → bỏ cây mô hình, nút mở tủ, ô đổi màu (máy: sơn đen + inox)
+    # 06/12 Thành: "chỉ đơn giản là render xem màu máy" → bỏ cây mô hình, nút mở tủ
     p = cfg["thu_muc"]
+
+    def o_mau(nhom, ds_mau, tieu_de, tuy=""):
+        nut = "".join(f'<button type="button" data-nhom="{nhom}" data-k="{m["k"]}" aria-pressed="{str(i == 0).lower()}" '
+                      f'title="{E_(m["ten"])}" aria-label="{tieu_de}: {E_(m["ten"])}"><i style="background:{m.get("hex") or m["mau"]}"></i></button>'
+                      for i, m in enumerate(ds_mau))
+        return (f'<div class="x3d-nhom"><b>{tieu_de}</b><span class="x3d-sw" role="group" aria-label="{tieu_de}">{nut}{tuy}</span>'
+                f'<span class="x3d-ten" data-ten-nhom="{nhom}" aria-live="polite">{E_(ds_mau[0]["ten"])}</span></div>')
+
+    tuy = ('<label class="x3d-tuy" title="Tự chọn màu sơn bất kỳ"><input type="color" value="#1d1e20" '
+           'aria-label="Tự chọn màu sơn"><span>Tự chọn</span></label>')
+    mau = o_mau("son", MAU["son"], "Màu sơn", tuy) + o_mau("xi", MAU["xi"], "Màu xi inox")
+    s0, x0 = MAU["son"][0]["k"], MAU["xi"][0]["k"]
     shots = "".join(
-        f'<a href="{p}{k}_2560.webp" target="_blank" rel="noopener"><img src="{p}{k}_800.webp" alt="{E_(cfg["ten"])}, {E_(c).lower()} — ảnh dựng 3D" '
-        f'width="800" height="450" loading="lazy" decoding="async"><span>{E_(c)}</span></a>' for k, c in cfg["shots"])
+        f'<a href="{p}bt/{k}__{s0}__{x0}_1920.webp" target="_blank" rel="noopener" data-goc="{k}"><img src="{p}bt/{k}__{s0}__{x0}_800.webp" '
+        f'alt="{E_(cfg["ten"])}, {E_(c).lower()} — ảnh render Blender" width="800" height="450" loading="lazy" decoding="async">'
+        f'<span>{E_(c)}</span></a>' for k, c in MAU["goc_anh"])
+    mau_js = {"son": [{k: m[k] for k in ("k", "hex", "ten", "goc") if k in m} for m in MAU["son"]],
+              "xi": [{k: m[k] for k in ("k", "ten", "c", "r")} for m in MAU["xi"]], "goc_anh": [g for g, _ in MAU["goc_anh"]]}
     bar = "".join([
         _nut("home", "Trang chủ", "Về góc nhìn ban đầu (H)"),
         _nut("fit", "Vừa khung", "Thu phóng vừa khung (F)"),
@@ -80,8 +100,9 @@ def _muc_3d(cfg, kich_thuoc):
     return f'''<section class="sec dk bg-c x3d-sec" id="xem-3d"><div class="wrap">
 <div class="x3d-head"><div><p class="eyebrow">Mô hình 3D tương tác</p><h2 class="h-l">Xem {E_(cfg["ten"])} như trên bàn kỹ sư.</h2></div>
 <p class="lead">Xoay, phóng to để xem máy từ mọi phía — thân sơn đen nhám, trống và khay làm nguội inox. Mô hình dựng từ bản thiết kế cơ khí, vật liệu và ánh sáng dựng trong Blender.</p></div>
-<div class="x3d" tabindex="0" aria-label="Trình xem 3D {E_(cfg["ten"])}" data-name="{E_(cfg["ten"])}" data-base="{p}" data-files='{E_(_json.dumps(ds, ensure_ascii=False))}'>
+<div class="x3d" tabindex="0" aria-label="Trình xem 3D {E_(cfg["ten"])}" data-name="{E_(cfg["ten"])}" data-base="{p}" data-files='{E_(_json.dumps(ds, ensure_ascii=False))}' data-mau='{E_(_json.dumps(mau_js, ensure_ascii=False))}'>
 <div class="x3d-bar" role="toolbar" aria-label="Công cụ xem 3D">{bar}</div>
+<div class="x3d-sub x3d-mau">{mau}</div>
 <div class="x3d-sub x3d-cut" hidden><b>Mặt cắt</b><span class="x3d-seg" role="group" aria-label="Trục cắt">
 <button type="button" data-ax="x" aria-pressed="true">X</button><button type="button" data-ax="y" aria-pressed="false">Y</button><button type="button" data-ax="z" aria-pressed="false">Z</button></span>
 <input type="range" min="0" max="1000" value="500" aria-label="Vị trí mặt cắt"><button type="button" class="x3d-b" data-a="flip">Đảo phía</button></div>
@@ -93,9 +114,10 @@ def _muc_3d(cfg, kich_thuoc):
 <div class="x3d-loadbox"><p class="x3d-msg">Mô hình 3D · {tong:.1f} MB</p><div class="x3d-prog"><i></i></div><button type="button" class="x3d-go">Tải mô hình 3D</button></div>
 <div class="x3d-tip" hidden></div><div class="x3d-meas" hidden></div></div>
 </div>
-<div class="x3d-foot"><span class="x3d-status" aria-live="polite"></span><span class="x3d-help">Kéo trái: xoay · kéo phải: dời · cuộn: phóng to · nhấp đúp: lấy tâm xoay · <kbd>F</kbd> vừa khung · <kbd>H</kbd> trang chủ · <kbd>M</kbd> đo</span></div>
+<div class="x3d-foot"><span class="x3d-status" aria-live="polite"></span><span class="x3d-help">Kéo trái / chuột giữa: xoay · <kbd>Shift</kbd> + chuột giữa / kéo phải: dời · cuộn: phóng to · nhấp đúp: lấy tâm xoay · <kbd>F</kbd> vừa khung · <kbd>H</kbd> trang chủ · <kbd>M</kbd> đo</span></div>
 </div>
 <div class="x3d-shots">{shots}</div>
+<p class="x3d-shots-ten" aria-live="polite"></p>
 <p class="x3d-note">Mô hình và ảnh dựng minh hoạ {E_(cfg["ten"])} bản một tủ điện; cấu hình, màu sơn và kích thước thực tế theo hợp đồng.</p>
 </div></section>'''
 

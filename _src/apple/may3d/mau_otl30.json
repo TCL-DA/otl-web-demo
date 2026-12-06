@@ -1,0 +1,25 @@
+{
+  "_ghi_chu": "Bang mau dung chung: web (may3d.py, xem3d.js) + Blender (web3d_5_render_bien_the.py). son.hex = sRGB; son.goc = giu mau dung trong Blender. xi.c = mau tuyen tinh, xi.r = do nham.",
+  "son": [
+    {"k": "den", "hex": "#1d1e20", "ten": "Đen nhám", "goc": true},
+    {"k": "trang", "hex": "#e9e8e3", "ten": "Trắng sứ"},
+    {"k": "xam", "hex": "#6b6e73", "ten": "Xám graphite"},
+    {"k": "do", "hex": "#a51e22", "ten": "Đỏ OTL"},
+    {"k": "navy", "hex": "#1e2d4a", "ten": "Xanh navy"},
+    {"k": "reu", "hex": "#3c4a3a", "ten": "Xanh rêu"},
+    {"k": "kem", "hex": "#d8ccb2", "ten": "Kem"},
+    {"k": "nau", "hex": "#4a3226", "ten": "Nâu cà phê"}
+  ],
+  "_xi_nguon": "c = he so phan xa F0 tuyen tinh cua kim loai THAT (bang PBR physicallybased.info / Hoffman): vang (1.000,0.766,0.336), dong thau (0.887,0.789,0.434), dong do (0.955,0.638,0.538), crom (0.550,0.556,0.554); inox ~ crom+niken+sat; vang hong = hop kim Au-Cu (uoc luong giua vang va dong do); xi den = PVD/crom den.",
+  "xi": [
+    {"k": "bong", "mau": "#c4c3c0", "ten": "Inox bóng", "c": [0.63, 0.62, 0.6], "r": 0.14},
+    {"k": "xuoc", "mau": "#a8a7a4", "ten": "Inox xước", "c": [0.63, 0.62, 0.6], "r": 0.34},
+    {"k": "crom", "mau": "#c3c5c4", "ten": "Xi crôm", "c": [0.55, 0.556, 0.554], "r": 0.05},
+    {"k": "vang", "mau": "#ffe29e", "ten": "Xi vàng", "c": [1.0, 0.766, 0.336], "r": 0.12},
+    {"k": "vangdong", "mau": "#f2e4ad", "ten": "Xi vàng đồng", "c": [0.887, 0.789, 0.434], "r": 0.16},
+    {"k": "dongdo", "mau": "#fad0c0", "ten": "Xi đồng đỏ", "c": [0.955, 0.638, 0.538], "r": 0.16},
+    {"k": "hong", "mau": "#f9d6b6", "ten": "Xi vàng hồng", "c": [0.975, 0.68, 0.47], "r": 0.14},
+    {"k": "den", "mau": "#3a3b3e", "ten": "Xi đen bóng", "c": [0.045, 0.045, 0.05], "r": 0.12}
+  ],
+  "goc_anh": [["truoc", "Mặt trước"], ["sau-trai", "Phía sau, bên trái"], ["chi-tiet", "Mặt gang và cửa xả"]]
+}
