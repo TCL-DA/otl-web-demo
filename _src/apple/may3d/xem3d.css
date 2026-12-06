@@ -15,6 +15,7 @@
   background:none;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
 .x3d-b svg{width:18px;height:18px;flex:0 0 18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .x3d-b:hover{background:#26262a}
+.x3d-b[data-a="shot"] .t,.x3d-b[data-a="full"] .t{display:none}   /* gọn 1 hàng ở 1440 px; tên nằm ở title */
 .x3d-b:focus-visible{outline:2px solid var(--x-on);outline-offset:1px}
 .x3d-b[aria-pressed="true"]{background:var(--x-on);color:#fff}
 .x3d-sel{flex:0 0 auto;height:36px;padding:0 30px 0 11px;border:1px solid var(--x-line);border-radius:9px;background:#1f1f22;cursor:pointer;
@@ -33,7 +34,7 @@
 .x3d-sub input[type=range]{flex:1 1 220px;max-width:420px;accent-color:var(--x-on);height:32px}
 
 /* thân: cây cụm + khung 3D */
-.x3d-body{display:grid;grid-template-columns:248px 1fr;height:min(76vh,760px);min-height:460px}
+.x3d-body{display:grid;grid-template-columns:1fr;height:min(76vh,760px);min-height:460px}
 .x3d-tree{border-right:1px solid var(--x-line);overflow:auto;padding:10px 0}
 .x3d-th{display:flex;align-items:center;justify-content:space-between;padding:2px 14px 10px}
 .x3d-th b{font-weight:600}
@@ -87,7 +88,7 @@
 .x3d-help kbd{font:inherit;border:1px solid var(--x-line);border-radius:5px;padding:0 5px;color:var(--x-ink)}
 
 /* ảnh render Blender */
-.x3d-shots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.x3d-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
 .x3d-shots a{display:block;border-radius:14px;overflow:hidden;background:#e4e5e8;color:inherit;text-decoration:none}
 .x3d-shots img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s}
 .x3d-shots a:hover img{transform:scale(1.03)}
@@ -108,7 +109,7 @@
   .x3d-cube{width:84px;height:84px}
   .x3d-cube canvas{width:84px!important;height:84px!important}
   .x3d-help{display:none}
-  .x3d-shots{grid-template-columns:repeat(2,1fr)}
+  .x3d-shots{grid-template-columns:1fr}
 }
 @media (min-width:821px){.x3d-b[data-a="tree"]{display:none}}
 @media (prefers-reduced-motion:reduce){.x3d *{transition:none!important}}

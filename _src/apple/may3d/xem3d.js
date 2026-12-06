@@ -431,7 +431,7 @@ async function boot(root) {
     G.forEach((x, k) => x && hien(k, k === i));
     chonCum(i, true);
   }
-  $('[data-a="all"]').addEventListener('click', () => { G.forEach((x, k) => x && hien(k, true)); chonCum(-1); fitAll(); });
+  $('[data-a="all"]')?.addEventListener('click', () => { G.forEach((x, k) => x && hien(k, true)); chonCum(-1); fitAll(); });
 
   // ---------------------------------------------------------------- chọn / rê trên khung 3D
   function trung(ev) {
@@ -449,9 +449,9 @@ async function boot(root) {
     const tap = Math.hypot(ev.clientX - down.x, ev.clientY - down.y) < 6 && performance.now() - down.t < 500;
     down = null;
     if (!tap) return;
+    if (!doMode) return;      // 06/12: không tô màu cụm khi bấm — khung 3D để xem đúng màu máy
     const h = trung(ev);
-    if (doMode) { if (h) diemDo(h.point); return; }
-    chonCum(h ? h.object.userData.gi : -1);
+    if (h) diemDo(h.point);
   });
   R.domElement.addEventListener('dblclick', ev => {          // như Inventor: nhấp đúp lấy điểm làm tâm xoay
     const h = trung(ev);
@@ -459,6 +459,7 @@ async function boot(root) {
     flyTo(h.point, dirNow(), cam.position.distanceTo(ctl.target) * 0.55 * Math.sin(T.MathUtils.degToRad(persp.fov / 2)) * 2);
   });
   R.domElement.addEventListener('pointermove', ev => {
+    if (!root.querySelector('.x3d-tree')) return;    // không có cây cụm → không rê tô màu / chú thích tên
     if (ev.pointerType !== 'mouse' || ev.buttons) return;
     moveQ = ev;
     if (moveQ.__q) return;
@@ -633,7 +634,7 @@ async function boot(root) {
     }
   });
   $('.x3d-style').addEventListener('change', ev => { kieu = ev.target.value; ap(); });
-  $('.x3d-color').addEventListener('change', ev => mauVo(ev.target.value));
+  $('.x3d-color')?.addEventListener('change', ev => mauVo(ev.target.value));
   // nút Trực giao: aria-pressed = đang trực giao
   root.addEventListener('keydown', ev => {
     if (ev.target.closest('input,select')) return;
