@@ -60,6 +60,46 @@ Rà tương phản riêng: `python -u -X utf8 _src/apple/kiem.py --contrast` (20
 chữ thường 4,5:1, chữ lớn 3:1). Đây là kiểm tra tự động theo màu nền gần nhất, không thay thế
 kiểm tra thủ công chữ trên ảnh hoặc đánh giá khả năng tiếp cận đầy đủ.
 
+### Cập nhật 06–07/12/2026: xem 3D OTL-30, 6 thứ tiếng, bảo vệ nội dung, chấm điểm
+
+**Chuỗi dựng** (mỗi bước `exec` ở cuối bước trước; không sửa `build.py`/`site.css`):
+`build.py` → `goc.py` (+18 trang nội dung gốc) → `phong.py` (8 phong cách) → `may3d.py` (khung xem 3D) →
+`chuan.py` (bảo vệ, SEO, WebP, tải ảnh) → `dich.py` (5 bản dịch). Dựng lại: `cd _src/apple; python -X utf8 build.py`.
+
+**Xem 3D OTL-30** (`#xem-3d` trên trang `otl-30.html`): three.js 0.170 + meshopt, 15 cụm `apple/3d/otl30/*.bin`
+(GLB xáo byte, giải trong bộ nhớ). Có 591 ốc, nắp, thiết bị cửa tủ và 15 kg cà phê rang trên khay (nút **Cà phê** bật/tắt).
+Chọn 168 màu sơn tĩnh điện + xi inox; dải ảnh render Cycles ghép theo lớp nên đổi màu nào cũng có ảnh.
+Mô hình và ảnh render dựng ngoài repo bằng các script `web3d_*.py` trong thư mục 3D OTL-30 của `112_Quanly\121_Inventor_3D`.
+
+Điều khiển chuột (giống Inventor/EPLAN):
+
+| Thao tác | Tác dụng |
+|---|---|
+| Kéo chuột trái | xoay |
+| Giữ chuột giữa kéo / kéo chuột phải | dời |
+| Shift + chuột giữa | xoay |
+| Lăn chuột | phóng to quanh con trỏ |
+| Nhấp đúp trái | lấy điểm làm tâm xoay |
+| Nhấp đúp chuột giữa / phím F | vừa khung |
+| Phím H | góc nhìn ban đầu |
+
+Cảm ứng: bấm "Chạm để xoay 3D" rồi 1 ngón xoay, 2 ngón dời + phóng to.
+
+**6 thứ tiếng** (vi, en, fr, pt, es, ar; tiếng Ả Rập viết phải sang trái): `dich.py` gom chuỗi vào `i18n/chuoi_vi.json`
+và dựng `apple/<lang>/`. Dịch máy chạy trên máy bằng `dich_may.py` (NLLB-200 3.3B, CTranslate2 GPU, bảng thuật ngữ
+máy rang), không gửi nội dung ra ngoài. Kết quả ghi vào `i18n/<lang>.json`. Menu, nút và nhãn dịch tay trong
+`i18n/sua_tay.json`, bản dịch tay thắng dịch máy. Chuỗi mới: chạy `python -X utf8 dich_may.py` rồi dựng lại.
+Văn phong dịch máy cần người bản xứ đọc lại trước khi dùng chính thức.
+
+**Bảo vệ nội dung** (`chuan.py`): chặn chọn chữ, kéo ảnh, chuột phải, phím chép/lưu/in/xem nguồn; trang mờ khi rời
+cửa sổ; màn đen khi in hoặc PrintScreen; `robots.txt` chặn 35 bot AI; file 3D xáo byte. Không có cách nào chặn được
+100 % (chụp bằng điện thoại, công cụ chụp ngoài).
+
+**Chấm điểm** (Playwright, chạy trong `_src/apple`):
+- `python -X utf8 cham200.py [trang…]`: 208 tiêu chí (nội dung, SEO, hiệu năng, truy cập, chữ…), ghi `cham200_ket_qua.json`.
+- `python -X utf8 cham_sangtoi.py [trang…]`: 217 tiêu chí cho giao diện sáng và tối.
+- Tên trang: `otl-30`, `en/otl-30`, `ar/index`… Bỏ trống thì chấm cả 38 trang tiếng Việt.
+
 ## 1–5 · Bản một trang (22–23/10/2026)
 
 Mỗi bản là một trang chủ demo dựng theo một phong cách thiết kế (thư viện [Refero Styles](https://styles.refero.design/)).
