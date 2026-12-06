@@ -105,7 +105,7 @@ def _muc_3d(cfg, kich_thuoc):
 <div class="x3d-loadbox"><p class="x3d-msg">Mô hình 3D · {tong:.1f} MB</p><div class="x3d-prog"><i></i></div><button type="button" class="x3d-go">Tải mô hình 3D</button></div>
 <button type="button" class="x3d-cham" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5l4.2.8a2 2 0 0 1 1.6 2.3L17 18a3 3 0 0 1-3 2.5h-2.6a3 3 0 0 1-2.4-1.2L5.5 14.6a1.5 1.5 0 0 1 2.3-1.9L9 14"/></svg><span>Chạm để xoay 3D</span></button>
 </div>
-<div class="x3d-foot"><span class="x3d-status" aria-live="polite"></span><span class="x3d-help">Kéo trái / chuột giữa: xoay · <kbd>Shift</kbd> + chuột giữa / kéo phải: dời · cuộn: phóng to · nhấp đúp: lấy tâm xoay · <kbd>F</kbd> vừa khung · <kbd>H</kbd> trang chủ</span><span class="x3d-help-cu">1 ngón: xoay · 2 ngón: dời, phóng to</span></div>
+<div class="x3d-foot"><span class="x3d-status" aria-live="polite"></span><span class="x3d-help">Kéo trái: xoay · giữ chuột giữa / kéo phải: dời · <kbd>Shift</kbd> + chuột giữa: xoay · cuộn: phóng to · nhấp đúp: lấy tâm xoay · nhấp đúp chuột giữa / <kbd>F</kbd> vừa khung · <kbd>H</kbd> trang chủ</span><span class="x3d-help-cu">1 ngón: xoay · 2 ngón: dời, phóng to</span></div>
 </div>
 <div class="x3d-shots">{shots}</div>
 <p class="x3d-shots-ten" aria-live="polite">Ảnh render Blender Cycles · sơn đen nhám OTL (màu máy thật) · inox xước HL (như máy thật)</p>

@@ -166,8 +166,10 @@ async function boot() {
   ctl.minDistance = 0.4;
   ctl.maxDistance = 30;
   ctl.autoRotateSpeed = 0.9;
-  // như Blender: chuột giữa = xoay, Shift + chuột giữa = dời; trái xoay, phải dời; cảm ứng: 1 ngón xoay, 2 ngón dời + phóng
-  ctl.mouseButtons = { LEFT: T.MOUSE.ROTATE, MIDDLE: T.MOUSE.ROTATE, RIGHT: T.MOUSE.PAN };
+  // 07/12 Thành hỏi sao không dùng được chuột giữa → như Inventor / EPLAN / AutoCAD: giữ chuột giữa kéo = dời,
+  // Shift + chuột giữa = xoay (OrbitControls tự đổi PAN → ROTATE khi giữ Shift), cuộn = phóng to, nhấp đúp chuột giữa = vừa khung;
+  // trái xoay, phải dời; cảm ứng: 1 ngón xoay, 2 ngón dời + phóng
+  ctl.mouseButtons = { LEFT: T.MOUSE.ROTATE, MIDDLE: T.MOUSE.PAN, RIGHT: T.MOUSE.PAN };
   ctl.touches = { ONE: T.TOUCH.ROTATE, TWO: T.TOUCH.DOLLY_PAN };
   ctl.addEventListener('change', req);
   ctl.addEventListener('start', () => { tween = null; vp.classList.add('drag'); });
@@ -347,6 +349,18 @@ async function boot() {
     ray.setFromCamera(nd, cam);
     const h = ray.intersectObject(M, true)[0];
     if (h) flyTo(h.point, cam.position.clone().sub(ctl.target).normalize(), r0 * 0.45);
+  });
+  // nhấp đúp chuột giữa = vừa khung (như AutoCAD / Inventor); trình duyệt không bắn dblclick cho chuột giữa → tự đếm
+  let giuaXuong = null, giuaTruoc = 0;
+  R.domElement.addEventListener('pointerdown', ev => { if (ev.button === 1) giuaXuong = { x: ev.clientX, y: ev.clientY }; });
+  R.domElement.addEventListener('pointerup', ev => {
+    if (ev.button !== 1 || !giuaXuong) return;
+    const dungYen = Math.hypot(ev.clientX - giuaXuong.x, ev.clientY - giuaXuong.y) < 5;
+    giuaXuong = null;
+    if (!dungYen) { giuaTruoc = 0; return; }
+    const bay = performance.now();
+    if (bay - giuaTruoc < 400) { giuaTruoc = 0; $('[data-a="fit"]')?.click(); }
+    else giuaTruoc = bay;
   });
 
   // ---------------------------------------------------------------- thanh công cụ

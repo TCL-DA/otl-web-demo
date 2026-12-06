@@ -1158,12 +1158,19 @@
     "es": "otlpro.com — demo de diseño",
     "ar": "otlpro.com — نموذج تصميم تجريبي"
   },
-  "Kéo trái / chuột giữa: xoay ·": {
-    "en": "Left drag / middle mouse: rotate ·",
-    "fr": "Glisser à gauche / bouton central : pivoter ·",
-    "pt": "Arrastar com o botão esquerdo / do meio: rodar ·",
-    "es": "Arrastrar con el botón izquierdo / central: girar ·",
-    "ar": "السحب بالزر الأيسر / الأوسط: تدوير ·"
+  "Kéo trái: xoay · giữ chuột giữa / kéo phải: dời ·": {
+    "en": "Left drag: rotate · hold middle button / right drag: pan ·",
+    "fr": "Glisser à gauche : pivoter · bouton central maintenu / glisser à droite : déplacer ·",
+    "pt": "Arrastar com o botão esquerdo: rodar · botão do meio premido / arrastar com o direito: mover ·",
+    "es": "Arrastrar con el botón izquierdo: girar · mantener el botón central / arrastrar con el derecho: desplazar ·",
+    "ar": "السحب بالزر الأيسر: تدوير · الضغط المستمر على الزر الأوسط / السحب بالأيمن: تحريك ·"
+  },
+  "+ chuột giữa: xoay · cuộn: phóng to · nhấp đúp: lấy tâm xoay · nhấp đúp chuột giữa /": {
+    "en": "+ middle button: rotate · scroll: zoom · double-click: set pivot · middle double-click /",
+    "fr": "+ bouton central : pivoter · molette : zoomer · double-clic : centre de rotation · double-clic central /",
+    "pt": "+ botão do meio: rodar · roda: ampliar · duplo clique: centro de rotação · duplo clique do meio /",
+    "es": "+ botón central: girar · rueda: ampliar · doble clic: centro de giro · doble clic central /",
+    "ar": "+ الزر الأوسط: تدوير · العجلة: تكبير · نقر مزدوج: تعيين مركز الدوران · نقر مزدوج بالزر الأوسط /"
   },
   "1 ngón: xoay · 2 ngón: dời, phóng to": {
     "en": "1 finger: rotate · 2 fingers: pan, zoom",

@@ -482,12 +482,14 @@ if __name__ == "__main__":
             print(f"{n:14s} {sum(ap)}/{len(ap)}  ✗ {[m for m, v in G.items() if v is False]}", flush=True)
         b.close()
     sv.shutdown()
-    ct, cd, ch = Counter(tit.values()), Counter(des.values()), Counter(h1s.values())
+    # h1 chỉ so trong CÙNG một thứ tiếng: tên máy (OTL-30) giống nhau giữa bản vi / en / ar là đúng, không phải trùng
+    ngu = lambda n: n.split("/")[0] if "/" in n else "vi"
+    ct, cd, ch = Counter(tit.values()), Counter(des.values()), Counter((ngu(n), h) for n, h in h1s.items())
     for n in KQ:
         g = KQ[n]["G"]
         g["C03"] = ct[tit[n]] == 1
         g["C04"] = bool(des[n]) and cd[des[n]] == 1
-        g["I20"] = ch[h1s[n]] == 1
+        g["I20"] = ch[(ngu(n), h1s[n])] == 1
         ap = [v for v in g.values() if v is not None]
         KQ[n]["diem"] = round(10 * sum(ap) / len(ap), 2)
         KQ[n]["dat"] = f"{sum(ap)}/{len(ap)}"
