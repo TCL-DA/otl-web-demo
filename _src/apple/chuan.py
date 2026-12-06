@@ -41,7 +41,24 @@ footer.foot .cols ul li a{display:inline-block;min-height:26px;padding:4px 0;lin
 .strip a em{font-size:12px}
 img{object-fit:contain}
 main>section{overflow-x:clip}
-@media (max-width:480px){.family figure figcaption{font-size:12px}.cmp .cmp-col select{font-size:16px}}"""
+@media (max-width:480px){.family figure figcaption{font-size:12px}.cmp .cmp-col select{font-size:16px}}
+/* ---- giao diện sáng/tối (Thành 06/12: chấm 217 tiêu chí sáng/tối, lên 10/10) ---- */
+:root[data-theme="light"] main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea){border-color:#86868b}
+:root[data-theme="dark"] main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea){border-color:#7c7c80}
+button.copy svg{fill:currentColor}
+.btn-o{border-color:currentColor}
+a.lk-bai{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+/* .dk cũ ép "sân khấu tối" cả khi chọn giao diện SÁNG → đổi thành .dkx chỉ tối khi giao diện tối */
+.st .dkx{--ember:#ff9a52}
+:root[data-theme="dark"] .st7 .dkx{--white:#000;--canvas:#1d1d1f;--card:#1d1d1f;--ink2:#a1a1a6;--ember:#f56900}
+:root[data-theme="dark"] .st7 .dkx.bg-c{background:#000}
+:root[data-theme="dark"] .st7 section.dkx :is(.lc,.fc){background:#1d1d1f}
+:root[data-theme="dark"] .st8 .dkx{--white:#000;--canvas:#000;--card:#1d1d1f;--link:#2997ff;--ink2:#a1a1a6}
+:root[data-theme="dark"] .st8 section.dkx :is(.lc,.fc,.pg-main){background:#1d1d1f}
+:root[data-theme="light"] .st7 .mini .in{--ink:#1d1d1f;--ink2:#6e6e73;--line:#d2d2d7;--wash:#fff;--white:#fff;background:#fff;border:1px solid #d2d2d7}
+:root[data-theme="light"] .st8 .mini .in{--ink:#1d1d1f;--ink2:#6e6e73;--line:#d2d2d7;--white:#fff;background:#fff;border-color:#d2d2d7;color:var(--ink)}
+.x3d-shots-ten,.comparison-note{max-width:68ch}
+:root[data-theme="light"] .st7 section:not(.dk) .eyebrow{color:#b64400}"""
 
 BV_JS = r"""(function(){var d=document,H=d.documentElement,K=%KHOA%;
 function laO(t){return t&&t.closest&&t.closest('input,textarea,select,[contenteditable]')}
@@ -55,6 +72,8 @@ function mo(v){H.classList.toggle('bv-mo',v)}
 addEventListener('blur',function(){setTimeout(function(){var a=d.activeElement;if(!d.hasFocus()&&!(a&&a.tagName==='IFRAME'))mo(true)},60)});
 addEventListener('focus',function(){mo(false)});d.addEventListener('visibilitychange',function(){mo(d.hidden)});
 addEventListener('keyup',function(e){if(e.key==='PrintScreen'){H.classList.add('bv-den');try{navigator.clipboard.writeText('')}catch(x){}setTimeout(function(){H.classList.remove('bv-den')},1200)}});
+function tc(){var m=d.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',H.dataset.theme==='light'?'#f5f5f7':'#000000')}
+tc();new MutationObserver(tc).observe(H,{attributes:true,attributeFilter:['data-theme']});d.addEventListener('DOMContentLoaded',tc);
 addEventListener('beforeprint',function(){H.classList.add('bv-den')});addEventListener('afterprint',function(){H.classList.remove('bv-den')});
 function giai(b){var u=new Uint8Array(b);for(var i=0;i<u.length;i++)u[i]^=K[i&31]^((i>>8)&255);return u}
 d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.v3d button');if(!b)return;var x=b.closest('.v3d');
@@ -200,6 +219,40 @@ def main():
         t = im.copy(); t.thumbnail((131, 160)); t.save(OUT / "img" / "w30_t.webp", "WEBP", quality=82, method=6)
         for cu in ("w30_m.webp", "w30_g.webp"):
             (OUT / "img" / cu).unlink(missing_ok=True)
+    # ảnh sản phẩm nền TRẮNG studio (vd buồng đốt khói AB a182): trên nền tối thành "khung trắng" → tách nền trắng nối mép,
+    # mép mềm + khử viền trắng (giao diện sáng / tối đều đúng). Ảnh đã có nền trong suốt bỏ qua.
+    import numpy as _np
+    from scipy import ndimage as _nd
+    tach = 0
+    for g in sorted((OUT / "img").glob("*.webp")):
+        if g.name.startswith(("icon", "logo", "apple-touch", "a69")):      # a69: ảnh ghép bài viết có chữ đen trên nền trắng
+            continue
+        with Image.open(g) as im0:
+            im = im0.convert("RGBA")
+        a = _np.asarray(im).astype(_np.float32)
+        if (a[..., 3] < 250).mean() > 0.01:
+            continue
+        rgb = a[..., :3]
+        trang = (rgb.min(-1) > 236) & ((rgb.max(-1) - rgb.min(-1)) < 14)
+        mep = _np.concatenate([trang[0], trang[-1], trang[:, 0], trang[:, -1]])
+        if mep.mean() < 0.9:
+            continue
+        nhan, _n = _nd.label(trang)
+        cham = set(_np.unique(_np.concatenate([nhan[0], nhan[-1], nhan[:, 0], nhan[:, -1]]))) - {0}
+        nen = _np.isin(nhan, list(cham))
+        if nen.mean() < 0.15 or (trang & ~nen).mean() > 0.0005:     # con trang KET ben trong (ban ve, may vo trang) -> giu anh goc
+            continue
+        gan = _nd.binary_dilation(nen, iterations=2) & ~nen
+        al = _np.where(nen, 0.0, 1.0)
+        dm = _np.clip((255 - rgb.min(-1)) / 60.0, 0, 1)                 # rìa khử răng cưa: độ trong theo độ "không trắng"
+        al = _np.where(gan, _np.minimum(al, dm), al)
+        al = _nd.gaussian_filter(al, 0.6) * (~nen)
+        an = _np.clip(al, 1e-3, 1)[..., None]
+        mau = _np.clip((rgb - 255 * (1 - an)) / an, 0, 255)            # khử viền trắng
+        out = _np.dstack([mau, al * 255]).round().astype(_np.uint8)
+        Image.fromarray(out, "RGBA").save(g, "WEBP", quality=86, method=6)
+        tach += 1
+    print(f"[chuan] tach nen trang: {tach} anh")
     js_nhung = {f: (OUT / f).read_text(encoding="utf-8") for f in ("motion.js", "dong.js") if (OUT / f).exists()}
     trang = sorted(OUT.glob("*.html"))
     doi_anh, kt_anh = {}, {}
@@ -329,6 +382,30 @@ def main():
             h = h[:i3] + f'<h2 class="vh">{_h.escape(ten)} — nội dung</h2>' + h[i3:]
         # đánh dấu trang hiện tại ở menu + chân trang
         h = _r.sub(r'<a ((?:(?!aria-current)[^>])*?)href="' + _r.escape(f.name) + r'"', r'<a \1href="' + f.name + r'" aria-current="page"', h)
+        # giao diện sáng/tối: .dk (ép tối) → .dkx (chỉ tối khi giao diện tối)
+        h = _r.sub(r'<header class="([^"]*)"', lambda m: '<header class="' + " ".join("dkx" if c == "dk" else c for c in m.group(1).split(" ")) + '"', h)   # chỉ thanh menu trên; sân khấu sản phẩm tối giữ .dk
+        # trang chưa có đoạn "theo hệ điều hành" (trang máy công nghiệp mặc định tối) → khách mới theo máy
+        if "prefers-color-scheme: dark" not in h[:h.find("</head>")]:
+            i_t = h.find("window.OTLTheme")
+            e_t = h.find("</script>", i_t) + len("</script>") if i_t > 0 else -1
+            if e_t > 0:
+                h = h[:e_t] + ("<script>(function(){var s=null;try{s=localStorage.getItem('otl-theme')}catch(e){}if(!s&&!(window.matchMedia&&"
+                               "matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='light'})()</script>") + h[e_t:]
+        # liên kết nằm giữa chữ trong đoạn văn → gạch chân (phân biệt với chữ thường ở cả 2 giao diện)
+        def lk(m):
+            p = m.group(0)
+            if not _chu(_r.sub(r"<a\b.*?</a>", "", p, flags=_r.S)).strip(" .,:;·—–-()"):
+                return p
+            def gan(a):
+                t_ = a.group(0)
+                if 'class="' in t_:
+                    return t_.replace('class="', 'class="lk-bai ', 1)
+                return t_[:-1] + ' class="lk-bai">'
+            return _r.sub(r"<a\b[^>]*>", gan, p)
+        im2 = h.find("<main")
+        if im2 > 0:
+            h = h[:im2] + _r.sub(r"<p\b[^>]*>(?:(?!</p>).)*?<a\b(?:(?!</p>).)*</p>", lk, h[im2:], flags=_r.S)
+        h = _r.sub(r'<meta name="theme-color"[^>]*>', "", h)
         # 6) head: bảo vệ + SEO
         url = WEB + f.name
         ld = [{"@context": "https://schema.org", "@type": "Organization", "name": CONG_TY, "alternateName": "OTL Roaster",
@@ -337,7 +414,7 @@ def main():
         if _r.match(r"(otl-|od-|ab-)", ten_trang) or ten_trang in ("silo", "cyclone", "destoner", "afterburner"):
             ld.append({"@context": "https://schema.org", "@type": "Product", "name": ten, "description": mo, "image": og_img,
                        "brand": {"@type": "Brand", "name": "OTL"}, "manufacturer": {"@type": "Organization", "name": CONG_TY}})
-        dau = (f'<style id="bv-css">{BV_CSS}</style><script>{bv_js}</script>'
+        dau = (f'<meta name="theme-color" content="#000000"><style id="bv-css">{BV_CSS}</style><script>{bv_js}</script>'
                f'<meta name="robots" content="index, follow, noai, noimageai, max-image-preview:standard">'
                f'<meta name="referrer" content="strict-origin-when-cross-origin">'
                f'<link rel="canonical" href="{url}"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">'
@@ -346,8 +423,6 @@ def main():
                f'<meta property="og:title" content="{_h.escape(tit)}"><meta property="og:description" content="{_h.escape(mo)}">'
                f'<meta property="og:image" content="{og_img}"><meta name="twitter:card" content="summary_large_image">'
                f'<script type="application/ld+json">{_j.dumps(ld, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>')
-        if 'name="theme-color"' not in h:
-            dau += '<meta name="theme-color" content="#000000">'
         h = h.replace("</title>", "</title>" + dau, 1)
         f.write_text(h, encoding="utf-8")
     # 7) sitemap + robots (gốc repo = gốc trang GitHub Pages của dự án)
@@ -375,3 +450,6 @@ def main():
         f'<a href="{g404}index.html">Về trang chủ OTL</a></main></body></html>\n', encoding="utf-8")
     print(f"[chuan] {len(trang)} trang: bao ve + SEO; anh webp {sum(1 for v in doi_anh.values() if v)}/{len(doi_anh)}; "
           f"sitemap {len(urls)} url, robots chan {len(BOT_AI)} bot AI")
+
+# 6 thứ tiếng (Claude 06/12/2026): vi, en, fr, pt, es, ar — xem dich.py
+exec(compile((HERE / "dich.py").read_text(encoding="utf-8"), str(HERE / "dich.py"), "exec"))

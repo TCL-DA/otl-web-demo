@@ -352,6 +352,7 @@ async function boot() {
   // ---------------------------------------------------------------- thanh công cụ
   const nut = (a, v) => $(`[data-a="${a}"]`)?.setAttribute('aria-pressed', String(v));
   const bat = a => $(`[data-a="${a}"]`)?.getAttribute('aria-pressed') === 'true';
+  let CAFE = null;
   root.addEventListener('click', ev => {
     const b = ev.target.closest('[data-a]');
     if (!b || !root.contains(b)) return;
@@ -360,6 +361,8 @@ async function boot() {
       case 'fit': { const s = bound(); flyTo(s.center, cam.position.clone().sub(ctl.target).normalize(), s.radius); break; }
       case 'spin': { const v = !bat('spin'); ctl.autoRotate = v; nut('spin', v); req(); break; }
       case 'full': toanMH(); break;
+      // 06/12 Thành: "tắt bật cà phê dc" — 15 kg cà phê rang trên khay làm nguội
+      case 'cafe': { const v = !bat('cafe'); nut('cafe', v); if (CAFE) CAFE.visible = v; R.shadowMap.needsUpdate = true; req(); break; }
     }
   });
   root.addEventListener('keydown', ev => {
@@ -397,8 +400,11 @@ async function boot() {
         o.castShadow = o.receiveShadow = true;
         if (!mats.has(o.material)) { chuanBi(o.material); mats.add(o.material); }
         if (o.material.name === 'OTL_InoxLuoi') luoiDucLo(o);
+        // 06/12: màu hạt cà phê rang (Blender pha màu ngẫu nhiên theo hạt — glTF không mang được, đặt màu rang vừa ở đây)
+        if (o.material.name === 'OTL_CaPheRang') { o.material.color.set('#4a2d1c'); o.material.roughness = 0.42; o.material.metalness = 0; }
         tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
       });
+      if (d.f === '15-ca-phe') { CAFE = gl.scene; CAFE.visible = bat('cafe'); }
       M.add(gl.scene);
       apMau();
       if (!daDat) { daDat = true; const s = bound(); dat(s); flyTo(s.center, HOME, s.radius, false); }

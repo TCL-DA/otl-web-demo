@@ -22,6 +22,7 @@ MAY3D = {
             ("12-tu-vo", "Tủ điện · vỏ", "Vỏ tủ sơn nhám, chân đế"),
             ("13-tu-cua", "Tủ điện · cửa", "Cửa tủ có khoá, mở được"),
             ("14-tu-bang-dien", "Tủ điện · tấm lắp", "Tấm lắp thiết bị điện"),
+            ("15-ca-phe", "Cà phê đang làm nguội", "15 kg cà phê rang trên khay, tay đảo đang quay"),
         ],
         shots=[("truoc", "Mặt trước"), ("sau-trai", "Phía sau, bên trái"), ("chi-tiet", "Mặt gang và cửa xả")],
     ),
@@ -38,6 +39,7 @@ _IC = {
     "spin": '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>',
     "shot": '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
     "full": '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    "cafe": '<ellipse cx="12" cy="12" rx="6" ry="9" transform="rotate(35 12 12)"/><path d="M8 17.5c3.5-2 3.2-7.5 8-11"/>',
 }
 
 
@@ -89,6 +91,7 @@ def _muc_3d(cfg, kich_thuoc):
         _nut("fit", "Vừa khung", "Thu phóng vừa khung (F)"),
         _nut("spin", "Tự xoay", "Xoay tròn tự động", "false"),
         # 06/12 Thành: "không cho tải 3D, không chụp / copy" -> bỏ nút Chụp ảnh (và Tải ảnh ở ảnh lớn)
+        _nut("cafe", "Cà phê", "Bật / tắt 15 kg cà phê rang trên khay làm nguội", "true"),
         _nut("full", "Toàn màn hình", "Xem toàn màn hình", "false"),
     ])
     return f'''<section class="sec dk bg-c x3d-sec" id="xem-3d"><div class="wrap">

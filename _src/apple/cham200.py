@@ -361,7 +361,7 @@ def cham_them(n, b, srv, sm_urls):
     meo1440 = Tk["meo"]
     # L02 focus đầu tiên, L05 nhớ giao diện tối
     pg.keyboard.press("Tab")
-    l02 = pg.evaluate("()=>{const a=document.activeElement;return !!a&&a.tagName==='A'&&/bỏ qua|nội dung chính|skip/i.test(a.textContent)}")
+    l02 = pg.evaluate("()=>{const a=document.activeElement;return !!a&&a.tagName==='A'&&(a.classList.contains('skip')||/^#main/.test(a.getAttribute('href')||''))}")
     l05 = None
     t = pg.query_selector("[data-theme-toggle]")
     if t and t.is_visible():
@@ -428,7 +428,7 @@ def cham_them(n, b, srv, sm_urls):
         "H19": not Hh["altf"], "H20": Hh["altd"] == 0, "H21": Hh["mot"] == [1, 1, 1], "H22": not Hh["itype"], "H23": not Hh["iac"],
         "H24": Hh["dl"] == 0, "H25": Hh["idx"] == 0, "H26": not Hh["tog"],
         "I01": bool(Hh["ogurl"]) and Hh["ogurl"] == Hh["canon"] == can, "I02": bool(Hh["ogtype"]), "I03": bool(Hh["ogsite"]),
-        "I04": Hh["oglocale"] == "vi_VN", "I05": Hh["ogimg"].startswith("https://"), "I06": bool(og_file) and (SITE / og_file).exists(),
+        "I04": Hh["oglocale"] == {"en": "en_US", "fr": "fr_FR", "pt": "pt_PT", "es": "es_ES", "ar": "ar_AE"}.get(n.split("/")[0], "vi_VN"), "I05": Hh["ogimg"].startswith("https://"), "I06": bool(og_file) and (SITE / og_file).exists(),
         "I07": Hh["twc"] == "summary_large_image", "I08": Hh["canon"] == can, "I09": "OTL" in Hh["title"], "I10": len(Hh["h1"]) >= 4,
         "I11": Hh["desc"].strip() != Hh["title"].strip(), "I12": "Organization" in types, "I13": "WebPage" in types,
         "I14": None if not sp else bool(prod) and all(x.get("name") and x.get("image") and x.get("brand") for x in prod),

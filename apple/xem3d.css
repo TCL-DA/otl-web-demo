@@ -138,3 +138,18 @@ html.x3d-khoa,html.x3d-khoa body{overflow:hidden}
   .x3d-sw{grid-template-columns:repeat(auto-fill,minmax(50px,1fr))}
 }
 @media (prefers-reduced-motion:reduce){.x3d *,.x3d-shots *{transition:none!important}}
+
+/* 06/12 giao diện SÁNG: khung xem 3D theo giao diện trang (trước luôn tối) + tương phản viền / chữ gợi ý ≥ chuẩn */
+.x3d-tim input{border-color:#6e6e73}
+.x3d-tim input::placeholder{color:#a1a1a6}
+:root[data-theme="light"] .x3d{--x-bg:#fff;--x-line:#c7c7cc;--x-ink:#1d1d1f;--x-ink2:#5f5f64}
+:root[data-theme="light"] .x3d-b:hover{background:#ececf0}
+:root[data-theme="light"] .x3d-tabs button:hover{border-color:#86868b}
+:root[data-theme="light"] .x3d-tabs button[aria-selected="true"]{color:#fff}
+:root[data-theme="light"] .x3d-tim input{background:#fff;border-color:#86868b}
+:root[data-theme="light"] .x3d-tim input::placeholder{color:#6e6e73}
+:root[data-theme="light"] :is(.x3d-sw button i,.x3d-tuy input){border-color:#0000004d}
+:root[data-theme="light"] .x3d-sw button.san i::after{border-color:#00000066}
+:root[data-theme="light"] .x3d-sw button:hover i{outline-color:#aeaeb2}
+.x3d-tabs button{border-color:#76767b}
+:root[data-theme="light"] .x3d-tabs button{border-color:#86868b}

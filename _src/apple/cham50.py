@@ -81,7 +81,7 @@ TINH = r"""()=>{const R={};const q=s=>[...document.querySelectorAll(s)];const vi
  const ten=e=>(e.getAttribute('aria-label')||e.getAttribute('title')||(e.getAttribute('aria-labelledby')&&document.getElementById(e.getAttribute('aria-labelledby'))?.textContent)||e.textContent||(e.querySelector('img[alt]')?.alt)||'').trim();
  R.khong_ten=q('a[href],button,[role=button]').filter(e=>!e.closest('[hidden]')&&!ten(e)).map(e=>e.outerHTML.slice(0,80)).slice(0,5);
  R.o_khong_nhan=q('input:not([type=hidden]):not([type=submit]):not([type=button]),select,textarea').filter(e=>{if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label'))return false;return !(e.id&&document.querySelector('label[for="'+e.id+'"]'))}).map(e=>e.outerHTML.slice(0,80)).slice(0,5);
- R.skip=!!q('a[href^="#"]').find(a=>/bỏ qua|nội dung chính|skip/i.test(a.textContent+(a.getAttribute('aria-label')||'')));
+ R.skip=!!q('a[href^="#"]').find(a=>a.classList.contains('skip')||/^#main/.test(a.getAttribute('href'))||/bỏ qua|nội dung chính|skip/i.test(a.textContent+(a.getAttribute('aria-label')||'')));
  R.mon=!!document.querySelector('main')&&!!document.querySelector('header,nav,[role=navigation]')&&!!document.querySelector('footer,[role=contentinfo]');
  R.am=q('video[autoplay],audio[autoplay]').filter(v=>!v.muted&&!v.hasAttribute('muted')).length;
  R.svg=q('a svg,button svg').filter(s=>{const p=s.closest('a,button');return s.getAttribute('aria-hidden')!=='true'&&!s.querySelector('title')&&!ten(p)}).length;

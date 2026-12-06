@@ -96,10 +96,11 @@ def kiem(name, b):
     pg.on("pageerror", lambda e: errs.append("js: " + str(e)[:160]))
     pg.on("requestfailed", lambda r: errs.append("request: " + r.url[:110]))
     pg.goto(url, wait_until="networkidle"); pg.wait_for_timeout(800)
-    R["ngon_ngu"] = "ok" if pg.locator("html").get_attribute("lang") == "vi" else "LOI lang khong phai vi"
+    _ngu = name.split("/")[0] if "/" in name else "vi"          # trang ngôn ngữ khác nằm trong apple/<ma>/
+    R["ngon_ngu"] = "ok" if pg.locator("html").get_attribute("lang") == _ngu else f"LOI lang khong phai {_ngu}"
     hrefs = pg.evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))")
     R["lien_ket_hong"] = sorted({h for h in hrefs if not re.match(r"(https?:|mailto:|tel:|#)", h)
-                                 and not (SITE / h.split("?")[0].split("#")[0]).exists()})
+                                 and not ((SITE / name).parent / h.split("?")[0].split("#")[0]).exists()})
     if name in ("index", "roasters"):
         cdp = ctx.new_cdp_session(pg); evs, done = [], []
         cdp.on("Tracing.dataCollected", lambda ev: evs.extend(ev["value"])); cdp.on("Tracing.tracingComplete", lambda ev: done.append(1))
@@ -158,10 +159,10 @@ def kiem(name, b):
       return qr&&p.hidden&&q.hidden?'ok':'LOI zalo qr='+qr}""")
     if pg.query_selector(".copy"):
         R["copy"] = pg.evaluate("""async()=>{const bs=[...document.querySelectorAll('.copy')].filter(b=>b.getClientRects().length);if(!bs.length)return 'khong co nut hien';
-          const b=bs[0];b.scrollIntoView({block:'center'});await new Promise(r=>setTimeout(r,200));b.click();await new Promise(r=>setTimeout(r,300));
+          const b=bs[0];const t0=b.textContent.trim();b.scrollIntoView({block:'center'});await new Promise(r=>setTimeout(r,200));b.click();await new Promise(r=>setTimeout(r,300));
           let clip='';try{clip=await navigator.clipboard.readText()}catch(e){clip='(khong doc duoc)'}
-          const ok=b.classList.contains('ok')&&/Đã chép/.test(b.textContent)&&(clip==='(khong doc duoc)'||clip===b.dataset.copy);
-          await new Promise(r=>setTimeout(r,2200));const back=!b.classList.contains('ok')&&/Sao chép/.test(b.textContent.trim())&&!/Đã chép/.test(b.textContent);
+          const ok=b.classList.contains('ok')&&b.textContent.trim()!==t0&&(clip==='(khong doc duoc)'||clip===b.dataset.copy);
+          await new Promise(r=>setTimeout(r,2200));const back=!b.classList.contains('ok')&&b.textContent.trim()===t0;     // so với chữ ban đầu (mọi ngôn ngữ)
           return ok&&back?'ok':'LOI ok='+ok+' back='+back+' clip='+clip.slice(0,30)}""")
     if pg.query_selector(".short button"):
         pg.route("**/*youtube-nocookie.com/**", lambda rt: rt.fulfill(status=200, body="<html></html>", content_type="text/html"))

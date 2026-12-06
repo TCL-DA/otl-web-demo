@@ -1,0 +1,1203 @@
+{
+  "__mau__": [
+    [
+      "^(.+) · sơn trơn$",
+      {
+        "en": "\\1 · smooth finish",
+        "fr": "\\1 · finition lisse",
+        "pt": "\\1 · acabamento liso",
+        "es": "\\1 · acabado liso",
+        "ar": "\\1 · طلاء أملس"
+      }
+    ],
+    [
+      "^(.+) · sơn sần$",
+      {
+        "en": "\\1 · textured finish",
+        "fr": "\\1 · finition texturée",
+        "pt": "\\1 · acabamento texturizado",
+        "es": "\\1 · acabado texturizado",
+        "ar": "\\1 · طلاء محبب"
+      }
+    ],
+    [
+      "^Màu sơn (.+)$",
+      {
+        "en": "Paint colour \\1",
+        "fr": "Couleur de peinture \\1",
+        "pt": "Cor da pintura \\1",
+        "es": "Color de pintura \\1",
+        "ar": "لون الطلاء \\1"
+      }
+    ],
+    [
+      "^Màu xi (.+)$",
+      {
+        "en": "Plating \\1",
+        "fr": "Finition métal \\1",
+        "pt": "Acabamento metálico \\1",
+        "es": "Acabado metálico \\1",
+        "ar": "طلاء معدني \\1"
+      }
+    ],
+    [
+      "^Ảnh (\\d+): (.+) — ảnh (\\d+)$",
+      {
+        "en": "Photo \\1: \\2 — photo \\3",
+        "fr": "Photo \\1 : \\2 — photo \\3",
+        "pt": "Foto \\1: \\2 — foto \\3",
+        "es": "Foto \\1: \\2 — foto \\3",
+        "ar": "صورة \\1: \\2 — صورة \\3"
+      }
+    ],
+    [
+      "^(.+) — ảnh (\\d+)$",
+      {
+        "en": "\\1 — photo \\2",
+        "fr": "\\1 — photo \\2",
+        "pt": "\\1 — foto \\2",
+        "es": "\\1 — foto \\2",
+        "ar": "\\1 — صورة \\2"
+      }
+    ],
+    [
+      "^Xem lớn: (.+)$",
+      {
+        "en": "View large: \\1",
+        "fr": "Agrandir : \\1",
+        "pt": "Ver ampliado: \\1",
+        "es": "Ver en grande: \\1",
+        "ar": "عرض مكبر: \\1"
+      }
+    ],
+    [
+      "^Báo giá (OTL[-\\w.]+|OD-\\d+|AB-\\d+)$",
+      {
+        "en": "Quote for \\1",
+        "fr": "Devis \\1",
+        "pt": "Orçamento \\1",
+        "es": "Cotización \\1",
+        "ar": "عرض سعر \\1"
+      }
+    ],
+    [
+      "^(\\d[\\d,.–-]*) kg/mẻ$",
+      {
+        "en": "\\1 kg/batch",
+        "fr": "\\1 kg/fournée",
+        "pt": "\\1 kg/lote",
+        "es": "\\1 kg/lote",
+        "ar": "\\1 كغ/دفعة"
+      }
+    ],
+    [
+      "^(\\d[\\d,.–-]*) kg mỗi mẻ$",
+      {
+        "en": "\\1 kg per batch",
+        "fr": "\\1 kg par fournée",
+        "pt": "\\1 kg por lote",
+        "es": "\\1 kg por lote",
+        "ar": "\\1 كغ لكل دفعة"
+      }
+    ],
+    [
+      "^(\\d[\\d,.–-]*) kg/giờ$",
+      {
+        "en": "\\1 kg/hour",
+        "fr": "\\1 kg/heure",
+        "pt": "\\1 kg/hora",
+        "es": "\\1 kg/hora",
+        "ar": "\\1 كغ/ساعة"
+      }
+    ],
+    [
+      "^(\\d[\\d,.–-]*) kg/mẻ · (\\d[\\d,.–-]*) kg/giờ$",
+      {
+        "en": "\\1 kg/batch · \\2 kg/hour",
+        "fr": "\\1 kg/fournée · \\2 kg/heure",
+        "pt": "\\1 kg/lote · \\2 kg/hora",
+        "es": "\\1 kg/lote · \\2 kg/hora",
+        "ar": "\\1 كغ/دفعة · \\2 كغ/ساعة"
+      }
+    ],
+    [
+      "^(\\d{1,2}/\\d{1,2}/\\d{4}) · (\\d+) phút đọc$",
+      {
+        "en": "\\1 · \\2 min read",
+        "fr": "\\1 · \\2 min de lecture",
+        "pt": "\\1 · \\2 min de leitura",
+        "es": "\\1 · \\2 min de lectura",
+        "ar": "\\1 · \\2 دقائق قراءة"
+      }
+    ],
+    [
+      "^Mô hình 3D · ([\\d.,]+) MB$",
+      {
+        "en": "3D model · \\1 MB",
+        "fr": "Modèle 3D · \\1 Mo",
+        "pt": "Modelo 3D · \\1 MB",
+        "es": "Modelo 3D · \\1 MB",
+        "ar": "نموذج ثلاثي الأبعاد · \\1 ميغابايت"
+      }
+    ],
+    [
+      "^OTL trên (\\w+)$",
+      {
+        "en": "OTL on \\1",
+        "fr": "OTL sur \\1",
+        "pt": "OTL no \\1",
+        "es": "OTL en \\1",
+        "ar": "OTL على \\1"
+      }
+    ],
+    [
+      "^Bản vẽ kích thước (.+)$",
+      {
+        "en": "Dimension drawing \\1",
+        "fr": "Plan coté \\1",
+        "pt": "Desenho dimensional \\1",
+        "es": "Plano de dimensiones \\1",
+        "ar": "رسم الأبعاد \\1"
+      }
+    ],
+    [
+      "^Mẫu máy (\\d)$",
+      {
+        "en": "Model \\1",
+        "fr": "Modèle \\1",
+        "pt": "Modelo \\1",
+        "es": "Modelo \\1",
+        "ar": "الطراز \\1"
+      }
+    ]
+  ],
+  "Máy rang": {
+    "en": "Roasters",
+    "fr": "Torréfacteurs",
+    "pt": "Torradores",
+    "es": "Tostadores",
+    "ar": "المحامص"
+  },
+  "Thiết bị": {
+    "en": "Equipment",
+    "fr": "Équipements",
+    "pt": "Equipamentos",
+    "es": "Equipos",
+    "ar": "المعدات"
+  },
+  "Giải pháp": {
+    "en": "Solutions",
+    "fr": "Solutions",
+    "pt": "Soluções",
+    "es": "Soluciones",
+    "ar": "الحلول"
+  },
+  "Công nghệ": {
+    "en": "Technology",
+    "fr": "Technologie",
+    "pt": "Tecnologia",
+    "es": "Tecnología",
+    "ar": "التقنية"
+  },
+  "Kiến thức": {
+    "en": "Knowledge",
+    "fr": "Savoir-faire",
+    "pt": "Conhecimento",
+    "es": "Conocimiento",
+    "ar": "المعرفة"
+  },
+  "Cửa hàng": {
+    "en": "Shop",
+    "fr": "Boutique",
+    "pt": "Loja",
+    "es": "Tienda",
+    "ar": "المتجر"
+  },
+  "Hỗ trợ": {
+    "en": "Support",
+    "fr": "Assistance",
+    "pt": "Suporte",
+    "es": "Soporte",
+    "ar": "الدعم"
+  },
+  "Về OTL": {
+    "en": "About OTL",
+    "fr": "À propos d'OTL",
+    "pt": "Sobre a OTL",
+    "es": "Sobre OTL",
+    "ar": "عن OTL"
+  },
+  "Nhận báo giá": {
+    "en": "Get a quote",
+    "fr": "Demander un devis",
+    "pt": "Pedir orçamento",
+    "es": "Solicitar cotización",
+    "ar": "اطلب عرض سعر"
+  },
+  "Nhận báo giá.": {
+    "en": "Get a quote.",
+    "fr": "Demander un devis.",
+    "pt": "Pedir orçamento.",
+    "es": "Solicitar cotización.",
+    "ar": "اطلب عرض سعر."
+  },
+  "Báo giá": {
+    "en": "Quote",
+    "fr": "Devis",
+    "pt": "Orçamento",
+    "es": "Cotización",
+    "ar": "عرض السعر"
+  },
+  "So sánh": {
+    "en": "Compare",
+    "fr": "Comparer",
+    "pt": "Comparar",
+    "es": "Comparar",
+    "ar": "مقارنة"
+  },
+  "So sánh mẫu máy": {
+    "en": "Compare models",
+    "fr": "Comparer les modèles",
+    "pt": "Comparar modelos",
+    "es": "Comparar modelos",
+    "ar": "مقارنة الطرازات"
+  },
+  "So sánh tất cả mẫu máy": {
+    "en": "Compare all models",
+    "fr": "Comparer tous les modèles",
+    "pt": "Comparar todos os modelos",
+    "es": "Comparar todos los modelos",
+    "ar": "مقارنة جميع الطرازات"
+  },
+  "Giao diện tối": {
+    "en": "Dark mode",
+    "fr": "Mode sombre",
+    "pt": "Modo escuro",
+    "es": "Modo oscuro",
+    "ar": "الوضع الداكن"
+  },
+  "Giao diện sáng": {
+    "en": "Light mode",
+    "fr": "Mode clair",
+    "pt": "Modo claro",
+    "es": "Modo claro",
+    "ar": "الوضع الفاتح"
+  },
+  "Chuyển sang giao diện tối": {
+    "en": "Switch to dark mode",
+    "fr": "Passer en mode sombre",
+    "pt": "Mudar para o modo escuro",
+    "es": "Cambiar a modo oscuro",
+    "ar": "التبديل إلى الوضع الداكن"
+  },
+  "Chuyển sang giao diện sáng": {
+    "en": "Switch to light mode",
+    "fr": "Passer en mode clair",
+    "pt": "Mudar para o modo claro",
+    "es": "Cambiar a modo claro",
+    "ar": "التبديل إلى الوضع الفاتح"
+  },
+  "Trang chủ": {
+    "en": "Home",
+    "fr": "Accueil",
+    "pt": "Início",
+    "es": "Inicio",
+    "ar": "الرئيسية"
+  },
+  "trang chủ": {
+    "en": "home",
+    "fr": "accueil",
+    "pt": "início",
+    "es": "inicio",
+    "ar": "الرئيسية"
+  },
+  "Trang chủ OTL Roaster": {
+    "en": "OTL Roaster home",
+    "fr": "Accueil OTL Roaster",
+    "pt": "Início OTL Roaster",
+    "es": "Inicio OTL Roaster",
+    "ar": "الصفحة الرئيسية OTL Roaster"
+  },
+  "Tất cả máy rang": {
+    "en": "All roasters",
+    "fr": "Tous les torréfacteurs",
+    "pt": "Todos os torradores",
+    "es": "Todos los tostadores",
+    "ar": "جميع المحامص"
+  },
+  "Tất cả thiết bị": {
+    "en": "All equipment",
+    "fr": "Tous les équipements",
+    "pt": "Todos os equipamentos",
+    "es": "Todos los equipos",
+    "ar": "جميع المعدات"
+  },
+  "Khám phá máy rang": {
+    "en": "Explore roasters",
+    "fr": "Découvrir les torréfacteurs",
+    "pt": "Explorar torradores",
+    "es": "Explorar tostadores",
+    "ar": "استكشف المحامص"
+  },
+  "Các mẫu máy": {
+    "en": "Models",
+    "fr": "Modèles",
+    "pt": "Modelos",
+    "es": "Modelos",
+    "ar": "الطرازات"
+  },
+  "Mẫu máy": {
+    "en": "Model",
+    "fr": "Modèle",
+    "pt": "Modelo",
+    "es": "Modelo",
+    "ar": "الطراز"
+  },
+  "Liên hệ": {
+    "en": "Contact",
+    "fr": "Contact",
+    "pt": "Contacto",
+    "es": "Contacto",
+    "ar": "اتصل بنا"
+  },
+  "Liên hệ.": {
+    "en": "Contact.",
+    "fr": "Contact.",
+    "pt": "Contacto.",
+    "es": "Contacto.",
+    "ar": "اتصل بنا."
+  },
+  "Liên hệ hỗ trợ": {
+    "en": "Contact support",
+    "fr": "Contacter l'assistance",
+    "pt": "Contactar o suporte",
+    "es": "Contactar con soporte",
+    "ar": "تواصل مع الدعم"
+  },
+  "Lộ trình": {
+    "en": "Milestones",
+    "fr": "Parcours",
+    "pt": "Percurso",
+    "es": "Trayectoria",
+    "ar": "المسيرة"
+  },
+  "Theo dõi OTL": {
+    "en": "Follow OTL",
+    "fr": "Suivre OTL",
+    "pt": "Seguir a OTL",
+    "es": "Seguir a OTL",
+    "ar": "تابع OTL"
+  },
+  "Hỗ trợ và dịch vụ": {
+    "en": "Support and service",
+    "fr": "Assistance et service",
+    "pt": "Suporte e assistência",
+    "es": "Soporte y servicio",
+    "ar": "الدعم والخدمة"
+  },
+  "Giải pháp công nghiệp": {
+    "en": "Industrial solutions",
+    "fr": "Solutions industrielles",
+    "pt": "Soluções industriais",
+    "es": "Soluciones industriales",
+    "ar": "حلول صناعية"
+  },
+  "Tuần hoàn khí toàn phần": {
+    "en": "Full air recirculation",
+    "fr": "Recirculation totale de l'air",
+    "pt": "Recirculação total do ar",
+    "es": "Recirculación total del aire",
+    "ar": "إعادة تدوير كاملة للهواء"
+  },
+  "Tuần hoàn khí": {
+    "en": "Air recirculation",
+    "fr": "Recirculation de l'air",
+    "pt": "Recirculação do ar",
+    "es": "Recirculación del aire",
+    "ar": "إعادة تدوير الهواء"
+  },
+  "Hồ sơ rang": {
+    "en": "Roast profiles",
+    "fr": "Profils de torréfaction",
+    "pt": "Perfis de torra",
+    "es": "Perfiles de tueste",
+    "ar": "ملفات التحميص"
+  },
+  "Máy tách đá OD": {
+    "en": "OD destoner",
+    "fr": "Épierreur OD",
+    "pt": "Despedregador OD",
+    "es": "Despedregadora OD",
+    "ar": "فاصل الحصى OD"
+  },
+  "Buồng đốt khói AB": {
+    "en": "AB afterburner",
+    "fr": "Post-combusteur AB",
+    "pt": "Pós-combustor AB",
+    "es": "Postquemador AB",
+    "ar": "حارق الدخان AB"
+  },
+  "Buồng đốt khói": {
+    "en": "Afterburner",
+    "fr": "Post-combusteur",
+    "pt": "Pós-combustor",
+    "es": "Postquemador",
+    "ar": "حارق الدخان"
+  },
+  "Xử lý khói": {
+    "en": "Smoke treatment",
+    "fr": "Traitement des fumées",
+    "pt": "Tratamento de fumos",
+    "es": "Tratamiento de humos",
+    "ar": "معالجة الدخان"
+  },
+  "Cyclone rời": {
+    "en": "Standalone cyclone",
+    "fr": "Cyclone autonome",
+    "pt": "Ciclone independente",
+    "es": "Ciclón independiente",
+    "ar": "سيكلون مستقل"
+  },
+  "Tách đá": {
+    "en": "Destoning",
+    "fr": "Épierrage",
+    "pt": "Despedregamento",
+    "es": "Despedrado",
+    "ar": "فصل الحصى"
+  },
+  "Tất cả phương án thiết kế": {
+    "en": "All design options",
+    "fr": "Toutes les variantes de design",
+    "pt": "Todas as propostas de design",
+    "es": "Todas las propuestas de diseño",
+    "ar": "جميع خيارات التصميم"
+  },
+  "Điều hướng OTL": {
+    "en": "OTL navigation",
+    "fr": "Navigation OTL",
+    "pt": "Navegação OTL",
+    "es": "Navegación OTL",
+    "ar": "تنقل OTL"
+  },
+  "Mở menu": {
+    "en": "Open menu",
+    "fr": "Ouvrir le menu",
+    "pt": "Abrir menu",
+    "es": "Abrir menú",
+    "ar": "فتح القائمة"
+  },
+  "Đóng menu": {
+    "en": "Close menu",
+    "fr": "Fermer le menu",
+    "pt": "Fechar menu",
+    "es": "Cerrar menú",
+    "ar": "إغلاق القائمة"
+  },
+  "Đóng": {
+    "en": "Close",
+    "fr": "Fermer",
+    "pt": "Fechar",
+    "es": "Cerrar",
+    "ar": "إغلاق"
+  },
+  "Máy rang công nghiệp": {
+    "en": "Industrial roaster",
+    "fr": "Torréfacteur industriel",
+    "pt": "Torrador industrial",
+    "es": "Tostador industrial",
+    "ar": "محمصة صناعية"
+  },
+  "Máy rang cà phê": {
+    "en": "Coffee roaster",
+    "fr": "Torréfacteur de café",
+    "pt": "Torrador de café",
+    "es": "Tostador de café",
+    "ar": "محمصة قهوة"
+  },
+  "Tổng quan": {
+    "en": "Overview",
+    "fr": "Aperçu",
+    "pt": "Visão geral",
+    "es": "Resumen",
+    "ar": "نظرة عامة"
+  },
+  "Điểm nổi bật": {
+    "en": "Highlights",
+    "fr": "Points forts",
+    "pt": "Destaques",
+    "es": "Puntos clave",
+    "ar": "أبرز المزايا"
+  },
+  "Hình ảnh": {
+    "en": "Gallery",
+    "fr": "Galerie",
+    "pt": "Galeria",
+    "es": "Galería",
+    "ar": "الصور"
+  },
+  "Phiên bản": {
+    "en": "Versions",
+    "fr": "Versions",
+    "pt": "Versões",
+    "es": "Versiones",
+    "ar": "الإصدارات"
+  },
+  "Thông số": {
+    "en": "Specs",
+    "fr": "Caractéristiques",
+    "pt": "Especificações",
+    "es": "Especificaciones",
+    "ar": "المواصفات"
+  },
+  "Thông số kỹ thuật.": {
+    "en": "Technical specifications.",
+    "fr": "Caractéristiques techniques.",
+    "pt": "Especificações técnicas.",
+    "es": "Especificaciones técnicas.",
+    "ar": "المواصفات الفنية."
+  },
+  "Màu sơn": {
+    "en": "Paint colour",
+    "fr": "Couleur de peinture",
+    "pt": "Cor da pintura",
+    "es": "Color de pintura",
+    "ar": "لون الطلاء"
+  },
+  "Màu xi": {
+    "en": "Metal finish",
+    "fr": "Finition métal",
+    "pt": "Acabamento metálico",
+    "es": "Acabado metálico",
+    "ar": "التشطيب المعدني"
+  },
+  "Màu xi các chi tiết inox": {
+    "en": "Finish of the stainless steel parts",
+    "fr": "Finition des pièces en inox",
+    "pt": "Acabamento das peças em inox",
+    "es": "Acabado de las piezas de acero inoxidable",
+    "ar": "تشطيب أجزاء الفولاذ المقاوم للصدأ"
+  },
+  "Bảng màu sơn tĩnh điện": {
+    "en": "Powder-coat colour chart",
+    "fr": "Nuancier de peinture poudre",
+    "pt": "Carta de cores de pintura eletrostática",
+    "es": "Carta de colores de pintura en polvo",
+    "ar": "لوحة ألوان الطلاء الكهروستاتيكي"
+  },
+  "Nhóm màu sơn": {
+    "en": "Colour groups",
+    "fr": "Familles de couleurs",
+    "pt": "Grupos de cores",
+    "es": "Grupos de colores",
+    "ar": "مجموعات الألوان"
+  },
+  "Đen": {
+    "en": "Black",
+    "fr": "Noir",
+    "pt": "Preto",
+    "es": "Negro",
+    "ar": "أسود"
+  },
+  "Xám": {
+    "en": "Grey",
+    "fr": "Gris",
+    "pt": "Cinzento",
+    "es": "Gris",
+    "ar": "رمادي"
+  },
+  "Trắng · kem": {
+    "en": "White · cream",
+    "fr": "Blanc · crème",
+    "pt": "Branco · creme",
+    "es": "Blanco · crema",
+    "ar": "أبيض · كريمي"
+  },
+  "Nâu · be": {
+    "en": "Brown · beige",
+    "fr": "Brun · beige",
+    "pt": "Castanho · bege",
+    "es": "Marrón · beige",
+    "ar": "بني · بيج"
+  },
+  "Đỏ · hồng": {
+    "en": "Red · pink",
+    "fr": "Rouge · rose",
+    "pt": "Vermelho · rosa",
+    "es": "Rojo · rosa",
+    "ar": "أحمر · وردي"
+  },
+  "Cam · vàng": {
+    "en": "Orange · yellow",
+    "fr": "Orange · jaune",
+    "pt": "Laranja · amarelo",
+    "es": "Naranja · amarillo",
+    "ar": "برتقالي · أصفر"
+  },
+  "Xanh lá": {
+    "en": "Green",
+    "fr": "Vert",
+    "pt": "Verde",
+    "es": "Verde",
+    "ar": "أخضر"
+  },
+  "Xanh dương · tím": {
+    "en": "Blue · purple",
+    "fr": "Bleu · violet",
+    "pt": "Azul · roxo",
+    "es": "Azul · morado",
+    "ar": "أزرق · بنفسجي"
+  },
+  "Ánh kim · vân búa": {
+    "en": "Metallic · hammertone",
+    "fr": "Métallisé · martelé",
+    "pt": "Metalizado · martelado",
+    "es": "Metalizado · martillado",
+    "ar": "معدني · مطروق"
+  },
+  "Đen nhám OTL — màu máy thật": {
+    "en": "OTL matte black — the real machine colour",
+    "fr": "Noir mat OTL — la couleur réelle de la machine",
+    "pt": "Preto mate OTL — a cor real da máquina",
+    "es": "Negro mate OTL — el color real de la máquina",
+    "ar": "أسود مطفي OTL — اللون الحقيقي للماكينة"
+  },
+  "Inox xước HL (như máy thật)": {
+    "en": "Brushed HL stainless (as on the real machine)",
+    "fr": "Inox brossé HL (comme sur la machine)",
+    "pt": "Inox escovado HL (como na máquina real)",
+    "es": "Inox cepillado HL (como en la máquina real)",
+    "ar": "فولاذ مقاوم للصدأ مصقول HL (كما في الماكينة)"
+  },
+  "Inox bóng gương": {
+    "en": "Mirror-polished stainless",
+    "fr": "Inox poli miroir",
+    "pt": "Inox polido espelhado",
+    "es": "Inox pulido espejo",
+    "ar": "فولاذ مقاوم للصدأ لامع كالمرآة"
+  },
+  "Xi crôm": {
+    "en": "Chrome",
+    "fr": "Chromé",
+    "pt": "Cromado",
+    "es": "Cromado",
+    "ar": "كروم"
+  },
+  "Xi vàng": {
+    "en": "Gold",
+    "fr": "Doré",
+    "pt": "Dourado",
+    "es": "Dorado",
+    "ar": "ذهبي"
+  },
+  "Xi vàng hồng": {
+    "en": "Rose gold",
+    "fr": "Or rose",
+    "pt": "Ouro rosa",
+    "es": "Oro rosa",
+    "ar": "ذهبي وردي"
+  },
+  "Xi vàng đồng": {
+    "en": "Brass",
+    "fr": "Laiton",
+    "pt": "Latão",
+    "es": "Latón",
+    "ar": "نحاسي أصفر"
+  },
+  "Xi đen bóng": {
+    "en": "Gloss black chrome",
+    "fr": "Chrome noir brillant",
+    "pt": "Cromado preto brilhante",
+    "es": "Cromo negro brillante",
+    "ar": "كروم أسود لامع"
+  },
+  "Xi đồng đỏ": {
+    "en": "Copper",
+    "fr": "Cuivre",
+    "pt": "Cobre",
+    "es": "Cobre",
+    "ar": "نحاسي"
+  },
+  "Tự chọn": {
+    "en": "Custom",
+    "fr": "Sur mesure",
+    "pt": "Personalizado",
+    "es": "Personalizado",
+    "ar": "مخصص"
+  },
+  "Tự chọn màu sơn": {
+    "en": "Choose a custom paint colour",
+    "fr": "Choisir une couleur personnalisée",
+    "pt": "Escolher uma cor personalizada",
+    "es": "Elegir un color personalizado",
+    "ar": "اختر لون طلاء مخصصاً"
+  },
+  "Tự chọn màu sơn bất kỳ": {
+    "en": "Pick any paint colour",
+    "fr": "Choisir n'importe quelle couleur",
+    "pt": "Escolher qualquer cor",
+    "es": "Elegir cualquier color",
+    "ar": "اختر أي لون طلاء"
+  },
+  "Tìm mã màu": {
+    "en": "Search colour code",
+    "fr": "Rechercher un code couleur",
+    "pt": "Pesquisar código de cor",
+    "es": "Buscar código de color",
+    "ar": "ابحث عن رمز اللون"
+  },
+  "Tìm mã, vd M9668A": {
+    "en": "Search code, e.g. M9668A",
+    "fr": "Code, ex. M9668A",
+    "pt": "Código, ex. M9668A",
+    "es": "Código, p. ej. M9668A",
+    "ar": "ابحث عن الرمز، مثل M9668A"
+  },
+  "Không có mã màu này trong bảng.": {
+    "en": "This colour code is not in the chart.",
+    "fr": "Ce code couleur n'est pas dans le nuancier.",
+    "pt": "Este código de cor não está na carta.",
+    "es": "Este código de color no está en la carta.",
+    "ar": "رمز اللون هذا غير موجود في اللوحة."
+  },
+  "Cà phê": {
+    "en": "Coffee",
+    "fr": "Café",
+    "pt": "Café",
+    "es": "Café",
+    "ar": "القهوة"
+  },
+  "Bật / tắt 15 kg cà phê rang trên khay làm nguội": {
+    "en": "Show / hide 15 kg of roasted coffee in the cooling tray",
+    "fr": "Afficher / masquer 15 kg de café torréfié dans le bac de refroidissement",
+    "pt": "Mostrar / ocultar 15 kg de café torrado no tabuleiro de arrefecimento",
+    "es": "Mostrar / ocultar 15 kg de café tostado en la bandeja de enfriamiento",
+    "ar": "إظهار / إخفاء 15 كغ من القهوة المحمصة في صينية التبريد"
+  },
+  "Toàn màn hình": {
+    "en": "Full screen",
+    "fr": "Plein écran",
+    "pt": "Ecrã inteiro",
+    "es": "Pantalla completa",
+    "ar": "ملء الشاشة"
+  },
+  "Xem toàn màn hình": {
+    "en": "View full screen",
+    "fr": "Afficher en plein écran",
+    "pt": "Ver em ecrã inteiro",
+    "es": "Ver a pantalla completa",
+    "ar": "عرض بملء الشاشة"
+  },
+  "Tự xoay": {
+    "en": "Auto-rotate",
+    "fr": "Rotation auto",
+    "pt": "Rotação automática",
+    "es": "Giro automático",
+    "ar": "تدوير تلقائي"
+  },
+  "Xoay tròn tự động": {
+    "en": "Rotate automatically",
+    "fr": "Faire tourner automatiquement",
+    "pt": "Rodar automaticamente",
+    "es": "Girar automáticamente",
+    "ar": "تدوير تلقائي"
+  },
+  "Vừa khung": {
+    "en": "Fit",
+    "fr": "Ajuster",
+    "pt": "Ajustar",
+    "es": "Ajustar",
+    "ar": "ملاءمة"
+  },
+  "Thu phóng vừa khung (F)": {
+    "en": "Zoom to fit (F)",
+    "fr": "Ajuster à la vue (F)",
+    "pt": "Ajustar à vista (F)",
+    "es": "Ajustar a la vista (F)",
+    "ar": "تكبير للملاءمة (F)"
+  },
+  "Về góc nhìn ban đầu (H)": {
+    "en": "Back to the home view (H)",
+    "fr": "Revenir à la vue initiale (H)",
+    "pt": "Voltar à vista inicial (H)",
+    "es": "Volver a la vista inicial (H)",
+    "ar": "العودة إلى العرض الأساسي (H)"
+  },
+  "Công cụ xem 3D": {
+    "en": "3D viewer tools",
+    "fr": "Outils de la vue 3D",
+    "pt": "Ferramentas de visualização 3D",
+    "es": "Herramientas del visor 3D",
+    "ar": "أدوات العارض ثلاثي الأبعاد"
+  },
+  "Trình xem 3D OTL-30": {
+    "en": "OTL-30 3D viewer",
+    "fr": "Vue 3D OTL-30",
+    "pt": "Visualizador 3D OTL-30",
+    "es": "Visor 3D OTL-30",
+    "ar": "عارض OTL-30 ثلاثي الأبعاد"
+  },
+  "Tải mô hình 3D": {
+    "en": "Load 3D model",
+    "fr": "Charger le modèle 3D",
+    "pt": "Carregar modelo 3D",
+    "es": "Cargar modelo 3D",
+    "ar": "تحميل النموذج ثلاثي الأبعاد"
+  },
+  "Chạm để xoay 3D": {
+    "en": "Tap to rotate in 3D",
+    "fr": "Touchez pour pivoter en 3D",
+    "pt": "Toque para rodar em 3D",
+    "es": "Toca para girar en 3D",
+    "ar": "المس للتدوير ثلاثي الأبعاد"
+  },
+  "Mô hình 3D · phối màu": {
+    "en": "3D model · colour configurator",
+    "fr": "Modèle 3D · configurateur de couleurs",
+    "pt": "Modelo 3D · configurador de cores",
+    "es": "Modelo 3D · configurador de colores",
+    "ar": "نموذج ثلاثي الأبعاد · اختيار الألوان"
+  },
+  "Chọn màu cho OTL-30 của bạn.": {
+    "en": "Choose the colours for your OTL-30.",
+    "fr": "Choisissez les couleurs de votre OTL-30.",
+    "pt": "Escolha as cores do seu OTL-30.",
+    "es": "Elige los colores de tu OTL-30.",
+    "ar": "اختر ألوان OTL-30 الخاصة بك."
+  },
+  "Mặt trước": {
+    "en": "Front",
+    "fr": "Face avant",
+    "pt": "Frente",
+    "es": "Frente",
+    "ar": "الواجهة الأمامية"
+  },
+  "Phía sau, bên trái": {
+    "en": "Rear left",
+    "fr": "Arrière gauche",
+    "pt": "Traseira esquerda",
+    "es": "Trasera izquierda",
+    "ar": "الخلف من اليسار"
+  },
+  "Mặt gang và cửa xả": {
+    "en": "Cast-iron front and discharge door",
+    "fr": "Façade en fonte et porte de vidange",
+    "pt": "Frente em ferro fundido e porta de descarga",
+    "es": "Frente de hierro fundido y puerta de descarga",
+    "ar": "الواجهة الحديدية وباب التفريغ"
+  },
+  "Ảnh render cỡ lớn": {
+    "en": "Large render",
+    "fr": "Rendu grand format",
+    "pt": "Render em tamanho grande",
+    "es": "Render en tamaño grande",
+    "ar": "صورة عرض كبيرة"
+  },
+  "Ảnh trước": {
+    "en": "Previous image",
+    "fr": "Image précédente",
+    "pt": "Imagem anterior",
+    "es": "Imagen anterior",
+    "ar": "الصورة السابقة"
+  },
+  "Ảnh sau": {
+    "en": "Next image",
+    "fr": "Image suivante",
+    "pt": "Imagem seguinte",
+    "es": "Imagen siguiente",
+    "ar": "الصورة التالية"
+  },
+  "Đang dựng ảnh…": {
+    "en": "Rendering image…",
+    "fr": "Rendu de l'image…",
+    "pt": "A gerar a imagem…",
+    "es": "Generando la imagen…",
+    "ar": "جارٍ إنشاء الصورة…"
+  },
+  "Sao chép": {
+    "en": "Copy",
+    "fr": "Copier",
+    "pt": "Copiar",
+    "es": "Copiar",
+    "ar": "نسخ"
+  },
+  "Sao chép email": {
+    "en": "Copy email",
+    "fr": "Copier l'e-mail",
+    "pt": "Copiar e-mail",
+    "es": "Copiar correo",
+    "ar": "نسخ البريد الإلكتروني"
+  },
+  "Sao chép số điện thoại": {
+    "en": "Copy phone number",
+    "fr": "Copier le numéro",
+    "pt": "Copiar número de telefone",
+    "es": "Copiar número de teléfono",
+    "ar": "نسخ رقم الهاتف"
+  },
+  "Sao chép toàn bộ thông tin liên hệ": {
+    "en": "Copy all contact details",
+    "fr": "Copier toutes les coordonnées",
+    "pt": "Copiar todos os contactos",
+    "es": "Copiar todos los datos de contacto",
+    "ar": "نسخ جميع بيانات الاتصال"
+  },
+  "Sao chép địa chỉ nhà máy": {
+    "en": "Copy factory address",
+    "fr": "Copier l'adresse de l'usine",
+    "pt": "Copiar morada da fábrica",
+    "es": "Copiar dirección de la fábrica",
+    "ar": "نسخ عنوان المصنع"
+  },
+  "Sao chép địa chỉ văn phòng": {
+    "en": "Copy office address",
+    "fr": "Copier l'adresse du bureau",
+    "pt": "Copiar morada do escritório",
+    "es": "Copiar dirección de la oficina",
+    "ar": "نسخ عنوان المكتب"
+  },
+  "Nhắn tin": {
+    "en": "Message us",
+    "fr": "Écrivez-nous",
+    "pt": "Envie mensagem",
+    "es": "Escríbenos",
+    "ar": "راسلنا"
+  },
+  "Nhắn tin với OTL": {
+    "en": "Message OTL",
+    "fr": "Écrire à OTL",
+    "pt": "Enviar mensagem à OTL",
+    "es": "Escribir a OTL",
+    "ar": "راسل OTL"
+  },
+  "Mã QR Zalo": {
+    "en": "Zalo QR code",
+    "fr": "Code QR Zalo",
+    "pt": "Código QR Zalo",
+    "es": "Código QR de Zalo",
+    "ar": "رمز QR لتطبيق Zalo"
+  },
+  "Quét bằng Zalo trên điện thoại": {
+    "en": "Scan with Zalo on your phone",
+    "fr": "Scannez avec Zalo sur votre téléphone",
+    "pt": "Leia com o Zalo no telemóvel",
+    "es": "Escanea con Zalo en tu teléfono",
+    "ar": "امسح الرمز بتطبيق Zalo على هاتفك"
+  },
+  "Tìm hiểu thêm": {
+    "en": "Learn more",
+    "fr": "En savoir plus",
+    "pt": "Saiba mais",
+    "es": "Más información",
+    "ar": "اعرف المزيد"
+  },
+  "Xem thêm.": {
+    "en": "See more.",
+    "fr": "Voir plus.",
+    "pt": "Ver mais.",
+    "es": "Ver más.",
+    "ar": "عرض المزيد."
+  },
+  "Xem kỹ hơn.": {
+    "en": "Take a closer look.",
+    "fr": "Regardez de plus près.",
+    "pt": "Veja de perto.",
+    "es": "Míralo de cerca.",
+    "ar": "ألقِ نظرة أقرب."
+  },
+  "Chủ lực": {
+    "en": "Best seller",
+    "fr": "Best-seller",
+    "pt": "Mais vendido",
+    "es": "Más vendido",
+    "ar": "الأكثر مبيعاً"
+  },
+  "Theo yêu cầu": {
+    "en": "Built to order",
+    "fr": "Sur commande",
+    "pt": "Por encomenda",
+    "es": "Bajo pedido",
+    "ar": "حسب الطلب"
+  },
+  "Công ty": {
+    "en": "Company",
+    "fr": "Entreprise",
+    "pt": "Empresa",
+    "es": "Empresa",
+    "ar": "الشركة"
+  },
+  "Văn phòng": {
+    "en": "Office",
+    "fr": "Bureau",
+    "pt": "Escritório",
+    "es": "Oficina",
+    "ar": "المكتب"
+  },
+  "Nhà máy": {
+    "en": "Factory",
+    "fr": "Usine",
+    "pt": "Fábrica",
+    "es": "Fábrica",
+    "ar": "المصنع"
+  },
+  "Điện thoại": {
+    "en": "Phone",
+    "fr": "Téléphone",
+    "pt": "Telefone",
+    "es": "Teléfono",
+    "ar": "الهاتف"
+  },
+  "Đường dây nóng": {
+    "en": "Hotline",
+    "fr": "Assistance téléphonique",
+    "pt": "Linha direta",
+    "es": "Línea directa",
+    "ar": "الخط الساخن"
+  },
+  "Tên *": {
+    "en": "Name *",
+    "fr": "Nom *",
+    "pt": "Nome *",
+    "es": "Nombre *",
+    "ar": "الاسم *"
+  },
+  "Quốc gia *": {
+    "en": "Country *",
+    "fr": "Pays *",
+    "pt": "País *",
+    "es": "País *",
+    "ar": "الدولة *"
+  },
+  "hoặc": {
+    "en": "or",
+    "fr": "ou",
+    "pt": "ou",
+    "es": "o",
+    "ar": "أو"
+  },
+  "Năng suất": {
+    "en": "Capacity",
+    "fr": "Capacité",
+    "pt": "Capacidade",
+    "es": "Capacidad",
+    "ar": "السعة"
+  },
+  "Năng suất mỗi mẻ": {
+    "en": "Batch capacity",
+    "fr": "Capacité par fournée",
+    "pt": "Capacidade por lote",
+    "es": "Capacidad por lote",
+    "ar": "سعة الدفعة"
+  },
+  "Mỗi mẻ": {
+    "en": "Per batch",
+    "fr": "Par fournée",
+    "pt": "Por lote",
+    "es": "Por lote",
+    "ar": "لكل دفعة"
+  },
+  "mỗi mẻ": {
+    "en": "per batch",
+    "fr": "par fournée",
+    "pt": "por lote",
+    "es": "por lote",
+    "ar": "لكل دفعة"
+  },
+  "kg/giờ": {
+    "en": "kg/hour",
+    "fr": "kg/heure",
+    "pt": "kg/hora",
+    "es": "kg/hora",
+    "ar": "كغ/ساعة"
+  },
+  "Công suất rang": {
+    "en": "Roasting capacity",
+    "fr": "Capacité de torréfaction",
+    "pt": "Capacidade de torra",
+    "es": "Capacidad de tueste",
+    "ar": "سعة التحميص"
+  },
+  "Công suất đầu đốt": {
+    "en": "Burner output",
+    "fr": "Puissance du brûleur",
+    "pt": "Potência do queimador",
+    "es": "Potencia del quemador",
+    "ar": "قدرة الموقد"
+  },
+  "Nguồn điện": {
+    "en": "Power supply",
+    "fr": "Alimentation électrique",
+    "pt": "Alimentação elétrica",
+    "es": "Alimentación eléctrica",
+    "ar": "مصدر الكهرباء"
+  },
+  "Điện năng tiêu thụ": {
+    "en": "Power consumption",
+    "fr": "Consommation électrique",
+    "pt": "Consumo elétrico",
+    "es": "Consumo eléctrico",
+    "ar": "استهلاك الكهرباء"
+  },
+  "Kích thước, mm": {
+    "en": "Dimensions, mm",
+    "fr": "Dimensions, mm",
+    "pt": "Dimensões, mm",
+    "es": "Dimensiones, mm",
+    "ar": "الأبعاد، مم"
+  },
+  "Chế tạo tại Việt Nam": {
+    "en": "Made in Vietnam",
+    "fr": "Fabriqué au Vietnam",
+    "pt": "Fabricado no Vietname",
+    "es": "Fabricado en Vietnam",
+    "ar": "صُنع في فيتنام"
+  },
+  "otlpro.com — bản thiết kế demo": {
+    "en": "otlpro.com — design demo",
+    "fr": "otlpro.com — démo de design",
+    "pt": "otlpro.com — demonstração de design",
+    "es": "otlpro.com — demo de diseño",
+    "ar": "otlpro.com — نموذج تصميم تجريبي"
+  },
+  "Kéo trái / chuột giữa: xoay ·": {
+    "en": "Left drag / middle mouse: rotate ·",
+    "fr": "Glisser à gauche / bouton central : pivoter ·",
+    "pt": "Arrastar com o botão esquerdo / do meio: rodar ·",
+    "es": "Arrastrar con el botón izquierdo / central: girar ·",
+    "ar": "السحب بالزر الأيسر / الأوسط: تدوير ·"
+  },
+  "1 ngón: xoay · 2 ngón: dời, phóng to": {
+    "en": "1 finger: rotate · 2 fingers: pan, zoom",
+    "fr": "1 doigt : pivoter · 2 doigts : déplacer, zoomer",
+    "pt": "1 dedo: rodar · 2 dedos: mover, ampliar",
+    "es": "1 dedo: girar · 2 dedos: mover, ampliar",
+    "ar": "إصبع واحد: تدوير · إصبعان: تحريك وتكبير"
+  },
+  "vừa khung ·": {
+    "en": "fit ·",
+    "fr": "ajuster ·",
+    "pt": "ajustar ·",
+    "es": "ajustar ·",
+    "ar": "ملاءمة ·"
+  },
+  "{n} cụm · {n} tam giác": {
+    "ar": "{n} مجموعة · {n} مثلث",
+    "fr": "{n} ensembles · {n} triangles",
+    "es": "{n} conjuntos · {n} triángulos",
+    "en": "{n} assemblies · {n} triangles",
+    "pt": "{n} conjuntos · {n} triângulos"
+  },
+  "Đang tải mô hình 3D…": {
+    "ar": "جارٍ تحميل النموذج ثلاثي الأبعاد…",
+    "fr": "Chargement du modèle 3D…",
+    "es": "Cargando el modelo 3D…",
+    "en": "Loading the 3D model…",
+    "pt": "A carregar o modelo 3D…"
+  },
+  "© 2026 Công ty TNHH Công Nghiệp OTL. Bảo lưu mọi quyền.": {
+    "fr": "© 2026 OTL Industrial Co., Ltd. Tous droits réservés.",
+    "es": "© 2026 OTL Industrial Co., Ltd. Todos los derechos reservados.",
+    "en": "© 2026 OTL Industrial Co., Ltd. All rights reserved.",
+    "pt": "© 2026 OTL Industrial Co., Ltd. Todos os direitos reservados.",
+    "ar": "© 2026 OTL Industrial Co., Ltd. جميع الحقوق محفوظة."
+  }
+}
