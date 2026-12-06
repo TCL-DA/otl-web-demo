@@ -1,25 +1,1339 @@
 {
-  "_ghi_chu": "Bang mau dung chung: web (may3d.py, xem3d.js) + Blender (web3d_5_render_bien_the.py). son.hex = sRGB; son.goc = giu mau dung trong Blender. xi.c = mau tuyen tinh, xi.r = do nham.",
-  "son": [
-    {"k": "den", "hex": "#1d1e20", "ten": "Đen nhám", "goc": true},
-    {"k": "trang", "hex": "#e9e8e3", "ten": "Trắng sứ"},
-    {"k": "xam", "hex": "#6b6e73", "ten": "Xám graphite"},
-    {"k": "do", "hex": "#a51e22", "ten": "Đỏ OTL"},
-    {"k": "navy", "hex": "#1e2d4a", "ten": "Xanh navy"},
-    {"k": "reu", "hex": "#3c4a3a", "ten": "Xanh rêu"},
-    {"k": "kem", "hex": "#d8ccb2", "ten": "Kem"},
-    {"k": "nau", "hex": "#4a3226", "ten": "Nâu cà phê"}
+ "nguon": "Màu sơn đo từ ảnh chụp 6 tờ bảng màu sơn tĩnh điện TNP & HD (06/12/2026), đã cân bằng trắng theo nền giấy — gần đúng, đối chiếu tấm mẫu thật trước khi chốt.",
+ "nhom": [
+  [
+   "den",
+   "Đen"
   ],
-  "_xi_nguon": "c = he so phan xa F0 tuyen tinh cua kim loai THAT (bang PBR physicallybased.info / Hoffman): vang (1.000,0.766,0.336), dong thau (0.887,0.789,0.434), dong do (0.955,0.638,0.538), crom (0.550,0.556,0.554); inox ~ crom+niken+sat; vang hong = hop kim Au-Cu (uoc luong giua vang va dong do); xi den = PVD/crom den.",
-  "xi": [
-    {"k": "bong", "mau": "#c4c3c0", "ten": "Inox bóng", "c": [0.63, 0.62, 0.6], "r": 0.14},
-    {"k": "xuoc", "mau": "#a8a7a4", "ten": "Inox xước", "c": [0.63, 0.62, 0.6], "r": 0.34},
-    {"k": "crom", "mau": "#c3c5c4", "ten": "Xi crôm", "c": [0.55, 0.556, 0.554], "r": 0.05},
-    {"k": "vang", "mau": "#ffe29e", "ten": "Xi vàng", "c": [1.0, 0.766, 0.336], "r": 0.12},
-    {"k": "vangdong", "mau": "#f2e4ad", "ten": "Xi vàng đồng", "c": [0.887, 0.789, 0.434], "r": 0.16},
-    {"k": "dongdo", "mau": "#fad0c0", "ten": "Xi đồng đỏ", "c": [0.955, 0.638, 0.538], "r": 0.16},
-    {"k": "hong", "mau": "#f9d6b6", "ten": "Xi vàng hồng", "c": [0.975, 0.68, 0.47], "r": 0.14},
-    {"k": "den", "mau": "#3a3b3e", "ten": "Xi đen bóng", "c": [0.045, 0.045, 0.05], "r": 0.12}
+  [
+   "xam",
+   "Xám"
   ],
-  "goc_anh": [["truoc", "Mặt trước"], ["sau-trai", "Phía sau, bên trái"], ["chi-tiet", "Mặt gang và cửa xả"]]
+  [
+   "trang",
+   "Trắng · kem"
+  ],
+  [
+   "nau",
+   "Nâu · be"
+  ],
+  [
+   "do",
+   "Đỏ · hồng"
+  ],
+  [
+   "cam",
+   "Cam · vàng"
+  ],
+  [
+   "xanhla",
+   "Xanh lá"
+  ],
+  [
+   "xanhduong",
+   "Xanh dương · tím"
+  ],
+  [
+   "kim",
+   "Ánh kim · vân búa"
+  ]
+ ],
+ "son": [
+  {
+   "k": "otl",
+   "ma": "OTL",
+   "ten": "Đen nhám OTL — màu máy thật",
+   "hex": "#1d1e20",
+   "ht": "tron",
+   "nhom": "den"
+  },
+  {
+   "k": "P2043AH",
+   "ma": "P2043AH",
+   "hex": "#922525",
+   "ht": "tron",
+   "nhom": "do"
+  },
+  {
+   "k": "M2089A",
+   "ma": "M2089A",
+   "hex": "#4d1c25",
+   "ht": "tron",
+   "nhom": "do"
+  },
+  {
+   "k": "M2094A",
+   "ma": "M2094A",
+   "hex": "#422428",
+   "ht": "tron",
+   "nhom": "do"
+  },
+  {
+   "k": "P2166A",
+   "ma": "P2166A",
+   "hex": "#8a4045",
+   "ht": "tron",
+   "nhom": "do"
+  },
+  {
+   "k": "M2280A",
+   "ma": "M2280A",
+   "hex": "#fea1a3",
+   "ht": "tron",
+   "nhom": "do"
+  },
+  {
+   "k": "M2281W",
+   "ma": "M2281W",
+   "hex": "#f29eaa",
+   "ht": "san",
+   "nhom": "do"
+  },
+  {
+   "k": "M2283A",
+   "ma": "M2283A",
+   "hex": "#e69bb2",
+   "ht": "tron",
+   "nhom": "do"
+  },
+  {
+   "k": "M3005A",
+   "ma": "M3005A",
+   "hex": "#e4cfbb",
+   "ht": "tron",
+   "nhom": "kim"
+  },
+  {
+   "k": "M3020A",
+   "ma": "M3020A",
+   "hex": "#e15429",
+   "ht": "tron",
+   "nhom": "do"
+  },
+  {
+   "k": "M3023WS",
+   "ma": "M3023WS",
+   "hex": "#d4482c",
+   "ht": "san",
+   "nhom": "do"
+  },
+  {
+   "k": "M4022A",
+   "ma": "M4022A",
+   "hex": "#f2d168",
+   "ht": "tron",
+   "nhom": "cam"
+  },
+  {
+   "k": "M4032A",
+   "ma": "M4032A",
+   "hex": "#ffc32d",
+   "ht": "tron",
+   "nhom": "cam"
+  },
+  {
+   "k": "M4037A",
+   "ma": "M4037A",
+   "hex": "#ffd022",
+   "ht": "tron",
+   "nhom": "cam"
+  },
+  {
+   "k": "M4042A",
+   "ma": "M4042A",
+   "hex": "#fcc53a",
+   "ht": "tron",
+   "nhom": "cam"
+  },
+  {
+   "k": "M5010A",
+   "ma": "M5010A",
+   "hex": "#0072ba",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "M5015A",
+   "ma": "M5015A",
+   "hex": "#5f459e",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "M5023A",
+   "ma": "M5023A",
+   "hex": "#023280",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "M5029A",
+   "ma": "M5029A",
+   "hex": "#022d7a",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "M5057A",
+   "ma": "M5057A",
+   "hex": "#7dacd8",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "M5057W",
+   "ma": "M5057W",
+   "hex": "#9bbae4",
+   "ht": "san",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "M5139A",
+   "ma": "M5139A",
+   "hex": "#151c35",
+   "ht": "tron",
+   "nhom": "den"
+  },
+  {
+   "k": "M5200A",
+   "ma": "M5200A",
+   "hex": "#0a1356",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "S5203ACT",
+   "ma": "S5203ACT",
+   "hex": "#09295b",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "M5572A",
+   "ma": "M5572A",
+   "hex": "#376cbd",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "M6083A",
+   "ma": "M6083A",
+   "hex": "#c2e6c9",
+   "ht": "tron",
+   "nhom": "xanhla"
+  },
+  {
+   "k": "M6083W",
+   "ma": "M6083W",
+   "hex": "#d2e7cd",
+   "ht": "san",
+   "nhom": "trang"
+  },
+  {
+   "k": "M6085A",
+   "ma": "M6085A",
+   "hex": "#738f74",
+   "ht": "tron",
+   "nhom": "xanhla"
+  },
+  {
+   "k": "M6090WS",
+   "ma": "M6090WS",
+   "hex": "#7c9a7c",
+   "ht": "san",
+   "nhom": "xanhla"
+  },
+  {
+   "k": "M8009A",
+   "ma": "M8009A",
+   "hex": "#5f6361",
+   "ht": "tron",
+   "nhom": "kim"
+  },
+  {
+   "k": "M8024A",
+   "ma": "M8024A",
+   "hex": "#b9bebc",
+   "ht": "tron",
+   "nhom": "kim"
+  },
+  {
+   "k": "M8182W",
+   "ma": "M8182W",
+   "hex": "#5c615e",
+   "ht": "san",
+   "nhom": "kim"
+  },
+  {
+   "k": "M8184W",
+   "ma": "M8184W",
+   "hex": "#79676c",
+   "ht": "san",
+   "nhom": "kim"
+  },
+  {
+   "k": "M8187W",
+   "ma": "M8187W",
+   "hex": "#1a140f",
+   "ht": "san",
+   "nhom": "kim"
+  },
+  {
+   "k": "M8667A",
+   "ma": "M8667A",
+   "hex": "#404447",
+   "ht": "tron",
+   "nhom": "xam"
+  },
+  {
+   "k": "M8766A",
+   "ma": "M8766A",
+   "hex": "#ccba86",
+   "ht": "tron",
+   "nhom": "kim"
+  },
+  {
+   "k": "M8902A",
+   "ma": "M8902A",
+   "hex": "#f4f4f4",
+   "ht": "tron",
+   "nhom": "kim"
+  },
+  {
+   "k": "M8966A",
+   "ma": "M8966A",
+   "hex": "#929188",
+   "ht": "tron",
+   "nhom": "xam"
+  },
+  {
+   "k": "M9018A",
+   "ma": "M9018A",
+   "hex": "#a8aea0",
+   "ht": "tron",
+   "nhom": "xam"
+  },
+  {
+   "k": "M9018B",
+   "ma": "M9018B",
+   "hex": "#a9b0a4",
+   "ht": "tron",
+   "nhom": "xam"
+  },
+  {
+   "k": "M9018W",
+   "ma": "M9018W",
+   "hex": "#b8bbad",
+   "ht": "san",
+   "nhom": "xam"
+  },
+  {
+   "k": "M9028A",
+   "ma": "M9028A",
+   "hex": "#5b6567",
+   "ht": "tron",
+   "nhom": "xam"
+  },
+  {
+   "k": "M9029A",
+   "ma": "M9029A",
+   "hex": "#6d7b79",
+   "ht": "tron",
+   "nhom": "xam"
+  },
+  {
+   "k": "M9042A",
+   "ma": "M9042A",
+   "hex": "#cbc7aa",
+   "ht": "tron",
+   "nhom": "nau"
+  },
+  {
+   "k": "M9051F",
+   "ma": "M9051F",
+   "hex": "#858b85",
+   "ht": "tron",
+   "nhom": "xam"
+  },
+  {
+   "k": "M9076WS",
+   "ma": "M9076WS",
+   "hex": "#b5ad8e",
+   "ht": "san",
+   "nhom": "nau"
+  },
+  {
+   "k": "M9077A",
+   "ma": "M9077A",
+   "hex": "#a6a282",
+   "ht": "tron",
+   "nhom": "nau"
+  },
+  {
+   "k": "M9079W",
+   "ma": "M9079W",
+   "hex": "#959173",
+   "ht": "san",
+   "nhom": "nau"
+  },
+  {
+   "k": "M9442W",
+   "ma": "M9442W",
+   "hex": "#aea893",
+   "ht": "san",
+   "nhom": "nau"
+  },
+  {
+   "k": "M9443W",
+   "ma": "M9443W",
+   "hex": "#565d5f",
+   "ht": "san",
+   "nhom": "xam"
+  },
+  {
+   "k": "M9656A",
+   "ma": "M9656A",
+   "hex": "#c2c0b3",
+   "ht": "tron",
+   "nhom": "xam"
+  },
+  {
+   "k": "M9660AS",
+   "ma": "M9660AS",
+   "hex": "#1c1b1a",
+   "ht": "tron",
+   "nhom": "den"
+  },
+  {
+   "k": "M9668A",
+   "ma": "M9668A",
+   "hex": "#23272e",
+   "ht": "tron",
+   "nhom": "den"
+  },
+  {
+   "k": "M9676A",
+   "ma": "M9676A",
+   "hex": "#1e1c1c",
+   "ht": "tron",
+   "nhom": "den"
+  },
+  {
+   "k": "M9696C",
+   "ma": "M9696C",
+   "hex": "#8c897d",
+   "ht": "tron",
+   "nhom": "xam"
+  },
+  {
+   "k": "M9697A",
+   "ma": "M9697A",
+   "hex": "#ada986",
+   "ht": "tron",
+   "nhom": "nau"
+  },
+  {
+   "k": "M9697W",
+   "ma": "M9697W",
+   "hex": "#b1ad90",
+   "ht": "san",
+   "nhom": "nau"
+  },
+  {
+   "k": "M6181W",
+   "ma": "M6181W",
+   "hex": "#4e8424",
+   "ht": "san",
+   "nhom": "xanhla"
+  },
+  {
+   "k": "M6210A",
+   "ma": "M6210A",
+   "hex": "#88c644",
+   "ht": "tron",
+   "nhom": "xanhla"
+  },
+  {
+   "k": "M6210W",
+   "ma": "M6210W",
+   "hex": "#a7d57b",
+   "ht": "san",
+   "nhom": "xanhla"
+  },
+  {
+   "k": "M7050W",
+   "ma": "M7050W",
+   "hex": "#f4efe9",
+   "ht": "san",
+   "nhom": "trang"
+  },
+  {
+   "k": "M7051W",
+   "ma": "M7051W",
+   "hex": "#c9bd8b",
+   "ht": "san",
+   "nhom": "cam"
+  },
+  {
+   "k": "M7221A",
+   "ma": "M7221A",
+   "hex": "#f1d88f",
+   "ht": "tron",
+   "nhom": "cam"
+  },
+  {
+   "k": "M7244B",
+   "ma": "M7244B",
+   "hex": "#6f6c64",
+   "ht": "tron",
+   "nhom": "kim"
+  },
+  {
+   "k": "M7246W",
+   "ma": "M7246W",
+   "hex": "#7c796f",
+   "ht": "san",
+   "nhom": "kim"
+  },
+  {
+   "k": "M7251T",
+   "ma": "M7251T",
+   "hex": "#3a2720",
+   "ht": "tron",
+   "nhom": "nau"
+  },
+  {
+   "k": "M7253T",
+   "ma": "M7253T",
+   "hex": "#3a372f",
+   "ht": "tron",
+   "nhom": "xam"
+  },
+  {
+   "k": "M7262A",
+   "ma": "M7262A",
+   "hex": "#131118",
+   "ht": "tron",
+   "nhom": "den"
+  },
+  {
+   "k": "M7278W",
+   "ma": "M7278W",
+   "hex": "#d5c49d",
+   "ht": "san",
+   "nhom": "nau"
+  },
+  {
+   "k": "M7281A",
+   "ma": "M7281A",
+   "hex": "#c4bb9c",
+   "ht": "tron",
+   "nhom": "nau"
+  },
+  {
+   "k": "M7283T",
+   "ma": "M7283T",
+   "hex": "#aea283",
+   "ht": "tron",
+   "nhom": "nau"
+  },
+  {
+   "k": "M7288W",
+   "ma": "M7288W",
+   "hex": "#cdc7a8",
+   "ht": "san",
+   "nhom": "nau"
+  },
+  {
+   "k": "M7290C",
+   "ma": "M7290C",
+   "hex": "#cdc5a3",
+   "ht": "tron",
+   "nhom": "nau"
+  },
+  {
+   "k": "P7321A",
+   "ma": "P7321A",
+   "hex": "#b8ab92",
+   "ht": "tron",
+   "nhom": "nau"
+  },
+  {
+   "k": "M7445W",
+   "ma": "M7445W",
+   "hex": "#ede0bb",
+   "ht": "san",
+   "nhom": "cam"
+  },
+  {
+   "k": "M7678W",
+   "ma": "M7678W",
+   "hex": "#b9ab83",
+   "ht": "san",
+   "nhom": "nau"
+  },
+  {
+   "k": "M7683WS",
+   "ma": "M7683WS",
+   "hex": "#97896c",
+   "ht": "san",
+   "nhom": "nau"
+  },
+  {
+   "k": "M7690T",
+   "ma": "M7690T",
+   "hex": "#322823",
+   "ht": "tron",
+   "nhom": "den"
+  },
+  {
+   "k": "M7880A",
+   "ma": "M7880A",
+   "hex": "#e8d9c3",
+   "ht": "tron",
+   "nhom": "trang"
+  },
+  {
+   "k": "M7883A",
+   "ma": "M7883A",
+   "hex": "#e8ddbf",
+   "ht": "tron",
+   "nhom": "cam"
+  },
+  {
+   "k": "M7887B",
+   "ma": "M7887B",
+   "hex": "#e7d7b3",
+   "ht": "tron",
+   "nhom": "cam"
+  },
+  {
+   "k": "M8008H",
+   "ma": "M8008H",
+   "hex": "#3e3e3e",
+   "ht": "san",
+   "nhom": "kim"
+  },
+  {
+   "k": "M8017TD",
+   "ma": "M8017TD",
+   "hex": "#8b8b82",
+   "ht": "tron",
+   "nhom": "xam"
+  },
+  {
+   "k": "M8033H",
+   "ma": "M8033H",
+   "hex": "#323e34",
+   "ht": "san",
+   "nhom": "kim"
+  },
+  {
+   "k": "M8180W",
+   "ma": "M8180W",
+   "hex": "#282325",
+   "ht": "san",
+   "nhom": "kim"
+  },
+  {
+   "k": "M0150A",
+   "ma": "M0150A",
+   "hex": "#e2dcc6",
+   "ht": "tron",
+   "nhom": "trang"
+  },
+  {
+   "k": "M0151A",
+   "ma": "M0151A",
+   "hex": "#e8e5d4",
+   "ht": "tron",
+   "nhom": "trang"
+  },
+  {
+   "k": "M0163A",
+   "ma": "M0163A",
+   "hex": "#ebeedf",
+   "ht": "tron",
+   "nhom": "trang"
+  },
+  {
+   "k": "M0169A",
+   "ma": "M0169A",
+   "hex": "#ebe7d3",
+   "ht": "tron",
+   "nhom": "trang"
+  },
+  {
+   "k": "M0170F",
+   "ma": "M0170F",
+   "hex": "#f9f1d3",
+   "ht": "tron",
+   "nhom": "trang"
+  },
+  {
+   "k": "M0172X",
+   "ma": "M0172X",
+   "hex": "#fcf8e7",
+   "ht": "tron",
+   "nhom": "trang"
+  },
+  {
+   "k": "M0174A",
+   "ma": "M0174A",
+   "hex": "#f4f4f4",
+   "ht": "tron",
+   "nhom": "trang"
+  },
+  {
+   "k": "M0178A",
+   "ma": "M0178A",
+   "hex": "#f4f4f4",
+   "ht": "tron",
+   "nhom": "trang"
+  },
+  {
+   "k": "M0181A",
+   "ma": "M0181A",
+   "hex": "#faf4d8",
+   "ht": "tron",
+   "nhom": "trang"
+  },
+  {
+   "k": "M0191A",
+   "ma": "M0191A",
+   "hex": "#ecede1",
+   "ht": "tron",
+   "nhom": "trang"
+  },
+  {
+   "k": "M0195A",
+   "ma": "M0195A",
+   "hex": "#c7cfe0",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "M0197WS",
+   "ma": "M0197WS",
+   "hex": "#f7f3e3",
+   "ht": "san",
+   "nhom": "trang"
+  },
+  {
+   "k": "M0210T",
+   "ma": "M0210T",
+   "hex": "#f6f1dd",
+   "ht": "tron",
+   "nhom": "trang"
+  },
+  {
+   "k": "M0215D",
+   "ma": "M0215D",
+   "hex": "#fffaeb",
+   "ht": "tron",
+   "nhom": "trang"
+  },
+  {
+   "k": "M1025D",
+   "ma": "M1025D",
+   "hex": "#1a1e27",
+   "ht": "tron",
+   "nhom": "den"
+  },
+  {
+   "k": "M1062X",
+   "ma": "M1062X",
+   "hex": "#32343b",
+   "ht": "tron",
+   "nhom": "xam"
+  },
+  {
+   "k": "P1106T",
+   "ma": "P1106T",
+   "hex": "#212228",
+   "ht": "tron",
+   "nhom": "den"
+  },
+  {
+   "k": "M1114T",
+   "ma": "M1114T",
+   "hex": "#22232b",
+   "ht": "tron",
+   "nhom": "den"
+  },
+  {
+   "k": "M1116L",
+   "ma": "M1116L",
+   "hex": "#181a20",
+   "ht": "san",
+   "nhom": "den"
+  },
+  {
+   "k": "M2000FRL",
+   "ma": "M2000FRL",
+   "hex": "#ff5b8e",
+   "ht": "tron",
+   "nhom": "do"
+  },
+  {
+   "k": "M2004A-TRS",
+   "ma": "M2004A-TRS",
+   "hex": "#160d20",
+   "ht": "tron",
+   "nhom": "den"
+  },
+  {
+   "k": "M2023W",
+   "ma": "M2023W",
+   "hex": "#ab2a29",
+   "ht": "san",
+   "nhom": "do"
+  },
+  {
+   "k": "M2041W",
+   "ma": "M2041W",
+   "hex": "#882223",
+   "ht": "san",
+   "nhom": "do"
+  },
+  {
+   "k": "M2041A",
+   "ma": "M2041A",
+   "hex": "#90272b",
+   "ht": "tron",
+   "nhom": "do"
+  },
+  {
+   "k": "M2044A",
+   "ma": "M2044A",
+   "hex": "#8e2324",
+   "ht": "tron",
+   "nhom": "do"
+  },
+  {
+   "k": "M2272A",
+   "ma": "M2272A",
+   "hex": "#9b336b",
+   "ht": "tron",
+   "nhom": "do"
+  },
+  {
+   "k": "M2280W",
+   "ma": "M2280W",
+   "hex": "#fc9ca1",
+   "ht": "san",
+   "nhom": "do"
+  },
+  {
+   "k": "M2288D",
+   "ma": "M2288D",
+   "hex": "#f9d7ce",
+   "ht": "tron",
+   "nhom": "do"
+  },
+  {
+   "k": "P2300A-TRS",
+   "ma": "P2300A-TRS",
+   "hex": "#e11f2b",
+   "ht": "tron",
+   "nhom": "kim"
+  },
+  {
+   "k": "P3027T",
+   "ma": "P3027T",
+   "hex": "#ffa277",
+   "ht": "tron",
+   "nhom": "cam"
+  },
+  {
+   "k": "M3035FRL",
+   "ma": "M3035FRL",
+   "hex": "#ffb94b",
+   "ht": "tron",
+   "nhom": "cam"
+  },
+  {
+   "k": "M3051D",
+   "ma": "M3051D",
+   "hex": "#dc776f",
+   "ht": "tron",
+   "nhom": "do"
+  },
+  {
+   "k": "M3401A",
+   "ma": "M3401A",
+   "hex": "#cf473f",
+   "ht": "tron",
+   "nhom": "do"
+  },
+  {
+   "k": "M4004A-TRS",
+   "ma": "M4004A-TRS",
+   "hex": "#ffffb8",
+   "ht": "tron",
+   "nhom": "kim"
+  },
+  {
+   "k": "M4008FRL",
+   "ma": "M4008FRL",
+   "hex": "#ffff6e",
+   "ht": "tron",
+   "nhom": "cam"
+  },
+  {
+   "k": "M4026A",
+   "ma": "M4026A",
+   "hex": "#ffae58",
+   "ht": "tron",
+   "nhom": "kim"
+  },
+  {
+   "k": "P4027W",
+   "ma": "P4027W",
+   "hex": "#f1822c",
+   "ht": "san",
+   "nhom": "cam"
+  },
+  {
+   "k": "M4028A",
+   "ma": "M4028A",
+   "hex": "#ffbb2c",
+   "ht": "tron",
+   "nhom": "cam"
+  },
+  {
+   "k": "M5002A-TRS",
+   "ma": "M5002A-TRS",
+   "hex": "#17182c",
+   "ht": "tron",
+   "nhom": "den"
+  },
+  {
+   "k": "M5006D",
+   "ma": "M5006D",
+   "hex": "#acd7e2",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "M5020A",
+   "ma": "M5020A",
+   "hex": "#171349",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "M5022A",
+   "ma": "M5022A",
+   "hex": "#003a87",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "M5022C",
+   "ma": "M5022C",
+   "hex": "#003e8c",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "M5023W",
+   "ma": "M5023W",
+   "hex": "#003889",
+   "ht": "san",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "M5198A",
+   "ma": "M5198A",
+   "hex": "#101d50",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "M5205A",
+   "ma": "M5205A",
+   "hex": "#1a5666",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "M5034A",
+   "ma": "M5034A",
+   "hex": "#0092bf",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "M5446A",
+   "ma": "M5446A",
+   "hex": "#141831",
+   "ht": "tron",
+   "nhom": "den"
+  },
+  {
+   "k": "M6002A-TRS",
+   "ma": "M6002A-TRS",
+   "hex": "#13291c",
+   "ht": "tron",
+   "nhom": "den"
+  },
+  {
+   "k": "M6004FRL",
+   "ma": "M6004FRL",
+   "hex": "#12f74d",
+   "ht": "tron",
+   "nhom": "xanhla"
+  },
+  {
+   "k": "M6007D",
+   "ma": "M6007D",
+   "hex": "#74c9c7",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "P6139A",
+   "ma": "P6139A",
+   "hex": "#141e2a",
+   "ht": "tron",
+   "nhom": "den"
+  },
+  {
+   "k": "PS6150ACT",
+   "ma": "PS6150ACT",
+   "hex": "#1a2726",
+   "ht": "tron",
+   "nhom": "den"
+  },
+  {
+   "k": "M6170A",
+   "ma": "M6170A",
+   "hex": "#182e29",
+   "ht": "tron",
+   "nhom": "den"
+  },
+  {
+   "k": "M6174A",
+   "ma": "M6174A",
+   "hex": "#8cd13e",
+   "ht": "tron",
+   "nhom": "xanhla"
+  },
+  {
+   "k": "M6177A",
+   "ma": "M6177A",
+   "hex": "#71d1c1",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "M6157A",
+   "ma": "M6157A",
+   "hex": "#122526",
+   "ht": "tron",
+   "nhom": "den"
+  },
+  {
+   "k": "M6182A",
+   "ma": "M6182A",
+   "hex": "#8fd6c3",
+   "ht": "tron",
+   "nhom": "xanhla"
+  },
+  {
+   "k": "M6183A",
+   "ma": "M6183A",
+   "hex": "#295e3e",
+   "ht": "tron",
+   "nhom": "xanhla"
+  },
+  {
+   "k": "M6184A",
+   "ma": "M6184A",
+   "hex": "#72b750",
+   "ht": "tron",
+   "nhom": "xanhla"
+  },
+  {
+   "k": "M6185A",
+   "ma": "M6185A",
+   "hex": "#c5e16b",
+   "ht": "tron",
+   "nhom": "xanhla"
+  },
+  {
+   "k": "M6212A",
+   "ma": "M6212A",
+   "hex": "#297f4e",
+   "ht": "tron",
+   "nhom": "xanhla"
+  },
+  {
+   "k": "M6215A",
+   "ma": "M6215A",
+   "hex": "#7aa8af",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "M6282A",
+   "ma": "M6282A",
+   "hex": "#8addd6",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "M7051WS",
+   "ma": "M7051WS",
+   "hex": "#d0c495",
+   "ht": "san",
+   "nhom": "nau"
+  },
+  {
+   "k": "M7054W",
+   "ma": "M7054W",
+   "hex": "#ebe2c3",
+   "ht": "san",
+   "nhom": "trang"
+  },
+  {
+   "k": "M7057A",
+   "ma": "M7057A",
+   "hex": "#e4debf",
+   "ht": "tron",
+   "nhom": "trang"
+  },
+  {
+   "k": "M7120A",
+   "ma": "M7120A",
+   "hex": "#844837",
+   "ht": "tron",
+   "nhom": "do"
+  },
+  {
+   "k": "M7128A",
+   "ma": "M7128A",
+   "hex": "#d7ae79",
+   "ht": "tron",
+   "nhom": "cam"
+  },
+  {
+   "k": "M7235A",
+   "ma": "M7235A",
+   "hex": "#eddba8",
+   "ht": "tron",
+   "nhom": "cam"
+  },
+  {
+   "k": "M7235W",
+   "ma": "M7235W",
+   "hex": "#f0e3b3",
+   "ht": "san",
+   "nhom": "cam"
+  },
+  {
+   "k": "M7237A",
+   "ma": "M7237A",
+   "hex": "#473830",
+   "ht": "tron",
+   "nhom": "nau"
+  },
+  {
+   "k": "M7237T",
+   "ma": "M7237T",
+   "hex": "#403128",
+   "ht": "tron",
+   "nhom": "nau"
+  },
+  {
+   "k": "M7237W",
+   "ma": "M7237W",
+   "hex": "#3f3126",
+   "ht": "san",
+   "nhom": "nau"
+  },
+  {
+   "k": "M7241ALF",
+   "ma": "M7241ALF",
+   "hex": "#ceb275",
+   "ht": "tron",
+   "nhom": "cam"
+  },
+  {
+   "k": "M7260D",
+   "ma": "M7260D",
+   "hex": "#312929",
+   "ht": "tron",
+   "nhom": "nau"
+  },
+  {
+   "k": "M7280W",
+   "ma": "M7280W",
+   "hex": "#d3d1bb",
+   "ht": "san",
+   "nhom": "trang"
+  },
+  {
+   "k": "M7284W",
+   "ma": "M7284W",
+   "hex": "#c1bb9c",
+   "ht": "san",
+   "nhom": "nau"
+  },
+  {
+   "k": "M7686T",
+   "ma": "M7686T",
+   "hex": "#c2b891",
+   "ht": "tron",
+   "nhom": "nau"
+  },
+  {
+   "k": "M7693A",
+   "ma": "M7693A",
+   "hex": "#b89f77",
+   "ht": "tron",
+   "nhom": "nau"
+  },
+  {
+   "k": "M7695W",
+   "ma": "M7695W",
+   "hex": "#a89370",
+   "ht": "san",
+   "nhom": "nau"
+  },
+  {
+   "k": "M7697A",
+   "ma": "M7697A",
+   "hex": "#7a6d56",
+   "ht": "tron",
+   "nhom": "nau"
+  },
+  {
+   "k": "M7881A",
+   "ma": "M7881A",
+   "hex": "#ebebe6",
+   "ht": "tron",
+   "nhom": "trang"
+  },
+  {
+   "k": "P8007H",
+   "ma": "P8007H",
+   "hex": "#45484c",
+   "ht": "san",
+   "nhom": "kim"
+  }
+ ],
+ "xi": [
+  {
+   "k": "bong",
+   "ten": "Inox bóng gương",
+   "c": [
+    0.63,
+    0.62,
+    0.6
+   ],
+   "r": 0.06,
+   "lop": "bong",
+   "hex": "#d4d3d0"
+  },
+  {
+   "k": "xuoc",
+   "ten": "Inox xước",
+   "c": [
+    0.63,
+    0.62,
+    0.6
+   ],
+   "r": 0.28,
+   "lop": "xuoc",
+   "hex": "#b7b6b3"
+  },
+  {
+   "k": "crom",
+   "ten": "Xi crôm",
+   "c": [
+    0.55,
+    0.556,
+    0.554
+   ],
+   "r": 0.04,
+   "lop": "bong",
+   "hex": "#e3e5e8"
+  },
+  {
+   "k": "vang",
+   "ten": "Xi vàng",
+   "c": [
+    1.0,
+    0.766,
+    0.336
+   ],
+   "r": 0.06,
+   "lop": "bong",
+   "hex": "#f1cf7e"
+  },
+  {
+   "k": "vangdong",
+   "ten": "Xi vàng đồng",
+   "c": [
+    0.887,
+    0.789,
+    0.434
+   ],
+   "r": 0.08,
+   "lop": "bong",
+   "hex": "#e3d49f"
+  },
+  {
+   "k": "dongdo",
+   "ten": "Xi đồng đỏ",
+   "c": [
+    0.955,
+    0.638,
+    0.538
+   ],
+   "r": 0.08,
+   "lop": "bong",
+   "hex": "#f2b7a6"
+  },
+  {
+   "k": "hong",
+   "ten": "Xi vàng hồng",
+   "c": [
+    0.975,
+    0.68,
+    0.47
+   ],
+   "r": 0.07,
+   "lop": "bong",
+   "hex": "#f5c4a0"
+  },
+  {
+   "k": "den",
+   "ten": "Xi đen bóng",
+   "c": [
+    0.045,
+    0.045,
+    0.05
+   ],
+   "r": 0.06,
+   "lop": "bong",
+   "hex": "#3a3a3d"
+  }
+ ],
+ "goc_anh": [
+  [
+   "truoc",
+   "Mặt trước"
+  ],
+  [
+   "sau-trai",
+   "Phía sau, bên trái"
+  ],
+  [
+   "chi-tiet",
+   "Mặt gang và cửa xả"
+  ]
+ ]
 }
