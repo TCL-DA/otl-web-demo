@@ -138,7 +138,7 @@ DONG_BO = r"""(th)=>{const T=window.__TP,q=s=>[...document.querySelectorAll(s)],
  o.D10=lg.length===1?(th==='dark'?/lg-d/.test(lg[0].className):/lg-l/.test(lg[0].className)):false;o.D10_chi=lg.map(i=>i.className);
  // D11 ảnh có 4 góc cùng màu cực trắng/cực đen, nằm trên nền ngược tông
  const cv=document.createElement('canvas');cv.width=cv.height=8;const g=cv.getContext('2d',{willReadFrequently:true});const lac=[];
- q('main img').filter(i=>T.vis(i)&&i.complete&&i.naturalWidth>60&&!i.closest('[data-k],.photo,.g-cover,figure.ph')).forEach(i=>{try{g.clearRect(0,0,8,8);g.drawImage(i,0,0,8,8);const p=[[0,0],[7,0],[0,7],[7,7]].map(([x,y])=>g.getImageData(x,y,1,1).data);
+ q('main img').filter(i=>T.vis(i)&&i.complete&&i.naturalWidth>60&&!i.closest('[data-k],.photo,.g-cover,figure.ph,.g-art-cover,.g-art-im')).forEach(i=>{try{g.clearRect(0,0,8,8);g.drawImage(i,0,0,8,8);const p=[[0,0],[7,0],[0,7],[7,7]].map(([x,y])=>g.getImageData(x,y,1,1).data);
    if(p.some(c=>c[3]<250))return;const l=p.map(c=>T.L([c[0],c[1],c[2]]));const nen=T.L(T.bg(i.parentElement));
    if(l.every(v=>v>.85)&&nen<.2)lac.push('trang '+i.getAttribute('src'));if(l.every(v=>v<.02)&&nen>.6)lac.push('den '+i.getAttribute('src'))}catch(e){}});
  o.D11=lac.slice(0,3);
@@ -257,6 +257,12 @@ TOGGLE = r"""async()=>{await new Promise(r=>setTimeout(r,1600));const d=document
  return Object.assign(o,{t0,n0,m0,r0})}"""
 
 
+NHAN_GD = {  # chữ phải có trong nhãn nút đổi giao diện, theo thứ tiếng
+    "vi": r"giao diện|sáng|tối", "en": r"\b(mode|theme|light|dark)\b", "fr": r"mode|thème|clair|sombre",
+    "pt": r"modo|tema|claro|escuro", "es": r"modo|tema|claro|oscuro", "ar": r"الوضع|المظهر|الفاتح|الداكن",
+}
+
+
 def cham_x(b, url, url_khac):
     G, chi = {}, {}
     ctx = b.new_context(viewport={"width": 1440, "height": 900}, color_scheme="light")
@@ -271,6 +277,12 @@ def cham_x(b, url, url_khac):
           const m=[...document.querySelectorAll('meta[name=theme-color]')].find(m=>!m.media||matchMedia(m.media).matches);
           return {t:d.dataset.theme||'dark',n:(b.getAttribute('aria-label')||b.textContent||'').trim(),kt:window.__khongTai===1,r:h1&&h1.getBoundingClientRect().top+scrollY,
           m:(document.querySelector('meta[name=theme-color]:not([media])')||m||{}).content}}""")
+        # X02: nhãn nút theo ĐÚNG thứ tiếng của trang — trước và sau khi bấm (bản dịch không được lòi nhãn tiếng Việt)
+        ngu = re.match(r".*/apple/(en|fr|pt|es|ar)/", url)
+        ngu = ngu.group(1) if ngu else "vi"
+        nhan = NHAN_GD[ngu]
+        G["X02"] = bool(re.search(nhan, o["n0"], re.I)) and bool(re.search(nhan, sau["n"], re.I))
+        chi["X02"] = [o["n0"], sau["n"]]
         G["X04"] = sau["t"] != o["t0"]; G["X03"] = sau["n"] != o["n0"]; G["X05"] = sau["kt"]
         G["X08"] = o["r0"] is None or abs((sau["r"] or 0) - o["r0"]) <= 1
         G["X14"] = sau["m"] != o["m0"]; chi["X14"] = [o["m0"], sau["m"]]
@@ -279,7 +291,7 @@ def cham_x(b, url, url_khac):
         pg.goto(url_khac, wait_until="load")
         G["X07"] = pg.evaluate("document.documentElement.dataset.theme||'dark'") == sau["t"]
         pg.evaluate("localStorage.removeItem('otl-theme')")
-    h = (SITE / url.rsplit("/", 1)[1]).read_text(encoding="utf-8")
+    h = (SITE / url.split("/apple/", 1)[1].split("#")[0]).read_text(encoding="utf-8")   # en/index.html đọc đúng bản dịch
     head = h[:h.find("</head>")]
     i_s = head.find("otl-theme"); i_c = head.find('rel="stylesheet"')
     G["X15"] = 0 <= i_s < (i_c if i_c >= 0 else 10 ** 9)
