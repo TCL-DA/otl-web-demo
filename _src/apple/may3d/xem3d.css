@@ -22,16 +22,17 @@
 .x3d-b[aria-pressed="true"]{background:var(--x-on);color:#fff}
 
 /* bảng màu */
-.x3d-mau{grid-area:mau;border-left:1px solid var(--x-line);overflow-y:auto;overscroll-behavior:contain;max-height:min(74vh,700px);scrollbar-width:thin}
+/* bảng màu không cuộn: khung 3D cao theo bảng màu (canvas tự co theo ResizeObserver) */
+.x3d-mau{grid-area:mau;border-left:1px solid var(--x-line)}
 .x3d-khoi{padding:14px 16px;border-bottom:1px solid var(--x-line);min-width:0}
 .x3d-khoi:last-child{border-bottom:0}
 .x3d-hang{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
 .x3d-hang b{font-weight:600;font-size:14px}
 .x3d-ten{font-size:12.5px;color:var(--x-ink2);text-align:right;font-variant-numeric:tabular-nums}
 .x3d-loc{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
-.x3d-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.x3d-tabs::-webkit-scrollbar{display:none}
-.x3d-tabs button{flex:0 0 auto;height:34px;padding:0 12px;border:1px solid var(--x-line);border-radius:999px;background:none;cursor:pointer;font-size:12.5px;white-space:nowrap}
+/* 06/12 Thành "ủa phải lăn chuột à???": tab nhóm màu XUỐNG DÒNG, hiện đủ 9 nhóm, không cuộn ngang */
+.x3d-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.x3d-tabs button{flex:0 0 auto;height:32px;padding:0 11px;border:1px solid var(--x-line);border-radius:999px;background:none;cursor:pointer;font-size:12.5px;white-space:nowrap}
 .x3d-tabs button:hover{border-color:#55575c}
 .x3d-tabs button[aria-selected="true"]{background:var(--x-ink);color:#161617;border-color:var(--x-ink)}
 .x3d-tabs button:focus-visible{outline:2px solid var(--x-on);outline-offset:1px}
@@ -44,12 +45,12 @@
 .x3d-sw button i{display:block;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff38;outline:2px solid transparent;outline-offset:2px}
 .x3d-sw button.san i{background-clip:padding-box}
 .x3d-sw button.san i::after{content:"";display:block;width:100%;height:100%;border-radius:50%;border:1px dashed #ffffff70;box-sizing:border-box;transform:scale(.62)}
-.x3d-sw button span{font-size:10.5px;color:var(--x-ink2);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.x3d-sw button span{font-size:12px;color:var(--x-ink2);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .x3d-sw button:hover i{outline-color:#55575c}
 .x3d-sw button[aria-pressed="true"] i{outline-color:var(--x-on)}
 .x3d-sw button[aria-pressed="true"] span{color:var(--x-ink)}
 .x3d-sw button:focus-visible{outline:2px solid var(--x-on);outline-offset:0}
-.x3d-tuy{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:44px;padding:3px 0;cursor:pointer;color:var(--x-ink2);font-size:10.5px;border-radius:10px}
+.x3d-tuy{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:44px;padding:3px 0;cursor:pointer;color:var(--x-ink2);font-size:12px;border-radius:10px}
 .x3d-tuy input{width:34px;height:34px;padding:0;border:1px solid #ffffff38;border-radius:50%;background:none;cursor:pointer;overflow:hidden;
   outline:2px solid transparent;outline-offset:2px;-webkit-appearance:none;appearance:none}
 .x3d-tuy input::-webkit-color-swatch-wrapper{padding:0}
@@ -60,7 +61,7 @@
 .x3d-rong{margin:8px 0 0;color:var(--x-ink2);font-size:12.5px}
 
 /* khung 3D */
-.x3d-vp{grid-area:vp;position:relative;background:var(--x-vp);overflow:hidden;height:min(74vh,700px);min-height:420px;touch-action:pan-y}
+.x3d-vp{grid-area:vp;position:relative;background:var(--x-vp);overflow:hidden;height:auto;min-height:max(420px,min(74vh,700px));touch-action:pan-y}
 .x3d-vp.cu-on{touch-action:none}
 .x3d-cv,.x3d-cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .x3d-vp.drag{cursor:grabbing}
@@ -120,7 +121,6 @@ html.x3d-khoa,html.x3d-khoa body{overflow:hidden}
   .x3d{grid-template-columns:minmax(0,1fr);grid-template-areas:"bar" "vp" "mau" "foot"}
   .x3d-mau{border-left:0;border-top:1px solid var(--x-line);max-height:none;overflow:visible}
   .x3d-vp{height:min(62vh,600px);min-height:340px}
-  .x3d-sw-son{max-height:236px;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
   .x3d.x3d-fs{grid-template-rows:auto 1fr auto auto}
   .x3d.x3d-fs .x3d-mau{max-height:34vh;overflow-y:auto}
   .x3d:fullscreen .x3d-mau{max-height:34vh;overflow-y:auto}

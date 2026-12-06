@@ -205,14 +205,7 @@ lb?.addEventListener('click', ev => {
   const a = ev.target.closest('[data-lb]')?.dataset.lb;
   if (ev.target === lb || a === 'dong') lb.close();
   else if (a === 'truoc' || a === 'sau') { lbGoc = (lbGoc + (a === 'sau' ? 1 : figs.length - 1)) % figs.length; veLon(); }
-  else if (a === 'tai') lbCv.toBlob(b => {
-    if (!b) return;
-    const x = document.createElement('a');
-    x.href = URL.createObjectURL(b);
-    x.download = `OTL-30_${figs[lbGoc].dataset.goc}_${ST.tuy ? ST.tuy.slice(1) : ST.son.k}_${ST.xi.k}.jpg`;
-    x.click();
-    setTimeout(() => URL.revokeObjectURL(x.href), 4000);
-  }, 'image/jpeg', 0.92);
+  // 06/12 Thành: không cho tải / chụp — đã bỏ nút "Tải ảnh"
 });
 lb?.addEventListener('keydown', ev => {
   if (ev.key === 'ArrowRight') lb.querySelector('[data-lb="sau"]').click();

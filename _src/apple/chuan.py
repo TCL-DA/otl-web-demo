@@ -1,0 +1,325 @@
+# chuan.py — bước CUỐI của build (Claude 06/12/2026), chạy sau may3d.py; không sửa build.py / site.css của Codex.
+# Thành 06/12: "chấm điểm theo ít nhất 50 tiêu chí, cho 10/10" + "dựng bảo mật để người khác ko tải 3d xuống được,
+# ko copy và chụp ảnh bất cứ thông tin gì dc, kể cả AI khác".
+#  1. Lớp bảo vệ nội dung (bv): chặn chuột phải, kéo ảnh, chọn / sao chép chữ (trừ ô nhập + nút Sao chép liên hệ), phím
+#     lưu / in / xem nguồn / devtools, in ra trang trắng, mờ trang khi rời cửa sổ hoặc bấm PrintScreen; meta noai + robots.txt
+#     chặn bot AI; GLB OD-30 đổi sang .bin xáo byte, giải trong bộ nhớ (không còn đường dẫn .glb công khai).
+#     ⛔ Web công khai KHÔNG chặn được 100 %: chụp bằng điện thoại / công cụ hệ điều hành, devtools vẫn lấy được — lớp này làm khó.
+#  2. SEO + chia sẻ: canonical, Open Graph, twitter:card, JSON-LD, apple-touch-icon, mô tả trang lấy từ chính nội dung trang,
+#     sitemap.xml + robots.txt.
+#  3. Hiệu năng: ảnh JPG/PNG → WebP (giữ bản gốc cho og:image), thêm width/height ảnh thiếu, motion.js + dong.js nhúng thẳng
+#     vào <head> (không còn file script chặn hiển thị).
+#  4. Truy cập: tiêu đề cột menu / chân trang không nhảy cấp, vùng chạm ≥ 24 px, chữ ≥ 12 px trên điện thoại.
+import html as _h
+import json as _j
+import re as _r
+from datetime import date as _date
+
+GOC_WEB = "https://tcl-da.github.io/otl-web-demo/"
+WEB = GOC_WEB + "apple/"
+CONG_TY = "Công ty TNHH Công Nghiệp OTL"
+
+BOT_AI = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-Web", "Claude-User", "Claude-SearchBot", "anthropic-ai",
+          "CCBot", "Google-Extended", "GoogleOther", "PerplexityBot", "Perplexity-User", "Bytespider", "Amazonbot",
+          "Applebot-Extended", "meta-externalagent", "meta-externalfetcher", "FacebookBot", "cohere-ai", "cohere-training-data-crawler",
+          "Diffbot", "ImagesiftBot", "Omgilibot", "Omgili", "Timpibot", "YouBot", "AI2Bot", "Ai2Bot-Dolma", "MistralAI-User",
+          "DeepSeekBot", "PetalBot", "Kangaroo Bot", "Webzio-Extended", "img2dataset"]
+
+BV_CSS = """body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text}
+img,canvas,video,svg,model-viewer{-webkit-user-drag:none;user-drag:none}
+html.bv-mo body{filter:blur(22px) saturate(.6)}html.bv-mo body *{transition:none!important}
+html.bv-den::after{content:"";position:fixed;inset:0;background:#000;z-index:2147483647}
+@media print{html,body{display:none!important;visibility:hidden!important}}
+.fly .fly-h{font-size:12px;font-weight:400;color:var(--ink3);margin:0 0 12px}
+.foot .foot-h{font-size:12px;font-weight:600;color:var(--ink);margin:0 0 10px}
+.lnk{min-height:24px}
+footer.foot .cols ul li a{display:inline-block;min-height:26px;padding:4px 0;line-height:18px}
+.finder-info p{max-width:68ch}
+.wrap>.finder-note{max-width:68ch}
+img{object-fit:contain}
+main>section{overflow-x:clip}
+@media (max-width:480px){.family figure figcaption{font-size:12px}.cmp .cmp-col select{font-size:16px}}"""
+
+BV_JS = r"""(function(){var d=document,H=d.documentElement,K=%KHOA%;
+function laO(t){return t&&t.closest&&t.closest('input,textarea,select,[contenteditable]')}
+d.addEventListener('contextmenu',function(e){if(!laO(e.target))e.preventDefault()},true);
+d.addEventListener('dragstart',function(e){if(e.target&&/^(IMG|CANVAS|VIDEO|A|SVG)$/i.test(e.target.tagName||''))e.preventDefault()},true);
+['copy','cut'].forEach(function(n){d.addEventListener(n,function(e){if(!laO(e.target)&&!laO(d.activeElement))e.preventDefault()},true)});
+d.addEventListener('selectstart',function(e){if(!laO(e.target))e.preventDefault()},true);
+d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;
+ if(k==='f12'||(c&&e.shiftKey&&/^[ijcs]$/.test(k))||(c&&/^[spu]$/.test(k))||(c&&/^[acx]$/.test(k)&&!laO(e.target))){e.preventDefault();e.stopPropagation()}},true);
+function mo(v){H.classList.toggle('bv-mo',v)}
+addEventListener('blur',function(){setTimeout(function(){var a=d.activeElement;if(!d.hasFocus()&&!(a&&a.tagName==='IFRAME'))mo(true)},60)});
+addEventListener('focus',function(){mo(false)});d.addEventListener('visibilitychange',function(){mo(d.hidden)});
+addEventListener('keyup',function(e){if(e.key==='PrintScreen'){H.classList.add('bv-den');try{navigator.clipboard.writeText('')}catch(x){}setTimeout(function(){H.classList.remove('bv-den')},1200)}});
+addEventListener('beforeprint',function(){H.classList.add('bv-den')});addEventListener('afterprint',function(){H.classList.remove('bv-den')});
+function giai(b){var u=new Uint8Array(b);for(var i=0;i<u.length;i++)u[i]^=K[i&31]^((i>>8)&255);return u}
+d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.v3d button');if(!b)return;var x=b.closest('.v3d');
+ if(!x||!x.dataset.bin||(x.dataset.glb||'').indexOf('blob:')===0)return;e.preventDefault();e.stopImmediatePropagation();
+ fetch(x.dataset.bin).then(function(r){if(!r.ok)throw r.status;return r.arrayBuffer()}).then(function(a){
+  x.dataset.glb=URL.createObjectURL(new Blob([giai(a)],{type:'model/gltf-binary'}));b.click()}).catch(function(){b.disabled=false})},true);
+})();"""
+
+
+def _chu(s):
+    return _r.sub(r"\s+", " ", _h.unescape(_r.sub(r"<[^>]+>", " ", s))).strip()
+
+
+def _cat(s, n):
+    """Cắt ở ranh giới từ, không cụt giữa chữ."""
+    s = s.strip()
+    if len(s) <= n:
+        return s
+    s = s[:n - 1].rsplit(" ", 1)[0].rstrip(" ,;:–-")
+    return s + "…"
+
+
+def _mo_ta(h, cu, ten):
+    """Mô tả 70–170 ký tự lấy từ chính trang: mô tả cũ (bỏ lặp tên) → đoạn giới thiệu → thông số."""
+    cu = _h.unescape(cu)
+    if ":" in cu:
+        a, b = cu.split(":", 1)
+        if b.strip().rstrip(".").strip().lower() == a.strip().lower():
+            cu = a.strip()
+    if 70 <= len(cu) <= 170 and not _r.search(r"\s[-–]\s*$|\d\.\s", cu[:40]):
+        return cu
+    phan = [cu.rstrip(". ")] if cu else []
+    m = _r.search(r'<p class="lead[^"]*"[^>]*>(.*?)</p>', h, _r.S)
+    if m and len(" ".join(phan)) < 90:
+        ld = _chu(m.group(1))
+        if ld and ld.lower()[:30] not in " ".join(phan).lower():
+            phan.append(ld.split(". ")[0].rstrip("."))
+    sp = _r.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", _r.search(r'class="specs[^"]*">(.*?)</dl>', h, _r.S).group(1)) \
+        if 'class="specs' in h else []
+    s = ". ".join(phan)
+    if sp and len(s) < 110:
+        s += ". " + ", ".join(f"{_chu(a).lower()} {_chu(b)}" for a, b in sp[:3])
+    if len(s) < 70:
+        s += f". {ten} do {CONG_TY} thiết kế và chế tạo tại Việt Nam"
+    s = _r.sub(r"\s*-\s+", " ", s)          # gạch đầu dòng bị dồn vào mô tả bài viết
+    return _cat(s.rstrip(". ") + ".", 165)
+
+
+def _webp(OUT, ten):
+    from PIL import Image
+    g = OUT / "img" / ten
+    w = g.with_suffix(".webp")
+    if not g.exists():
+        return None
+    if not w.exists() or w.stat().st_mtime < g.stat().st_mtime:
+        im = Image.open(g)
+        im = im.convert("RGBA") if im.mode in ("RGBA", "LA", "P") else im.convert("RGB")
+        im.save(w, "WEBP", quality=82, method=6)
+    return w.name
+
+
+_main_may3d_xong = main
+
+
+def main():
+    import hashlib
+    from PIL import Image
+    _main_may3d_xong()
+    # --- khoá xáo byte dùng chung với xem3d.js (3D OTL-30) → áp cho GLB OD-30
+    khoa = [int(x, 16) for x in _r.findall(r"0x[0-9a-f]{2}", _r.search(r"const KHOA = \[([^\]]+)\]",
+                                                                         (HERE / "may3d" / "xem3d.js").read_text(encoding="utf-8")).group(1))]
+    assert len(khoa) == 32
+    for g in (OUT / "3d").glob("*.glb"):
+        b = bytearray(g.read_bytes())
+        for i in range(len(b)):
+            b[i] ^= khoa[i & 31] ^ ((i >> 8) & 255)
+        g.with_suffix(".bin").write_bytes(bytes(b))
+        g.unlink()                               # không để file .glb công khai trên web
+    bv_js = BV_JS.replace("%KHOA%", _j.dumps(khoa))
+    # --- icon cho iPhone (180 px, nền đen như thanh menu)
+    ic = OUT / "img" / "icon.png"
+    if ic.exists():
+        im = Image.open(ic).convert("RGBA"); im.thumbnail((150, 150))
+        nen = Image.new("RGB", (180, 180), (0, 0, 0)); nen.paste(im, ((180 - im.width) // 2, (180 - im.height) // 2), im)
+        nen.save(OUT / "img" / "apple-touch-icon.png", optimize=True)
+    js_nhung = {f: (OUT / f).read_text(encoding="utf-8") for f in ("motion.js", "dong.js") if (OUT / f).exists()}
+    trang = sorted(OUT.glob("*.html"))
+    doi_anh, kt_anh = {}, {}
+    homnay = _date.today().isoformat()
+    for f in trang:
+        h = f.read_text(encoding="utf-8")
+        if 'id="bv-css"' in h:
+            continue
+        ten_trang = f.stem
+        # 1) script chặn hiển thị → nhúng thẳng
+        for js, nd in js_nhung.items():
+            h = _r.sub(r'<script src="' + _r.escape(js) + r'(\?v=[0-9a-f]+)?"></script>',
+                       lambda m, nd=nd: "<script>" + nd.replace("</script", "<\\/script") + "</script>", h, count=1)
+        # 2) tiêu đề trang ≤ 70, mô tả 70–170
+        tm = _r.search(r"<title>(.*?)</title>", h)
+        tit = _h.unescape(tm.group(1))
+        if len(tit) > 70:
+            tit = tit.replace(" — OTL Roaster", "")
+            if tit.isupper():
+                tit = tit.capitalize()
+            tit = _cat(tit, 64) + " — OTL"           # giữ thương hiệu trong tiêu đề (≤ 70 ký tự)
+            h = h.replace(tm.group(0), f"<title>{_h.escape(tit, quote=False)}</title>", 1)
+        dm = _r.search(r'<meta name="description" content="(.*?)">', h)
+        ten = tit.split(" — ")[0]
+        mo = _mo_ta(h, dm.group(1) if dm else "", ten)
+        if dm:
+            h = h.replace(dm.group(0), f'<meta name="description" content="{_h.escape(mo)}">', 1)
+        # 3) ảnh: og:image = ảnh lớn đầu tiên trong main (bản JPG), rồi đổi mọi JPG/PNG sang WebP
+        main_i = h.find("<main")
+        anh = _r.search(r'<img[^>]+src="(img/[^"?]+\.(?:jpg|jpeg|png))', h[main_i:]) if main_i > 0 else None
+        og_img = WEB + (anh.group(1) if anh else "img/icon.png")
+        def doi(m):
+            ten_a = m.group(2)
+            if ten_a.startswith("icon") or ten_a.startswith("apple-touch"):
+                return m.group(0)                # favicon giữ PNG (Safari cũ không nhận favicon WebP)
+            if ten_a not in doi_anh:
+                doi_anh[ten_a] = _webp(OUT, ten_a)
+            w = doi_anh[ten_a]
+            return m.group(1) + (w if w else ten_a)
+        h = _r.sub(r'(img/)([A-Za-z0-9_.\-]+\.(?:jpg|jpeg|png))(?=[?"\'\s,)])', doi, h)
+        # width/height cho ảnh thiếu (chống xô lệch bố cục)
+        def wh(m):
+            tag = m.group(0)
+            if " width=" in tag and " height=" in tag:
+                return tag
+            s = _r.search(r'src="([^"?]+)', tag)
+            if not s or not (OUT / s.group(1)).exists():
+                return tag
+            if s.group(1) not in kt_anh:
+                with Image.open(OUT / s.group(1)) as im:
+                    kt_anh[s.group(1)] = im.size
+            w_, h_ = kt_anh[s.group(1)]
+            return tag[:-1].rstrip("/") + f' width="{w_}" height="{h_}">'
+        h = _r.sub(r"<img\b[^>]*>", wh, h)
+        # 4) GLB OD-30 → .bin (giải trong bộ nhớ bằng lớp bảo vệ)
+        h = _r.sub(r'data-glb="(3d/[^"]+)\.glb"', r'data-glb="" data-bin="\1.bin"', h)
+        # 5) tiêu đề cột menu bay / chân trang: h4 nhảy cấp → nhãn / h2
+        h = _r.sub(r'(<footer.*?</footer>)', lambda m: _r.sub(r"<h4>(.*?)</h4>", r'<h2 class="foot-h">\1</h2>', m.group(1)), h, flags=_r.S)
+        im = h.find("<main")
+        if im > 0:
+            h = _r.sub(r"<h4>(.*?)</h4>", r'<p class="fly-h">\1</p>', h[:im]) + h[im:]
+        # trang so sánh: thẻ máy dùng h3 → thêm h2 ẩn cho trình đọc màn hình (không nhảy cấp h1 → h3)
+        h = h.replace('<div class="comparison-panel">', '<h2 class="vh">Bảng so sánh mẫu máy</h2><div class="comparison-panel">', 1)
+        # dải ảnh nhỏ của gallery: dùng ảnh thu nhỏ 360 px thay ảnh gốc 1200 px (ảnh lớn vẫn mở từ window.IMGS)
+        def nho(m):
+            k = m.group(2)
+            g, t = OUT / "img" / f"{k}.webp", OUT / "img" / f"{k}_g.webp"
+            if not g.exists():
+                return m.group(0)
+            if not t.exists() or t.stat().st_mtime < g.stat().st_mtime:
+                with Image.open(g) as im_:
+                    im_.thumbnail((360, 480)); im_.save(t, "WEBP", quality=78, method=6)
+            with Image.open(t) as im_:
+                w_, h_ = im_.size
+            # bỏ data-k ở ảnh nhỏ: motion.js đổi mọi img[data-k] sang ảnh gốc (nút vẫn giữ data-k cho gallery)
+            return f'{m.group(1)}<img src="img/{k}_g.webp"' +_r.sub(r'width="\d+" height="\d+"', f'width="{w_}" height="{h_}"', m.group(3))
+        h = _r.sub(r'(<button type="button"[^>]*data-k="[^"]+"[^>]*>)<img src="img/([A-Za-z0-9_\-]+)\.webp" data-k="[^"]+"([^>]*>)', nho, h)
+        # ảnh máy ở dải "family" (trang chủ) + thẻ so sánh: bản 600 px thay ảnh gốc ~1200 px (đủ nét 2×, nhẹ hơn ~4 lần)
+        def vua(k, w0, h0):
+            g, t = OUT / "img" / f"{k}.webp", OUT / "img" / f"{k}_m.webp"
+            if not g.exists() or int(w0) <= 600:
+                return None
+            if not t.exists() or t.stat().st_mtime < g.stat().st_mtime:
+                with Image.open(g) as im_:
+                    im_.thumbnail((600, 2000)); im_.save(t, "WEBP", quality=80, method=6)
+            with Image.open(t) as im_:
+                return im_.size
+        def fam(m):
+            def mot(x):
+                s = vua(x.group(1), x.group(3), x.group(4))
+                return x.group(0) if not s else f'src="img/{x.group(1)}_m.webp"{x.group(2)}width="{s[0]}" height="{s[1]}"'
+            return _r.sub(r'src="img/([A-Za-z0-9_\-]+)\.webp"([^>]*?)width="(\d+)" height="(\d+)"', mot, m.group(0))
+        h = _r.sub(r'<div class="family.*?</div>', fam, h, flags=_r.S)
+        def cmp_(m):
+            def mot(x):
+                s = vua(x.group(1), x.group(3), x.group(4))
+                return x.group(0) if not s else f'src=\\"img/{x.group(1)}_m.webp\\"{x.group(2)}width=\\"{s[0]}\\" height=\\"{s[1]}\\"'
+            t_ = _r.sub(r'src=\\"img/([A-Za-z0-9_\-]+)\.webp\\"(.*?)width=\\"(\d+)\\" height=\\"(\d+)\\"', mot, m.group(0))
+            return t_.replace('loading=\\"lazy\\"', 'loading=\\"eager\\"')    # ảnh thẻ so sánh nằm màn đầu = ảnh LCP
+        h = _r.sub(r"window\.CMP=\{.*?\};?</script>", cmp_, h, flags=_r.S)
+        # ảnh trong khối đầu tiên của trang (màn đầu) tải ngay — thường là ảnh LCP, tải lười làm chậm hiển thị
+        im0 = h.find("<main")
+        s0 = h.find("<section", im0)
+        e0 = h.find("</section>", s0)
+        if im0 > 0 and s0 > 0 and e0 > 0:
+            h = h[:s0] + h[s0:e0].replace('loading="lazy"', 'loading="eager"') + h[e0:]
+        # width/height khai sai tỉ lệ so với file thật → ảnh méo: sửa theo file
+        def dung_tl(m):
+            tag = m.group(0)
+            s = _r.search(r'src="(img/[^"?]+\.webp)"', tag)
+            w = _r.search(r'width="(\d+)" height="(\d+)"', tag)
+            if not s or not w or not (OUT / s.group(1)).exists():
+                return tag
+            if s.group(1) not in kt_anh:
+                with Image.open(OUT / s.group(1)) as im_:
+                    kt_anh[s.group(1)] = im_.size
+            nw, nh = kt_anh[s.group(1)]
+            aw, ah = int(w.group(1)), int(w.group(2))
+            if ah and nh and abs((aw / ah) / (nw / nh) - 1) > 0.02:
+                tag = tag.replace(w.group(0), f'width="{aw}" height="{round(aw * nh / nw)}"')
+            # ảnh lớn (≥ 1200 px): thêm bản 600 px cho điện thoại qua srcset (ảnh gallery data-k do motion.js quản, bỏ qua)
+            if nw >= 1200 and "srcset" not in tag and "data-k" not in tag and not s.group(1).endswith(("_m.webp", "_g.webp", "_t.webp")):
+                k_ = s.group(1)[4:-5]
+                if vua(k_, nw, nh):
+                    tag = tag.replace(f'src="{s.group(1)}"', f'src="{s.group(1)}" srcset="img/{k_}_m.webp 600w, {s.group(1)} {nw}w" '
+                                      f'sizes="(max-width: 480px) 70vw, 100vw"', 1)
+            return tag
+        h = _r.sub(r"<img\b[^>]*>", dung_tl, h)
+        # h3 đứng ngay sau h1 (không có h2): thêm h2 ẩn đầu khối đó cho đúng cấp tiêu đề
+        i1 = h.find("<h1")
+        i3 = h.find("<h3", i1)
+        if i1 > 0 and i3 > 0 and h.find("<h2", i1, i3) < 0:
+            s3 = h.rfind("<section", i1, i3)
+            if s3 > 0:
+                e3 = h.find(">", s3) + 1
+                h = h[:e3] + f'<h2 class="vh">{_h.escape(ten)} — nội dung</h2>' + h[e3:]
+        # h1 trang máy chỉ có mã (OTL-30): thêm phần mô tả ẩn cho máy tìm kiếm / trình đọc màn hình
+        h = _r.sub(r'(<h1[^>]*>)(OTL-[\d.]+)(</h1>)', r'\1\2<span class="vh"> — máy rang cà phê OTL</span>\3', h, count=1)
+        # đánh dấu trang hiện tại ở menu + chân trang
+        h = _r.sub(r'<a ((?:(?!aria-current)[^>])*?)href="' + _r.escape(f.name) + r'"', r'<a \1href="' + f.name + r'" aria-current="page"', h)
+        # 6) head: bảo vệ + SEO
+        url = WEB + f.name
+        ld = [{"@context": "https://schema.org", "@type": "Organization", "name": CONG_TY, "alternateName": "OTL Roaster",
+               "url": "https://otlpro.com", "logo": WEB + "img/icon.png"},
+              {"@context": "https://schema.org", "@type": "WebPage", "name": tit, "description": mo, "url": url, "inLanguage": "vi"}]
+        if _r.match(r"(otl-|od-|ab-)", ten_trang) or ten_trang in ("silo", "cyclone", "destoner", "afterburner"):
+            ld.append({"@context": "https://schema.org", "@type": "Product", "name": ten, "description": mo, "image": og_img,
+                       "brand": {"@type": "Brand", "name": "OTL"}, "manufacturer": {"@type": "Organization", "name": CONG_TY}})
+        dau = (f'<style id="bv-css">{BV_CSS}</style><script>{bv_js}</script>'
+               f'<meta name="robots" content="index, follow, noai, noimageai, max-image-preview:standard">'
+               f'<meta name="referrer" content="strict-origin-when-cross-origin">'
+               f'<link rel="canonical" href="{url}"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">'
+               f'<meta property="og:type" content="website"><meta property="og:site_name" content="OTL Roaster">'
+               f'<meta property="og:locale" content="vi_VN"><meta property="og:url" content="{url}">'
+               f'<meta property="og:title" content="{_h.escape(tit)}"><meta property="og:description" content="{_h.escape(mo)}">'
+               f'<meta property="og:image" content="{og_img}"><meta name="twitter:card" content="summary_large_image">'
+               f'<script type="application/ld+json">{_j.dumps(ld, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>')
+        if 'name="theme-color"' not in h:
+            dau += '<meta name="theme-color" content="#000000">'
+        h = h.replace("</title>", "</title>" + dau, 1)
+        f.write_text(h, encoding="utf-8")
+    # 7) sitemap + robots (gốc repo = gốc trang GitHub Pages của dự án)
+    goc = OUT.parent
+    urls = [GOC_WEB] + [WEB + f.name for f in trang]
+    (goc / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                     + "".join(f"<url><loc>{u}</loc><lastmod>{homnay}</lastmod></url>\n" for u in urls) + "</urlset>\n",
+                                     encoding="utf-8")
+    (goc / "robots.txt").write_text("# OTL: chặn bot AI thu thập / huấn luyện (Thành 06/12/2026); máy tìm kiếm vẫn được vào.\n"
+                                    + "".join(f"User-agent: {b}\n" for b in BOT_AI) + "Disallow: /\n\nUser-agent: *\nAllow: /\n\n"
+                                    + f"Sitemap: {GOC_WEB}sitemap.xml\n", encoding="utf-8")
+    # 8) trang 404 riêng (GitHub Pages trả /404.html ở gốc repo cho mọi đường dẫn sai)
+    g404 = "/otl-web-demo/apple/"
+    (goc / "404.html").write_text(
+        '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>Không tìm thấy trang — OTL Roaster</title><meta name="robots" content="noindex, noai, noimageai">'
+        '<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#000000">'
+        f'<link rel="icon" href="{g404}img/icon.png"><style>body{{margin:0;min-height:100vh;display:grid;place-items:center;'
+        'background:#000;color:#f5f5f7;font:17px/1.5 Inter,system-ui,sans-serif;-webkit-user-select:none;user-select:none}'
+        'main{padding:24px;text-align:center;max-width:36em}h1{font-size:40px;margin:0 0 8px;font-weight:600}p{color:#a1a1a6;margin:0 0 24px}'
+        'a{display:inline-block;color:#000;background:#f5f5f7;border-radius:999px;padding:12px 22px;text-decoration:none;font-weight:500}'
+        'a:focus-visible{outline:2px solid #2997ff;outline-offset:3px}</style></head><body><main><h1>404</h1>'
+        '<p>Trang bạn tìm không có hoặc đã đổi địa chỉ.</p>'
+        f'<a href="{g404}index.html">Về trang chủ OTL</a></main></body></html>\n', encoding="utf-8")
+    print(f"[chuan] {len(trang)} trang: bao ve + SEO; anh webp {sum(1 for v in doi_anh.values() if v)}/{len(doi_anh)}; "
+          f"sitemap {len(urls)} url, robots chan {len(BOT_AI)} bot AI")

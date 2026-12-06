@@ -88,7 +88,7 @@ def _muc_3d(cfg, kich_thuoc):
         _nut("home", "Trang chủ", "Về góc nhìn ban đầu (H)"),
         _nut("fit", "Vừa khung", "Thu phóng vừa khung (F)"),
         _nut("spin", "Tự xoay", "Xoay tròn tự động", "false"),
-        _nut("shot", "Chụp ảnh", "Lưu ảnh khung nhìn hiện tại (PNG)"),
+        # 06/12 Thành: "không cho tải 3D, không chụp / copy" -> bỏ nút Chụp ảnh (và Tải ảnh ở ảnh lớn)
         _nut("full", "Toàn màn hình", "Xem toàn màn hình", "false"),
     ])
     return f'''<section class="sec dk bg-c x3d-sec" id="xem-3d"><div class="wrap">
@@ -105,11 +105,11 @@ def _muc_3d(cfg, kich_thuoc):
 <div class="x3d-foot"><span class="x3d-status" aria-live="polite"></span><span class="x3d-help">Kéo trái / chuột giữa: xoay · <kbd>Shift</kbd> + chuột giữa / kéo phải: dời · cuộn: phóng to · nhấp đúp: lấy tâm xoay · <kbd>F</kbd> vừa khung · <kbd>H</kbd> trang chủ</span><span class="x3d-help-cu">1 ngón: xoay · 2 ngón: dời, phóng to</span></div>
 </div>
 <div class="x3d-shots">{shots}</div>
-<p class="x3d-shots-ten" aria-live="polite">Ảnh render Blender Cycles · sơn đen nhám OTL (màu máy thật) · inox bóng gương</p>
+<p class="x3d-shots-ten" aria-live="polite">Ảnh render Blender Cycles · sơn đen nhám OTL (màu máy thật) · inox xước HL (như máy thật)</p>
 <p class="x3d-note">Màu sơn lấy theo bảng màu sơn tĩnh điện TNP &amp; HD, đo từ ảnh chụp tấm mẫu nên chỉ gần đúng — đối chiếu tấm mẫu thật trước khi chốt. Mô hình và ảnh minh hoạ {E_(cfg["ten"])} bản một tủ điện; cấu hình, màu sơn và kích thước thực tế theo hợp đồng.</p>
 <dialog class="x3d-lb" aria-label="Ảnh render cỡ lớn"><div class="x3d-lb-khung"><canvas width="1920" height="1080"></canvas><p class="x3d-lb-cho">Đang dựng ảnh…</p></div>
 <div class="x3d-lb-dk"><button type="button" data-lb="truoc" aria-label="Ảnh trước">‹</button><p class="x3d-lb-ten"></p><button type="button" data-lb="sau" aria-label="Ảnh sau">›</button>
-<button type="button" class="x3d-lb-tai" data-lb="tai">Tải ảnh</button><button type="button" data-lb="dong" aria-label="Đóng">✕</button></div></dialog>
+<button type="button" data-lb="dong" aria-label="Đóng">✕</button></div></dialog>
 </div></section>'''
 
 _IMPORTMAP = ('<script type="importmap">{"imports":{'
@@ -143,3 +143,6 @@ def main():
         h = h.replace("</body>", f'<script defer src="mau3d.js?v={v["mau3d.js"]}"></script><script defer src="xem3d.js?v={v["xem3d.js"]}"></script></body>', 1)
         trang.write_text(h, encoding="utf-8")
         print(f"[may3d] {slug}: {len(kt)} cum, {sum(kt.values()) / 1e6:.2f} MB")
+
+# Chuẩn hoá cuối (Claude 06/12/2026): bảo vệ nội dung + SEO + WebP + truy cập — xem chuan.py
+exec(compile((HERE / "chuan.py").read_text(encoding="utf-8"), str(HERE / "chuan.py"), "exec"))

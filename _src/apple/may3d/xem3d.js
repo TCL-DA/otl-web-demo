@@ -129,13 +129,13 @@ async function boot() {
   tam(-3.8, -1.2, 1.6, 1.2, 7.2, SB.strip);
   // sàn studio xám sáng: Cycles thấy sàn/vách trong phản chiếu lòng khay inox; thiếu nó lòng khay soi xuống nửa cầu tối → đen
   {
-    const s = SB.san ?? 2.0;
+    const s = SB.san ?? 0.8;                  // 06/12 so ảnh máy thật: 2,0 làm inox trắng xoá, 0,8 ra bạc có chuyển sắc
     const san = new T.Mesh(new T.CircleGeometry(60, 48), new T.MeshBasicMaterial({ color: new T.Color(s, s, s * 1.02), side: T.DoubleSide }));
     san.rotation.x = -Math.PI / 2; san.position.y = -1.2;
     mt.add(san);
   }
   S.environment = pm.fromScene(mt, 0, 0.1, 100).texture;
-  S.environmentIntensity = 2;
+  S.environmentIntensity = 1.6;
   hdr.dispose(); pm.dispose();
   // đèn = 4 softbox của Cycles (hướng Blender (x, y, z) → three (x, z, −y)); chỉ đèn chính đổ bóng
   const den = (bx, by, bz, cd, bong = false) => {
@@ -243,6 +243,31 @@ async function boot() {
     mt.userData.c0 = mt.color.clone();
     return mt;
   }
+  // đáy khay = tấm lưới đục lỗ so le 60° như máy thật (lỗ ~5 mm, bước ~8 mm): mặt nạ alpha lặp lại, UV chiếu phẳng
+  // theo khung bao của đĩa (GLB không có UV). Nhìn xa mipmap gộp thành inox satin; lại gần thấy từng lỗ.
+  let mnLuoi = null;
+  function luoiDucLo(o) {
+    if (!mnLuoi) {
+      const w = 64, h = Math.round(w * Math.sqrt(3)), c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const g = c.getContext('2d'), r = w * 0.3125;
+      g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#000';
+      for (const [x, y] of [[w / 2, h / 2], [0, 0], [w, 0], [0, h], [w, h]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+      mnLuoi = new T.CanvasTexture(c);
+      mnLuoi.wrapS = mnLuoi.wrapT = T.RepeatWrapping;
+      mnLuoi.anisotropy = R.capabilities.getMaxAnisotropy();
+    }
+    const ge = o.geometry, p = ge.attributes.position;
+    ge.computeBoundingBox();
+    const b = ge.boundingBox, sx = b.max.x - b.min.x, sz = b.max.z - b.min.z, uv = new Float32Array(p.count * 2);
+    for (let i = 0; i < p.count; i++) { uv[2 * i] = (p.getX(i) - b.min.x) / sx; uv[2 * i + 1] = (p.getZ(i) - b.min.z) / sz; }
+    ge.setAttribute('uv', new T.BufferAttribute(uv, 2));
+    const so = 1.06 / 0.008;                     // đĩa Ø ~1,06 m / bước lỗ 8 mm
+    const m = o.material;
+    m.alphaMap = mnLuoi.clone(); m.alphaMap.repeat.set(so, so / Math.sqrt(3));
+    m.alphaTest = 0.5; m.alphaToCoverage = true; m.side = T.DoubleSide;
+    m.needsUpdate = true;
+  }
   const LA_SON = /^OTL_(SonVo|SonTu|Gang)/, LA_XI = /^OTL_Inox/;
   const mats = new Set();
   function apMau(st = ST) {
@@ -257,7 +282,9 @@ async function boot() {
       } else if (LA_XI.test(m0.name) && st.xi) {
         m0.color.setRGB(st.xi.c[0], st.xi.c[1], st.xi.c[2]);
         m0.metalness = 1;
-        m0.roughness = st.xi.r;
+        // như ảnh render Cycles: tay đảo / lót khay luôn bóng, đáy lưới satin, vỏ trống theo lựa chọn xi
+        m0.roughness = m0.name === 'OTL_InoxBong' ? Math.min(st.xi.r, 0.05)
+          : m0.name === 'OTL_InoxLuoi' ? Math.max(st.xi.r, 0.18) : st.xi.r;
       }
     }
     R.shadowMap.needsUpdate = true;
@@ -332,7 +359,6 @@ async function boot() {
       case 'home': veNha(); break;
       case 'fit': { const s = bound(); flyTo(s.center, cam.position.clone().sub(ctl.target).normalize(), s.radius); break; }
       case 'spin': { const v = !bat('spin'); ctl.autoRotate = v; nut('spin', v); req(); break; }
-      case 'shot': chup(); break;
       case 'full': toanMH(); break;
     }
   });
@@ -344,17 +370,7 @@ async function boot() {
     else return;
     ev.preventDefault();
   });
-  function chup() {
-    draw();
-    R.domElement.toBlob(b => {
-      if (!b) return;
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(b);
-      a.download = (root.dataset.name || 'OTL') + '_3D.png';
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    }, 'image/png');
-  }
+  // 06/12 Thành: không cho chụp / tải → bỏ hàm chụp PNG; khung vẽ không giữ bộ đệm (preserveDrawingBuffer false)
   // toàn màn hình: iPhone không có Fullscreen API cho phần tử → phóng khung bằng CSS
   function toanMH() {
     const fs = document.fullscreenElement || document.webkitFullscreenElement;
@@ -380,6 +396,7 @@ async function boot() {
         if (!o.isMesh) return;
         o.castShadow = o.receiveShadow = true;
         if (!mats.has(o.material)) { chuanBi(o.material); mats.add(o.material); }
+        if (o.material.name === 'OTL_InoxLuoi') luoiDucLo(o);
         tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
       });
       M.add(gl.scene);

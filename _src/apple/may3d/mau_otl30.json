@@ -1226,6 +1226,18 @@
  ],
  "xi": [
   {
+   "k": "xuoc",
+   "ten": "Inox xước HL (như máy thật)",
+   "c": [
+    0.63,
+    0.62,
+    0.6
+   ],
+   "r": 0.18,
+   "lop": "xuoc",
+   "hex": "#c4c3c0"
+  },
+  {
    "k": "bong",
    "ten": "Inox bóng gương",
    "c": [
@@ -1236,18 +1248,6 @@
    "r": 0.06,
    "lop": "bong",
    "hex": "#d4d3d0"
-  },
-  {
-   "k": "xuoc",
-   "ten": "Inox xước",
-   "c": [
-    0.63,
-    0.62,
-    0.6
-   ],
-   "r": 0.28,
-   "lop": "xuoc",
-   "hex": "#b7b6b3"
   },
   {
    "k": "crom",
