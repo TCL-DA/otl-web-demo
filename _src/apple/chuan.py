@@ -37,6 +37,8 @@ html.bv-den::after{content:"";position:fixed;inset:0;background:#000;z-index:214
 footer.foot .cols ul li a{display:inline-block;min-height:26px;padding:4px 0;line-height:18px}
 .finder-info p{max-width:68ch}
 .wrap>.finder-note{max-width:68ch}
+.wrap>.x3d-note,form .demo-note.full{max-width:68ch}
+.strip a em{font-size:12px}
 img{object-fit:contain}
 main>section{overflow-x:clip}
 @media (max-width:480px){.family figure figcaption{font-size:12px}.cmp .cmp-col select{font-size:16px}}"""
@@ -112,6 +114,57 @@ def _webp(OUT, ten):
         im = im.convert("RGBA") if im.mode in ("RGBA", "LA", "P") else im.convert("RGB")
         im.save(w, "WEBP", quality=82, method=6)
     return w.name
+
+
+def _do_tai_anh(trang):
+    """Đo THẬT vị trí ảnh trên Chrome (1440×900): ảnh trong 1,2 màn đầu → tải ngay, ảnh LCP → fetchpriority=high,
+    ảnh dưới 1,5 màn → tải lười. Đoán theo thứ tự thẻ thì sai (ảnh JS chèn, bố cục nhiều cột)."""
+    import functools, http.server, socketserver, threading
+    from playwright.sync_api import sync_playwright
+    http.server.SimpleHTTPRequestHandler.log_message = lambda *a: None
+    sv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(OUT.parent)))
+    threading.Thread(target=sv.serve_forever, daemon=True).start()
+    JS = """()=>new Promise(r=>{let x=null;new PerformanceObserver(l=>{x=l.getEntries().pop()}).observe({type:'largest-contentful-paint',buffered:true});
+      setTimeout(()=>{r({lcp:x&&x.element&&x.element.dataset?x.element.dataset.oi||null:null,
+        v:[...document.querySelectorAll('img[data-oi]')].map(i=>{const b=i.getBoundingClientRect();return [i.dataset.oi,b.top+scrollY,b.width>0&&b.height>0]})})},1500)})"""
+    doi = 0
+    try:
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1440, "height": 900})
+            for f in trang:
+                h = f.read_text(encoding="utf-8")
+                dem = [0]
+                def gan(m):
+                    dem[0] += 1
+                    return m.group(0).replace("<img ", f'<img data-oi="{dem[0]}" ', 1)
+                f.write_text(_r.sub(r"<img\b[^>]*>", gan, h), encoding="utf-8")
+                pg.goto(f"http://127.0.0.1:{sv.server_address[1]}/{OUT.name}/{f.name}", wait_until="load")
+                kq = pg.evaluate(JS)
+                vt = {int(i): (top, hien) for i, top, hien in kq["v"]}
+                lcp = int(kq["lcp"]) if kq["lcp"] else 0
+                dem[0] = 0
+                def dat(m):
+                    nonlocal doi
+                    dem[0] += 1
+                    tag = m.group(0)
+                    top, hien = vt.get(dem[0], (None, False))
+                    if top is None or not hien or "data-k" in tag:
+                        return tag
+                    moi = tag
+                    if dem[0] == lcp or top < 900 * 1.2:
+                        moi = moi.replace('loading="lazy"', 'loading="eager"')
+                    elif top > 900 * 1.5 and 'loading="eager"' in moi:
+                        moi = moi.replace('loading="eager"', 'loading="lazy"')
+                    if dem[0] == lcp and "fetchpriority" not in moi:
+                        moi = moi.replace("<img ", '<img fetchpriority="high" ', 1)
+                    doi += moi != tag
+                    return moi
+                f.write_text(_r.sub(r"<img\b[^>]*>", dat, h), encoding="utf-8")   # h = bản KHÔNG có data-oi
+            b.close()
+    finally:
+        sv.shutdown()
+    print(f"[chuan] do tai anh: {doi} the img doi loading/fetchpriority")
 
 
 _main_may3d_xong = main
@@ -216,9 +269,9 @@ def main():
             return f'{m.group(1)}<img src="img/{k}_g.webp"' +_r.sub(r'width="\d+" height="\d+"', f'width="{w_}" height="{h_}"', m.group(3))
         h = _r.sub(r'(<button type="button"[^>]*data-k="[^"]+"[^>]*>)<img src="img/([A-Za-z0-9_\-]+)\.webp" data-k="[^"]+"([^>]*>)', nho, h)
         # ảnh máy ở dải "family" (trang chủ) + thẻ so sánh: bản 600 px thay ảnh gốc ~1200 px (đủ nét 2×, nhẹ hơn ~4 lần)
-        def vua(k, w0, h0):
+        def vua(k, w0, h0, nguong=600):
             g, t = OUT / "img" / f"{k}.webp", OUT / "img" / f"{k}_m.webp"
-            if not g.exists() or int(w0) <= 600:
+            if not g.exists() or int(w0) <= nguong:
                 return None
             if not t.exists() or t.stat().st_mtime < g.stat().st_mtime:
                 with Image.open(g) as im_:
@@ -238,12 +291,6 @@ def main():
             t_ = _r.sub(r'src=\\"img/([A-Za-z0-9_\-]+)\.webp\\"(.*?)width=\\"(\d+)\\" height=\\"(\d+)\\"', mot, m.group(0))
             return t_.replace('loading=\\"lazy\\"', 'loading=\\"eager\\"')    # ảnh thẻ so sánh nằm màn đầu = ảnh LCP
         h = _r.sub(r"window\.CMP=\{.*?\};?</script>", cmp_, h, flags=_r.S)
-        # ảnh trong khối đầu tiên của trang (màn đầu) tải ngay — thường là ảnh LCP, tải lười làm chậm hiển thị
-        im0 = h.find("<main")
-        s0 = h.find("<section", im0)
-        e0 = h.find("</section>", s0)
-        if im0 > 0 and s0 > 0 and e0 > 0:
-            h = h[:s0] + h[s0:e0].replace('loading="lazy"', 'loading="eager"') + h[e0:]
         # width/height khai sai tỉ lệ so với file thật → ảnh méo: sửa theo file
         def dung_tl(m):
             tag = m.group(0)
@@ -259,9 +306,9 @@ def main():
             if ah and nh and abs((aw / ah) / (nw / nh) - 1) > 0.02:
                 tag = tag.replace(w.group(0), f'width="{aw}" height="{round(aw * nh / nw)}"')
             # ảnh lớn (≥ 1200 px): thêm bản 600 px cho điện thoại qua srcset (ảnh gallery data-k do motion.js quản, bỏ qua)
-            if nw >= 1200 and "srcset" not in tag and "data-k" not in tag and not s.group(1).endswith(("_m.webp", "_g.webp", "_t.webp")):
+            if nw > 700 and "srcset" not in tag and "data-k" not in tag and not s.group(1).endswith(("_m.webp", "_g.webp", "_t.webp")):
                 k_ = s.group(1)[4:-5]
-                if vua(k_, nw, nh):
+                if vua(k_, nw, nh, 700):
                     tag = tag.replace(f'src="{s.group(1)}"', f'src="{s.group(1)}" srcset="img/{k_}_m.webp 600w, {s.group(1)} {nw}w" '
                                       f'sizes="(max-width: 480px) 70vw, 100vw"', 1)
             return tag
@@ -270,12 +317,7 @@ def main():
         i1 = h.find("<h1")
         i3 = h.find("<h3", i1)
         if i1 > 0 and i3 > 0 and h.find("<h2", i1, i3) < 0:
-            s3 = h.rfind("<section", i1, i3)
-            if s3 > 0:
-                e3 = h.find(">", s3) + 1
-                h = h[:e3] + f'<h2 class="vh">{_h.escape(ten)} — nội dung</h2>' + h[e3:]
-        # h1 trang máy chỉ có mã (OTL-30): thêm phần mô tả ẩn cho máy tìm kiếm / trình đọc màn hình
-        h = _r.sub(r'(<h1[^>]*>)(OTL-[\d.]+)(</h1>)', r'\1\2<span class="vh"> — máy rang cà phê OTL</span>\3', h, count=1)
+            h = h[:i3] + f'<h2 class="vh">{_h.escape(ten)} — nội dung</h2>' + h[i3:]
         # đánh dấu trang hiện tại ở menu + chân trang
         h = _r.sub(r'<a ((?:(?!aria-current)[^>])*?)href="' + _r.escape(f.name) + r'"', r'<a \1href="' + f.name + r'" aria-current="page"', h)
         # 6) head: bảo vệ + SEO
@@ -308,6 +350,7 @@ def main():
     (goc / "robots.txt").write_text("# OTL: chặn bot AI thu thập / huấn luyện (Thành 06/12/2026); máy tìm kiếm vẫn được vào.\n"
                                     + "".join(f"User-agent: {b}\n" for b in BOT_AI) + "Disallow: /\n\nUser-agent: *\nAllow: /\n\n"
                                     + f"Sitemap: {GOC_WEB}sitemap.xml\n", encoding="utf-8")
+    _do_tai_anh(trang)
     # 8) trang 404 riêng (GitHub Pages trả /404.html ở gốc repo cho mọi đường dẫn sai)
     g404 = "/otl-web-demo/apple/"
     (goc / "404.html").write_text(

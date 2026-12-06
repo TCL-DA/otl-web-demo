@@ -33,7 +33,7 @@ SAT_MEP = """()=>{const out=[];const W=innerWidth;
     for(let a=el.parentElement;a&&a!==document.body;a=a.parentElement){const ox=getComputedStyle(a).overflowX;if(ox==='auto'||ox==='scroll')return;}
     const cs=getComputedStyle(el); if(cs.position==='fixed'||cs.display==='none'||cs.visibility==='hidden') return;
     const txt=[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim().length>1); if(!txt) return;
-    const r=el.getBoundingClientRect(); if(!r.width||!r.height) return;
+    const r=el.getBoundingClientRect(); if(r.width<=1||r.height<=1) return;  /* chữ ẩn cho trình đọc màn hình (.vh 1 px) không phải chữ nhìn thấy */
     const rg=document.createRange(); rg.selectNodeContents(el); const t=rg.getBoundingClientRect();
     if(t.left<10||t.right>W-10) out.push(el.tagName+'.'+(typeof el.className==='string'?el.className:'')+' «'+el.textContent.trim().slice(0,30)+'» L='+Math.round(t.left)+' R='+Math.round(W-t.right));
   });return out.slice(0,12)}"""
@@ -51,7 +51,7 @@ TUONG_PHAN = """()=>{const out=[];const rgb=s=>{const m=s.match(/[\\d.]+/g);retu
   document.querySelectorAll('body *').forEach(el=>{
     if(el.closest('[hidden],.mnav,.fly,svg')) return;
     const txt=[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim().length>1); if(!txt) return;
-    const r=el.getBoundingClientRect(); if(!r.width||!r.height) return;
+    const r=el.getBoundingClientRect(); if(r.width<=1||r.height<=1) return;  /* chữ ẩn cho trình đọc màn hình (.vh 1 px) không phải chữ nhìn thấy */
     const cs=getComputedStyle(el); if(parseFloat(cs.opacity)<.99) return;
     let bg=null;for(let a=el;a;a=a.parentElement){const c=rgb(getComputedStyle(a).backgroundColor);if(c[3]===undefined||c[3]>.5){bg=c;break}}
     if(!bg) bg=[255,255,255];const fg=rgb(cs.color);
@@ -113,7 +113,7 @@ def kiem(name, b):
         pg.wait_for_timeout(1200)
     lot(pg)
     R["ket_an"] = pg.evaluate(STUCK)
-    R["anh_hong"] = pg.evaluate("[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.getAttribute('src'))")
+    R["anh_hong"] = pg.evaluate("[...document.images].filter(i=>i.complete&&!i.naturalWidth&&(i.currentSrc||i.src)).map(i=>i.getAttribute('src'))")
     R["tran_1440"] = pg.evaluate("document.documentElement.scrollWidth>innerWidth+1")
     R["menu_che"] = pg.evaluate(MENU_CHE)
     if pg.query_selector(".pg"):

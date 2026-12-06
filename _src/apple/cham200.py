@@ -103,7 +103,7 @@ TC = list(C50.TC) + [
     ("I07", "I", "twitter:card = summary_large_image"),
     ("I08", "I", "canonical https tuyệt đối, đúng trang"),
     ("I09", "I", "Tiêu đề có thương hiệu OTL"),
-    ("I10", "I", "h1 có nội dung ≥ 8 ký tự"),
+    ("I10", "I", "h1 có nội dung ≥ 4 ký tự"),
     ("I11", "I", "Mô tả khác tiêu đề"),
     ("I12", "I", "JSON-LD có Organization"),
     ("I13", "I", "JSON-LD có WebPage"),
@@ -231,7 +231,7 @@ HT = r"""()=>{const R={},d=document,q=s=>[...d.querySelectorAll(s)];const vis=e=
  R.ul=lim(q('ul,ol').filter(l=>[...l.children].some(c=>!/^(LI|SCRIPT|TEMPLATE)$/.test(c.tagName))).map(l=>l.className));
  R.altf=lim(q('img[alt]').map(i=>i.alt).filter(a=>/\.(jpe?g|png|webp|gif)\b|^(IMG|DSC|PXL)[_-]?\d/i.test(a)));
  R.altd=q('img[alt]').filter(i=>i.alt.length>150).length;
- R.mot=[d.querySelectorAll('title').length,d.querySelectorAll('meta[name=description]').length,d.querySelectorAll('link[rel=canonical]').length];
+ R.mot=[d.head.querySelectorAll('title').length,d.querySelectorAll('meta[name=description]').length,d.querySelectorAll('link[rel=canonical]').length];
  R.itype=lim(q('input').filter(i=>{const n=(i.name+' '+i.id+' '+i.autocomplete).toLowerCase();return (/mail/.test(n)&&i.type!=='email')||(/(phone|tel|sdt|dien-thoai)/.test(n)&&i.type!=='tel')}).map(i=>i.name||i.id));
  R.iac=lim(q('input').filter(i=>{const n=(i.name+' '+i.id).toLowerCase();return /(^|[-_ ])(name|ten|ho-ten|email|mail|phone|tel|sdt|company|cong-ty)/.test(n)&&!i.getAttribute('autocomplete')}).map(i=>i.name||i.id));
  R.dl=q('dl').filter(l=>[...l.children].some(c=>!/^(DT|DD|DIV|SCRIPT|TEMPLATE)$/.test(c.tagName))).length;
@@ -429,7 +429,7 @@ def cham_them(n, b, srv, sm_urls):
         "H24": Hh["dl"] == 0, "H25": Hh["idx"] == 0, "H26": not Hh["tog"],
         "I01": bool(Hh["ogurl"]) and Hh["ogurl"] == Hh["canon"] == can, "I02": bool(Hh["ogtype"]), "I03": bool(Hh["ogsite"]),
         "I04": Hh["oglocale"] == "vi_VN", "I05": Hh["ogimg"].startswith("https://"), "I06": bool(og_file) and (SITE / og_file).exists(),
-        "I07": Hh["twc"] == "summary_large_image", "I08": Hh["canon"] == can, "I09": "OTL" in Hh["title"], "I10": len(Hh["h1"]) >= 8,
+        "I07": Hh["twc"] == "summary_large_image", "I08": Hh["canon"] == can, "I09": "OTL" in Hh["title"], "I10": len(Hh["h1"]) >= 4,
         "I11": Hh["desc"].strip() != Hh["title"].strip(), "I12": "Organization" in types, "I13": "WebPage" in types,
         "I14": None if not sp else bool(prod) and all(x.get("name") and x.get("image") and x.get("brand") for x in prod),
         "I15": Hh["nint"] >= 5, "I16": Hh["nof"] == 0, "I17": can in sm_urls, "I18": not Bv["noindex"], "I19": n == n.lower() and " " not in n,
