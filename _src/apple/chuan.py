@@ -191,6 +191,15 @@ def main():
         im = Image.open(ic).convert("RGBA"); im.thumbnail((150, 150))
         nen = Image.new("RGB", (180, 180), (0, 0, 0)); nen.paste(im, ((180 - im.width) // 2, (180 - im.height) // 2), im)
         nen.save(OUT / "img" / "apple-touch-icon.png", optimize=True)
+    # ảnh đại diện OTL-30 (w30): Thành 06/12 "lấy màu đen nhám + inox xi" → render Blender Cycles (web3d_6 góc trước-trái
+    # + web3d_8 tách nền), thay bản Inventor vỏ xám của build.py. Giữ khung 1149×1400 như cũ để thẻ không xô.
+    W30 = Path(r"F:\Kho-anh\07_Render-3D\261206_OTL30-Blender\R07_w30-san-pham\OTL30_san-pham_den-nham_inox-xuoc.png")
+    if W30.exists():
+        im = Image.open(W30).convert("RGBA")
+        im.save(OUT / "img" / "w30.webp", "WEBP", quality=86, method=6)
+        t = im.copy(); t.thumbnail((131, 160)); t.save(OUT / "img" / "w30_t.webp", "WEBP", quality=82, method=6)
+        for cu in ("w30_m.webp", "w30_g.webp"):
+            (OUT / "img" / cu).unlink(missing_ok=True)
     js_nhung = {f: (OUT / f).read_text(encoding="utf-8") for f in ("motion.js", "dong.js") if (OUT / f).exists()}
     trang = sorted(OUT.glob("*.html"))
     doi_anh, kt_anh = {}, {}
