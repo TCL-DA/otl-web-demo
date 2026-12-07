@@ -60,7 +60,8 @@ def lin(h):
 
 def ghep(ten, son_lin, xi_f0, w):
     """Ghep tu CHINH file webp da ghi (dung y nhu trinh duyet se lam) -> anh sRGB uint8."""
-    L = {k: np.asarray(Image.open(LOP / f"{ten}__{k}_{w}.webp")) for k in "0px"}
+    L = {k: np.asarray(Image.open(LOP / f"{ten}__{k}_{w}.webp")) for k in "0p"}
+    L["x"] = L["0"][..., :3] if ten.endswith("__son") else np.asarray(Image.open(LOP / f"{ten}__x_{w}.webp"))
     a = L["0"][..., 3:4].astype(np.float32) / 255
     i0, ip, ix = (giai_ma(L[k][..., :3]) for k in "0px")
     rgb = i0 + (son_lin / 0.5) * (ip - i0) + (np.array(xi_f0) / 0.8) * (ix - i0)
@@ -68,27 +69,57 @@ def ghep(ten, son_lin, xi_f0, w):
 
 
 tong = 0
+# lop xi "son" (07/12: son toan bo, chua oc inox) chi co 0 + p: xi khong con tac dung -> web dung lop 0 thay lop x
+KHOA = {"bong": "0px", "xuoc": "0px", "son": "0p"}
 for g in GOC:
     for ht in ("tron", "san"):
-        for lp in ("bong", "xuoc"):
+        for lp, ks in KHOA.items():
             ten = f"{g}__{ht}__{lp}"
-            A = {k: tm.doc_exr(str(VAO / f"{ten}__{k}.exr")) for k in "0px"}
+            if not (VAO / f"{ten}__0.exr").exists():     # thu muc render chi co mot phan bo lop -> bo qua phan thieu
+                continue
+            A = {k: tm.doc_exr(str(VAO / f"{ten}__{k}.exr")) for k in ks}
             for w, wh in CO.items():
                 a0 = co_lai(A["0"], wh)
                 ghi(a0, LOP / f"{ten}__0_{w}.webp", alpha=a0[..., 3])
-                for k in "px":
+                for k in ks[1:]:
                     ghi(co_lai(A[k], wh)[..., :3], LOP / f"{ten}__{k}_{w}.webp")
             print("lop", ten, flush=True)
+        # 07/12 phoi 2-3 mau: lop rieng tung vung son (vung do son 0,5, vung khac den) - thu muc R10 chi co cac lop nay
+        for lp in KHOA:
+            for z in "123":
+                ten = f"{g}__{ht}__{lp}__p{z}"
+                if not (VAO / f"{ten}.exr").exists():
+                    continue
+                A = tm.doc_exr(str(VAO / f"{ten}.exr"))
+                for w, wh in CO.items():
+                    ghi(co_lai(A, wh)[..., :3], LOP / f"{ten}_{w}.webp")
+                print("lop", ten, flush=True)
+
+
+def ghep_vung(ten, mau3, xi_f0, w):
+    """Ghep nhieu mau nhu mau3d.js: I = I0 + sum_z c_z/0,5 (P_z - I0) + F/0,8 (Ix - I0) (cung hoan thien)."""
+    L0 = np.asarray(Image.open(LOP / f"{ten}__0_{w}.webp"))
+    a = L0[..., 3:4].astype(np.float32) / 255
+    i0 = giai_ma(L0[..., :3])
+    ix = i0 if ten.endswith("__son") else giai_ma(np.asarray(Image.open(LOP / f"{ten}__x_{w}.webp"))[..., :3])
+    rgb = i0 + (np.array(xi_f0) / 0.8) * (ix - i0)
+    for z, h in zip("123", mau3):
+        rgb = rgb + (lin(h) / 0.5) * (giai_ma(np.asarray(Image.open(LOP / f"{ten}__p{z}_{w}.webp"))[..., :3]) - i0)
+    return tm.ra_anh(np.dstack([rgb, a]), 0.0)
+
 
 # anh mac dinh (khong JS / truoc khi ghep): den OTL + inox xuoc HL nhu may that (06/12: doi tu bong guong)
 for g in GOC:
+    if not (VAO / f"{g}__tron__xuoc__0.exr").exists():
+        continue
     for w in CO:
         Image.fromarray(ghep(f"{g}__tron__xuoc", lin("#1d1e20"), (0.63, 0.62, 0.6), w)).save(
             LOP / f"{g}__mac-dinh_{w}.webp", quality=88, method=6)
 
 # kiem cong thuc: so voi anh Cycles that
 for ten, goc, son, xi, ht, lp in (("KIEM_truoc__do_vang", "truoc", "#a51e22", (1.0, .766, .336), "tron", "bong"),
-                                  ("KIEM_truoc__kem_xuoc", "truoc", "#d8ccb2", (.63, .62, .6), "san", "xuoc")):
+                                  ("KIEM_truoc__kem_xuoc", "truoc", "#d8ccb2", (.63, .62, .6), "san", "xuoc"),
+                                  ("KIEM_truoc__son_xanh", "truoc", "#101d50", (0, 0, 0), "tron", "son")):
     f = VAO / f"{ten}.exr"
     if not f.exists():
         continue
@@ -97,6 +128,14 @@ for ten, goc, son, xi, ht, lp in (("KIEM_truoc__do_vang", "truoc", "#a51e22", (1
     d = np.abs(that - gh)
     print(f"KIEM {ten}: sai so TB {d.mean():.2f}/255, 99% diem <= {np.percentile(d, 99):.0f}", flush=True)
     Image.fromarray(np.hstack([that, gh]).astype(np.uint8)).resize((1920, 540)).save(VAO / f"{ten}__so_sanh.jpg", quality=88)
+
+f = VAO / "KIEM_truoc__3mau.exr"
+if f.exists() and (LOP / "truoc__tron__xuoc__p1_1920.webp").exists():
+    that = tm.ra_anh(co_lai(tm.doc_exr(str(f)), CO[1920]), EV).astype(int)
+    gh = ghep_vung("truoc__tron__xuoc", ("#8a1c1c", "#d8d2c4", "#1d3b2a"), (.8, .8, .8), 1920).astype(int)
+    d = np.abs(that - gh)
+    print(f"KIEM 3 mau: sai so TB {d.mean():.2f}/255, 99% diem <= {np.percentile(d, 99):.0f}", flush=True)
+    Image.fromarray(np.hstack([that, gh]).astype(np.uint8)).resize((1920, 540)).save(VAO / "KIEM_truoc__3mau__so_sanh.jpg", quality=88)
 
 if HOME:
     im = Image.open(HOME).convert("RGBA")

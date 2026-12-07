@@ -2,7 +2,7 @@
 // Mô hình = 14 cụm GLB (meshopt) xáo byte; three.js nạp qua import map khi khung 3D sắp vào màn hình.
 // Ánh sáng khớp ảnh Cycles (web3d_6): HDRI studio CHỈ cho phản chiếu (inox bóng gương), khuếch tán từ HDRI giảm còn 8 %
 // + đèn chính đổ bóng; Khronos PBR Neutral, exposure −1,6 EV. Màu sơn / xi lấy từ mau3d.js (window.OTL3D).
-// Điện thoại / máy tính bảng: chạm "Xoay 3D" mới bắt cử chỉ (vuốt trang không bị khung 3D giữ lại), độ phân giải ≤ 1,5×,
+// Điện thoại / máy tính bảng: chạm Xoay 3D mới bắt cử chỉ (vuốt trang không bị khung 3D giữ lại), độ phân giải ≤ 1,5×,
 // tắt đổ bóng khe kẽ (GTAO); chỉ vẽ khi có thay đổi.
 (() => {
 const root = document.querySelector('.x3d');
@@ -85,7 +85,7 @@ async function boot() {
   const R = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
   R.setPixelRatio(Math.min(devicePixelRatio || 1, CAM_UNG ? 1.5 : 2));
   R.outputColorSpace = T.SRGBColorSpace;
-  R.toneMapping = T.NeutralToneMapping;          // = view transform "Khronos PBR Neutral" của Cycles
+  R.toneMapping = T.NeutralToneMapping;          // = view transform Khronos PBR Neutral của Cycles
   R.toneMappingExposure = 2 ** -1.3;             // Cycles −1,6 EV; three thiếu nảy sáng gián tiếp nên mở thêm 0,3 EV (canh theo ảnh so 06/12)
   R.shadowMap.enabled = true;
   R.shadowMap.type = T.PCFSoftShadowMap;
@@ -175,7 +175,7 @@ async function boot() {
   ctl.addEventListener('start', () => { tween = null; vp.classList.add('drag'); });
   ctl.addEventListener('end', () => vp.classList.remove('drag'));
 
-  // cảm ứng: mặc định để vuốt cuộn trang; chạm "Xoay 3D" mới giữ cử chỉ cho mô hình
+  // cảm ứng: mặc định để vuốt cuộn trang; chạm Xoay 3D mới giữ cử chỉ cho mô hình
   const nutCU = $('.x3d-cham');
   function batCU(v) {
     ctl.enabled = v;
@@ -214,7 +214,7 @@ async function boot() {
     ao.blendIntensity = 0.8;
     comp.addPass(new RenderPass(S, cam)); comp.addPass(ao); comp.addPass(new OutputPass());
   }
-  // qua hậu kỳ thì nền cũng bị tone map → đặt nền "trước tone map" sao cho ra đúng #e4e5e8; gọi lại mỗi lần đổi exposure
+  // qua hậu kỳ thì nền cũng bị tone map → đặt nền trước tone map sao cho ra đúng #e4e5e8; gọi lại mỗi lần đổi exposure
   function datNen() {
     if (!comp) return;
     const nen = new T.Color(0xe4e5e8);          // hex sRGB → tuyến tính
@@ -274,12 +274,18 @@ async function boot() {
   const mats = new Set();
   function apMau(st = ST) {
     if (!st.son) return;
-    const hex = st.tuy || st.son.hex, san = st.son.ht === 'san';
+    // 07/12 phối 2 / 3 màu: mỗi vật liệu sơn mang số vùng của cụm (data-files v); mau3d.js cho màu từng vùng
+    const mv = z => (st.mauVung ? st.mauVung(z) : { hex: st.tuy || st.son.hex, ht: st.son.ht });
+    // 07/12 Thành: khách có thể sơn full cả phần inox, chừa ốc inox → xi son: inox mang sơn thân (vùng 1);
+    // ốc là vật liệu riêng OTL_OcInox (không khớp LA_XI) nên vẫn inox
+    const sonHet = st.xi && st.xi.k === 'son';
     for (const m0 of mats) {
-      if (LA_SON.test(m0.name)) {
-        m0.color.set(hex);                       // hex sRGB → three đổi sang tuyến tính (như Blender)
+      const laSon = LA_SON.test(m0.name);
+      if (laSon || (sonHet && LA_XI.test(m0.name))) {
+        const c = mv(laSon ? m0.userData.vung || 1 : 1);
+        m0.color.set(c.hex);                     // hex sRGB → three đổi sang tuyến tính (như Blender)
         m0.metalness = 0;
-        m0.roughness = (san ? 0.58 : 0.30) + (/SonTu/.test(m0.name) ? 0.12 : 0);
+        m0.roughness = (c.ht === 'san' ? 0.58 : 0.30) + (/SonTu/.test(m0.name) ? 0.12 : 0);
         if ('clearcoat' in m0) m0.clearcoat = 0;
       } else if (LA_XI.test(m0.name) && st.xi) {
         m0.color.setRGB(st.xi.c[0], st.xi.c[1], st.xi.c[2]);
@@ -375,7 +381,7 @@ async function boot() {
       case 'fit': { const s = bound(); flyTo(s.center, cam.position.clone().sub(ctl.target).normalize(), s.radius); break; }
       case 'spin': { const v = !bat('spin'); ctl.autoRotate = v; nut('spin', v); req(); break; }
       case 'full': toanMH(); break;
-      // 06/12 Thành: "tắt bật cà phê dc" — 15 kg cà phê rang trên khay làm nguội
+      // 06/12 Thành: tắt bật cà phê dc — 15 kg cà phê rang trên khay làm nguội
       case 'cafe': { const v = !bat('cafe'); nut('cafe', v); if (CAFE) CAFE.visible = v; R.shadowMap.needsUpdate = true; req(); break; }
     }
   });
@@ -412,7 +418,7 @@ async function boot() {
       gl.scene.traverse(o => {
         if (!o.isMesh) return;
         o.castShadow = o.receiveShadow = true;
-        if (!mats.has(o.material)) { chuanBi(o.material); mats.add(o.material); }
+        if (!mats.has(o.material)) { chuanBi(o.material); o.material.userData.vung = d.v || 1; mats.add(o.material); }
         if (o.material.name === 'OTL_InoxLuoi') luoiDucLo(o);
         // 06/12: màu hạt cà phê rang (Blender pha màu ngẫu nhiên theo hạt — glTF không mang được, đặt màu rang vừa ở đây)
         if (o.material.name === 'OTL_CaPheRang') { o.material.color.set('#4a2d1c'); o.material.roughness = 0.42; o.material.metalness = 0; }

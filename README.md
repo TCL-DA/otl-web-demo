@@ -69,6 +69,9 @@ kiểm tra thủ công chữ trên ảnh hoặc đánh giá khả năng tiếp c
 **Xem 3D OTL-30** (`#xem-3d` trên trang `otl-30.html`): three.js 0.170 + meshopt, 15 cụm `apple/3d/otl30/*.bin`
 (GLB xáo byte, giải trong bộ nhớ). Có 591 ốc, nắp, thiết bị cửa tủ và 15 kg cà phê rang trên khay (nút **Cà phê** bật/tắt).
 Chọn 168 màu sơn tĩnh điện + xi inox; dải ảnh render Cycles ghép theo lớp nên đổi màu nào cũng có ảnh.
+Phối **1, 2 hoặc 3 màu sơn** + 1 màu xi: vùng 1 thân máy, vùng 2 mặt trước + phễu, vùng 3 khung đế + cyclone +
+tủ điện (2 màu: vùng 3 theo màu 1). Xi "Sơn toàn bộ, chừa ốc inox" sơn cả chi tiết inox theo màu thân, ốc vẫn inox.
+Tên màu hiện cạnh mã là tên mô tả tính từ màu đo được, không phải tên chính thức của hãng sơn.
 Mô hình và ảnh render dựng ngoài repo bằng các script `web3d_*.py` trong thư mục 3D OTL-30 của `112_Quanly\121_Inventor_3D`.
 
 Điều khiển chuột (giống Inventor/EPLAN):

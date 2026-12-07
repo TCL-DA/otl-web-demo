@@ -44,6 +44,9 @@
 .x3d-sw button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:44px;padding:3px 0;border:0;background:none;cursor:pointer;border-radius:10px}
 .x3d-sw button i{display:block;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff38;outline:2px solid transparent;outline-offset:2px}
 .x3d-sw button.san i{background-clip:padding-box}
+/* xi "sơn toàn bộ, chừa ốc inox": ô mang màu sơn đang chọn + một đầu ốc inox ở giữa */
+.x3d-sw-xi button[data-k="son"] i{position:relative}
+.x3d-sw-xi button[data-k="son"] i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#c4c3c0;border:1px solid #8a8986}
 .x3d-sw button.san i::after{content:"";display:block;width:100%;height:100%;border-radius:50%;border:1px dashed #ffffff70;box-sizing:border-box;transform:scale(.62)}
 .x3d-sw button span{font-size:12px;color:var(--x-ink2);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .x3d-sw button:hover i{outline-color:#55575c}
@@ -59,6 +62,24 @@
 .x3d-tuy.on input{outline-color:var(--x-on)}
 .x3d-tuy.on{color:var(--x-ink)}
 .x3d-rong{margin:8px 0 0;color:var(--x-ink2);font-size:12.5px}
+/* 07/12 phối 1 / 2 / 3 màu sơn: nút số màu + nút vùng (chấm màu của vùng); bấm ô màu = đổi màu vùng đang chọn */
+.x3d-phoi .x3d-hang{align-items:center;margin-bottom:0}
+.x3d-phoi:has(.x3d-vung:not([hidden])) .x3d-hang{margin-bottom:10px}
+.x3d-so{display:flex;gap:4px}
+.x3d-so button,.x3d-vung button{height:32px;padding:0 11px;border:1px solid #76767b;border-radius:999px;background:none;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.x3d-so button:hover,.x3d-vung button:hover{border-color:#a1a1a6}
+.x3d-so button[aria-pressed="true"]{background:var(--x-ink);color:var(--x-bg);border-color:var(--x-ink)}
+.x3d-vung{display:flex;flex-wrap:wrap;gap:6px}
+.x3d-vung button{display:inline-flex;align-items:center;gap:7px;padding:0 11px 0 5px;height:36px}
+.x3d-vung button i{width:24px;height:24px;border-radius:50%;border:1px solid #ffffff38;flex:0 0 24px}
+.x3d-vung button[aria-pressed="true"]{border:2px solid var(--x-on);padding:0 10px 0 4px}
+.x3d-vung .v2,.x3d-vung .v3{display:none}
+.x3d[data-so="2"] .x3d-vung .v2,.x3d[data-so="3"] .x3d-vung .v3{display:inline}
+.x3d[data-so="2"] .x3d-vung button[data-v="2"]{display:none}
+.x3d-so button:focus-visible,.x3d-vung button:focus-visible{outline:2px solid var(--x-on);outline-offset:1px}
+:root[data-theme="light"] .x3d-so button,:root[data-theme="light"] .x3d-vung button{border-color:#86868b}
+:root[data-theme="light"] .x3d-vung button i{border-color:#0000004d}
+:root[data-theme="light"] .x3d-vung button[aria-pressed="true"]{border-color:var(--x-on)}
 
 /* khung 3D */
 .x3d-vp{grid-area:vp;position:relative;background:var(--x-vp);overflow:hidden;height:auto;min-height:max(420px,min(74vh,700px));touch-action:pan-y}
@@ -135,7 +156,8 @@ html.x3d-khoa,html.x3d-khoa body{overflow:hidden}
 @media (max-width:480px){
   .x3d-vp{height:min(56vh,440px);min-height:300px}
   .x3d-khoi{padding:12px}
-  .x3d-sw{grid-template-columns:repeat(auto-fill,minmax(50px,1fr))}
+  /* 07/12: 50 px làm mã dài (M9660AS, PS6150ACT) dính sang ô bên cạnh trên điện thoại → 5 cột rộng hơn */
+  .x3d-sw{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}
 }
 @media (prefers-reduced-motion:reduce){.x3d *,.x3d-shots *{transition:none!important}}
 

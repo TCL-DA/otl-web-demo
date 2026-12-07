@@ -1,5 +1,5 @@
 {
- "nguon": "Màu sơn đo từ ảnh chụp 6 tờ bảng màu sơn tĩnh điện TNP & HD (06/12/2026), đã cân bằng trắng theo nền giấy — gần đúng, đối chiếu tấm mẫu thật trước khi chốt.",
+ "nguon": "Màu sơn đo từ ảnh chụp 6 tờ bảng màu sơn tĩnh điện TNP & HD (06/12/2026) và ảnh bảng màu mã DP/FF (07/12/2026; mã 5021/C2 bị ngón tay che phần đầu), đã cân bằng trắng theo nền giấy — gần đúng, đối chiếu tấm mẫu thật trước khi chốt.",
  "nhom": [
   [
    "den",
@@ -1222,6 +1222,27 @@
    "hex": "#45484c",
    "ht": "san",
    "nhom": "kim"
+  },
+  {
+   "k": "DP66-4259-CM",
+   "ma": "DP66/4259/CM",
+   "hex": "#cacbba",
+   "ht": "tron",
+   "nhom": "nau"
+  },
+  {
+   "k": "FF160-5003-C2",
+   "ma": "FF160/5003/C2",
+   "hex": "#031130",
+   "ht": "tron",
+   "nhom": "xanhduong"
+  },
+  {
+   "k": "5021-C2",
+   "ma": "5021/C2",
+   "hex": "#01025c",
+   "ht": "tron",
+   "nhom": "xanhduong"
   }
  ],
  "xi": [
@@ -1320,6 +1341,18 @@
    "r": 0.06,
    "lop": "bong",
    "hex": "#3a3a3d"
+  },
+  {
+   "k": "son",
+   "ten": "Sơn toàn bộ, chừa ốc inox",
+   "c": [
+    0,
+    0,
+    0
+   ],
+   "r": 0.3,
+   "lop": "son",
+   "hex": "#1d1e20"
   }
  ],
  "goc_anh": [

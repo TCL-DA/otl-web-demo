@@ -731,6 +731,13 @@
     "es": "Elegir un color personalizado",
     "ar": "اختر لون طلاء مخصصاً"
   },
+  "Sơn toàn bộ, chừa ốc inox": {
+    "en": "Fully painted, stainless bolts kept",
+    "fr": "Entièrement peint, visserie inox conservée",
+    "pt": "Totalmente pintado, parafusos inox mantidos",
+    "es": "Totalmente pintado, tornillería inox sin pintar",
+    "ar": "مطلي بالكامل مع إبقاء البراغي من الفولاذ المقاوم للصدأ"
+  },
   "Tự chọn màu sơn bất kỳ": {
     "en": "Pick any paint colour",
     "fr": "Choisir n'importe quelle couleur",
@@ -1206,5 +1213,75 @@
     "en": "© 2026 OTL Industrial Co., Ltd. All rights reserved.",
     "pt": "© 2026 OTL Industrial Co., Ltd. Todos os direitos reservados.",
     "ar": "© 2026 OTL Industrial Co., Ltd. جميع الحقوق محفوظة."
+  },
+  "Phối màu": {
+    "en": "Colour scheme",
+    "fr": "Combinaison",
+    "pt": "Combinação",
+    "es": "Combinación",
+    "ar": "تنسيق الألوان"
+  },
+  "1 màu": {
+    "en": "1 colour",
+    "fr": "1 couleur",
+    "pt": "1 cor",
+    "es": "1 color",
+    "ar": "لون واحد"
+  },
+  "2 màu": {
+    "en": "2 colours",
+    "fr": "2 couleurs",
+    "pt": "2 cores",
+    "es": "2 colores",
+    "ar": "لونان"
+  },
+  "3 màu": {
+    "en": "3 colours",
+    "fr": "3 couleurs",
+    "pt": "3 cores",
+    "es": "3 colores",
+    "ar": "3 ألوان"
+  },
+  "Số màu sơn": {
+    "en": "Number of paint colours",
+    "fr": "Nombre de couleurs de peinture",
+    "pt": "Número de cores de pintura",
+    "es": "Número de colores de pintura",
+    "ar": "عدد ألوان الطلاء"
+  },
+  "Vùng đang chọn màu": {
+    "en": "Area being coloured",
+    "fr": "Zone en cours de coloration",
+    "pt": "Zona a colorir",
+    "es": "Zona que se está coloreando",
+    "ar": "المنطقة التي يتم تلوينها"
+  },
+  "Thân và khung": {
+    "en": "Body and frame",
+    "fr": "Corps et châssis",
+    "pt": "Corpo e estrutura",
+    "es": "Cuerpo y bastidor",
+    "ar": "الجسم والهيكل"
+  },
+  "Thân máy": {
+    "en": "Machine body",
+    "fr": "Corps de la machine",
+    "pt": "Corpo da máquina",
+    "es": "Cuerpo de la máquina",
+    "ar": "جسم الآلة"
+  },
+  "Mặt trước và phễu": {
+    "en": "Front plate and hopper",
+    "fr": "Façade et trémie",
+    "pt": "Frente e tremonha",
+    "es": "Frontal y tolva",
+    "ar": "الواجهة والقادوس"
+  },
+  "Khung, cyclone, tủ điện": {
+    "en": "Frame, cyclone, control cabinet",
+    "fr": "Châssis, cyclone, armoire électrique",
+    "pt": "Estrutura, ciclone, quadro elétrico",
+    "es": "Bastidor, ciclón, armario eléctrico",
+    "ar": "الهيكل والسيكلون وخزانة الكهرباء"
   }
 }

@@ -146,11 +146,39 @@ def son_tinh_dien(m):
     return fac, bp, p
 
 
+# 07/12 Thanh: "3 mau son tren may rang + 1 mau inox" -> tach vat lieu son theo VUNG (theo cum Cxx):
+#   V1 than may (vo than, vo ngoai khay, mo-to trong, xi-lanh) | V2 mat truoc + pheu | V3 khung de, quat nguoi,
+#   cyclone, hop dieu khien, tu dien. Cum khong nam trong bang (bep, ca phe) giu vat lieu goc = tinh la V1.
+VUNG = {"1": ("02", "05", "09", "10"), "2": ("04", "06"), "3": ("01", "07", "08", "11", "12", "13", "14")}
+TEN_SON = ("OTL_SonVo", "OTL_SonTu", "OTL_Gang")
+
+
+def tach_vung():
+    ban = {}
+    for col in bpy.data.collections:
+        if not (len(col.name) > 2 and col.name[0] == "C" and col.name[1:3].isdigit()):
+            continue
+        z = next((k for k, v in VUNG.items() if col.name[1:3] in v), "1")
+        if z == "1":
+            continue
+        for o in col.all_objects:
+            for sl in getattr(o, "material_slots", []):
+                m = sl.material
+                if m and m.name in TEN_SON:
+                    if (m.name, z) not in ban:
+                        ban[(m.name, z)] = m.copy()
+                        ban[(m.name, z)].name = f"{m.name}__V{z}"
+                    sl.link = "OBJECT"                    # mesh dung chung giua 2 vung -> gan theo doi tuong
+                    sl.material = ban[(m.name, z)]
+    return len(ban)
+
+
+print("tach vung son:", tach_vung(), "vat lieu ban sao", flush=True)
 SON = []
-for ten in ("OTL_SonVo", "OTL_SonTu", "OTL_Gang"):
-    m = bpy.data.materials.get(ten)
-    if m:
-        SON.append(son_tinh_dien(m))
+for m in list(bpy.data.materials):
+    goc = m.name.split("__V")[0]
+    if goc in TEN_SON and m.use_nodes and pb(m):
+        SON.append((*son_tinh_dien(m), m.name.split("__V")[1] if "__V" in m.name else "1", goc == "OTL_SonTu"))
 INOX = pb(bpy.data.materials["OTL_Inox"])
 INOX.inputs["Anisotropic"].default_value = 0.0
 # 06/12 doi chieu anh may that (kho anh): them 2 loai inox, cung mau xi (ghep lop tren web van tuyen tinh theo F0)
@@ -223,19 +251,46 @@ def lin(h):
     return tuple(f(int(h[i:i + 2], 16) / 255) for i in (0, 2, 4))
 
 
-def dat_son(mau, hoan_thien):
-    c = lin(mau) if isinstance(mau, str) else tuple(mau)
+def dat_son(mau, hoan_thien, vung=None):
+    """vung = None: moi vung cung mau; '1' | '2' | '3': chi vung do mang mau, vung khac son den tuyet doi (lop ghep web)."""
+    mv = mau if isinstance(mau, dict) else {"1": mau, "2": mau, "3": mau}     # dict = moi vung mot mau (anh kiem)
+    mv = {k: lin(x) if isinstance(x, str) else tuple(x) for k, x in mv.items()}
     san = hoan_thien == "san"
-    for i, (fac, bp, p) in enumerate(SON):
-        p.inputs["Base Color"].default_value = (*c, 1)
-        p.inputs["Roughness"].default_value = (0.58 if san else 0.30) + (0.12 if i == 1 else 0.0)   # tu dien nham hon
+    for fac, bp, p, z, tu in SON:
+        cz = mv[z] if vung is None or z == vung else (0.0, 0.0, 0.0)
+        p.inputs["Base Color"].default_value = (*cz, 1)
+        p.inputs["Roughness"].default_value = (0.58 if san else 0.30) + (0.12 if tu else 0.0)   # tu dien nham hon
         fac.default_value = 1.0 if san else 0.0
         bp.inputs["Strength"].default_value = 0.55 if san else 0.06
         bp.inputs["Distance"].default_value = 0.0006 if san else 0.0004
 
 
+def dat_inox_son(mau, hoan_thien, vung=None):
+    """07/12 Thanh: 'se co truong hop khach son full inox luon (chua oc inox ra)' -> moi chi tiet inox (vo trong,
+    tay dao, khay, luoi) mang son tinh dien cung mau than; oc la vat lieu rieng OTL_OcInox nen van inox.
+    Luoi duc lo van giu lo (Alpha). Lop ghep web: I0 = son 0, Ip = son 0,5 (xi khong con tac dung).
+    Phoi nhieu mau: inox son di theo vung 1 (than may) -> lop vung 2/3 de inox den."""
+    if isinstance(mau, dict):
+        mau = mau["1"]
+    c = lin(mau) if isinstance(mau, str) else tuple(mau)
+    if vung not in (None, "1"):
+        c = (0.0, 0.0, 0.0)
+    r = 0.58 if hoan_thien == "san" else 0.30
+    for p in [INOX, *XI_PHU.values()]:
+        p.inputs["Base Color"].default_value = (*c, 1)
+        p.inputs["Metallic"].default_value = 0.0
+        p.inputs["Roughness"].default_value = r
+        p.inputs["IOR"].default_value = 1.5
+    mr, bp = XUOC
+    mr.inputs["To Min"].default_value = r
+    mr.inputs["To Max"].default_value = r
+    bp.inputs["Strength"].default_value = 0.0
+
+
 def dat_xi(f0, r):
     """r = do nham vo trong / pheu (inox chinh). Tay dao + lot khay luon bong; day luoi satin."""
+    for p in [INOX, *XI_PHU.values()]:
+        p.inputs["Metallic"].default_value = 1.0          # tra lai kim loai sau viec inox_son
     INOX.inputs["Base Color"].default_value = (*f0, 1)
     mr, bp = XUOC
     xuoc = r >= 0.1
@@ -282,8 +337,10 @@ for v in CFG["viec"]:
         dat_cam((0.5, -1, 0.3), tam=tt, ban_kinh=rr * 1.05, fov_doc=30.0, them=0.9)
     else:
         dat_cam(**g)
-    dat_son(v.get("son", "#1d1e20"), v.get("hoan_thien", "tron"))
+    dat_son(v.get("son", "#1d1e20"), v.get("hoan_thien", "tron"), v.get("vung"))
     dat_xi(v.get("xi", (0.63, 0.62, 0.6)), v.get("xi_r", 0.06))
+    if v.get("inox_son"):
+        dat_inox_son(v.get("son", "#1d1e20"), v.get("hoan_thien", "tron"), v.get("vung"))
     st = sc.render.image_settings
     if exr:
         st.file_format = "OPEN_EXR"; st.color_depth = "16"; st.color_mode = "RGBA"; st.exr_codec = "ZIP"

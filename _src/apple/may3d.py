@@ -25,6 +25,10 @@ MAY3D = {
             ("15-ca-phe", "Cà phê đang làm nguội", "15 kg cà phê rang trên khay, tay đảo đang quay"),
         ],
         shots=[("truoc", "Mặt trước"), ("sau-trai", "Phía sau, bên trái"), ("chi-tiet", "Mặt gang và cửa xả")],
+        # 07/12 Thành: phối 2 màu, 3 màu sơn + 1 màu xi → vùng sơn theo cụm (khớp VUNG trong web3d_6_render_dep.py):
+        # 1 thân máy · 2 mặt trước + phễu · 3 khung đế, quạt nguội, cyclone, hộp điều khiển, tủ điện. 2 màu: vùng 3 theo màu 1.
+        vung={"01": 3, "02": 1, "03": 1, "04": 2, "05": 1, "06": 2, "07": 3, "08": 3, "09": 1, "10": 1,
+              "11": 3, "12": 3, "13": 3, "14": 3, "15": 1},
     ),
 }
 
@@ -32,6 +36,53 @@ MAY3D = {
 # "chọn màu sơn là ở dưới có hình render luôn", "màu y như thật" → bảng màu DÙNG CHUNG với Blender (web3d_5):
 # may3d/mau_otl30.json — sơn hex sRGB; xi = hệ số phản xạ kim loại thật (tuyến tính) + độ nhám.
 MAU = _json.loads((HERE / "may3d" / "mau_otl30.json").read_text(encoding="utf-8"))
+
+# 07/12: chữ do bộ chọn màu (mau3d.js) ghi ra lúc chạy — trước đây luôn tiếng Việt kể cả trang en/ar
+# → bảng chữ theo thứ tiếng của trang; JS chọn theo <html lang>. Tên màu = tên MÔ TẢ theo màu đo được (OKLCH).
+_W = ["den", "xamthan", "xamdam", "xam", "xamnhat", "trang", "kem", "be", "kaki", "do", "cam", "vang", "nau",
+      "xanhla", "xanhngoc", "xanhduong", "tim", "hong"]
+_TU_MAU = {
+    "vi": dict(kim="ánh kim", w="Đen|Xám than|Xám đậm|Xám|Xám nhạt|Trắng|Kem|Be|Kaki|Đỏ|Cam|Vàng|Nâu|Xanh lá|Xanh ngọc|Xanh dương|Tím|Hồng",
+               dam="đậm", nhat="nhạt", truoc=False, tron="sơn trơn", san="sơn sần", tuy="Tự chọn",
+               anh="Ảnh render Blender Cycles", mota="sơn {s} · {x}", otl="đen nhám OTL (màu máy thật)",
+               mautuy="màu tự chọn", nhan="Màu sơn"),
+    "en": dict(kim="metallic", w="Black|Charcoal|Dark grey|Grey|Light grey|White|Cream|Beige|Khaki|Red|Orange|Yellow|Brown|Green|Teal|Blue|Purple|Pink",
+               dam="Dark", nhat="Light", truoc=True, tron="smooth finish", san="textured finish", tuy="Custom",
+               anh="Blender Cycles render", mota="paint {s} · {x}", otl="OTL matte black (factory colour)",
+               mautuy="custom colour", nhan="Paint colour"),
+    "fr": dict(kim="métallisé", w="Noir|Anthracite|Gris foncé|Gris|Gris clair|Blanc|Crème|Beige|Kaki|Rouge|Orange|Jaune|Marron|Vert|Bleu canard|Bleu|Violet|Rose",
+               dam="foncé", nhat="clair", truoc=False, tron="finition lisse", san="finition texturée", tuy="Sur mesure",
+               anh="Rendu Blender Cycles", mota="peinture {s} · {x}", otl="noir mat OTL (couleur d'origine)",
+               mautuy="couleur personnalisée", nhan="Couleur de peinture"),
+    "pt": dict(kim="metalizado", w="Preto|Antracite|Cinzento escuro|Cinzento|Cinzento claro|Branco|Creme|Bege|Caqui|Vermelho|Laranja|Amarelo|Castanho|Verde|Azul-petróleo|Azul|Roxo|Rosa",
+               dam="escuro", nhat="claro", truoc=False, tron="acabamento liso", san="acabamento texturizado", tuy="Personalizado",
+               anh="Render Blender Cycles", mota="pintura {s} · {x}", otl="preto mate OTL (cor original)",
+               mautuy="cor personalizada", nhan="Cor da pintura"),
+    "es": dict(kim="metalizado", w="Negro|Antracita|Gris oscuro|Gris|Gris claro|Blanco|Crema|Beige|Caqui|Rojo|Naranja|Amarillo|Marrón|Verde|Verde azulado|Azul|Morado|Rosa",
+               dam="oscuro", nhat="claro", truoc=False, tron="acabado liso", san="acabado texturizado", tuy="Personalizado",
+               anh="Render de Blender Cycles", mota="pintura {s} · {x}", otl="negro mate OTL (color original)",
+               mautuy="color personalizado", nhan="Color de pintura"),
+    "ar": dict(kim="معدني", w="أسود|فحمي|رمادي داكن|رمادي|رمادي فاتح|أبيض|كريمي|بيج|كاكي|أحمر|برتقالي|أصفر|بني|أخضر|أزرق مخضر|أزرق|بنفسجي|وردي",
+               dam="داكن", nhat="فاتح", truoc=False, tron="طلاء أملس", san="طلاء محبب", tuy="مخصص",
+               anh="صورة Blender Cycles", mota="الطلاء {s} · {x}", otl="أسود مطفأ OTL (لون الآلة الأصلي)",
+               mautuy="لون مخصص", nhan="لون الطلاء"),
+}
+
+
+def _tu_mau():
+    """Bảng chữ cho JS: từ màu theo khoá _W + tên xi / tên màu OTL lấy từ bản dịch (sua_tay thắng dịch máy)."""
+    i18n = HERE / "i18n"
+    st = _json.loads((i18n / "sua_tay.json").read_text(encoding="utf-8"))
+    ra = {}
+    for ma, d in _TU_MAU.items():
+        bo = {} if ma == "vi" else _json.loads((i18n / f"{ma}.json").read_text(encoding="utf-8")) if (i18n / f"{ma}.json").exists() else {}
+        dich = (lambda s: s) if ma == "vi" else (lambda s, bo=bo, ma=ma: (st.get(s) or {}).get(ma) or bo.get(s) or s)
+        tu = {k: v for k, v in d.items() if k != "w"}
+        tu["w"] = dict(zip(_W, d["w"].split("|")))
+        tu["xi"] = {x["k"]: dich(x["ten"]) for x in MAU["xi"]}
+        tu["otlTen"] = dich(MAU["son"][0]["ten"])
+        ra[ma] = tu
+    return ra
 
 _IC = {
     "home": '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
@@ -54,7 +105,7 @@ def _nut(a, nhan, goi_y, bat=None):
 
 def _muc_3d(cfg, kich_thuoc):
     E_ = _html.escape
-    ds = [dict(f=f, n=n, bytes=kich_thuoc[f]) for f, n, _ in cfg["cum"]]
+    ds = [dict(f=f, n=n, bytes=kich_thuoc[f], v=cfg.get("vung", {}).get(f[:2], 1)) for f, n, _ in cfg["cum"]]
     tong = sum(kich_thuoc.values()) / 1e6
     # 06/12 Thành: "chỉ đơn giản là render xem màu máy" → bỏ cây mô hình, mở tủ, đo, tách rời, kiểu hiển thị
     p = cfg["thu_muc"]
@@ -64,14 +115,22 @@ def _muc_3d(cfg, kich_thuoc):
         tit = s.get("ten") or f'{s["ma"]} · sơn {"sần" if s["ht"] == "san" else "trơn"}'
         lop = ' class="san"' if s["ht"] == "san" else ""
         return (f'<button type="button"{lop} data-k="{E_(s["k"])}" aria-pressed="{str(i == 0).lower()}" title="{E_(tit)}" '
-                f'aria-label="Màu sơn {E_(tit)}"><i style="background:{s["hex"]}"></i><span>{E_(s["ma"])}</span></button>')
+                f'aria-label="Màu sơn {E_(tit)}"><i style="background:{s["hex"]}"></i>'
+                # mã dạng DP66/4259/CM dài hơn ô → cho xuống dòng sau dấu gạch chéo, không tràn sang ô bên
+                f'<span>{E_(s["ma"]).replace("/", "/<wbr>")}</span></button>')
 
     tabs = "".join(f'<button type="button" role="tab" data-loc="{k}" aria-selected="{str(k == "den").lower()}">{E_(t)}</button>'
                    for k, t in MAU["nhom"])
     son = "".join(o_son(s, i) for i, s in enumerate(MAU["son"]))
     xi = "".join(f'<button type="button" data-k="{x["k"]}" aria-pressed="{str(i == 0).lower()}" title="{E_(x["ten"])}" '
                  f'aria-label="Màu xi {E_(x["ten"])}"><i style="background:{x["hex"]}"></i></button>' for i, x in enumerate(MAU["xi"]))
+    so = "".join(f'<button type="button" data-so="{n}" aria-pressed="{str(n == 1).lower()}">{n} màu</button>' for n in (1, 2, 3))
+    vung = ('<button type="button" data-v="0" aria-pressed="true"><i></i><span class="v2">Thân và khung</span><span class="v3">Thân máy</span></button>'
+            '<button type="button" data-v="1" aria-pressed="false"><i></i><span>Mặt trước và phễu</span></button>'
+            '<button type="button" data-v="2" aria-pressed="false"><i></i><span>Khung, cyclone, tủ điện</span></button>')
     mau = f'''<div class="x3d-mau">
+<div class="x3d-khoi x3d-phoi"><div class="x3d-hang"><b>Phối màu</b><div class="x3d-so" role="group" aria-label="Số màu sơn">{so}</div></div>
+<div class="x3d-vung" role="group" aria-label="Vùng đang chọn màu" hidden>{vung}</div></div>
 <div class="x3d-khoi"><div class="x3d-hang"><b>Màu sơn</b><span class="x3d-ten" data-ten="son" aria-live="polite">{E_(s0["ten"])}</span></div>
 <div class="x3d-loc"><div class="x3d-tabs" role="tablist" aria-label="Nhóm màu sơn">{tabs}</div>
 <label class="x3d-tim"><span class="sr">Tìm mã màu</span><input type="search" inputmode="search" autocomplete="off" placeholder="Tìm mã, vd M9668A"></label></div>
@@ -85,7 +144,7 @@ def _muc_3d(cfg, kich_thuoc):
         f'<figure data-goc="{k}"><button type="button" aria-label="Xem lớn: {E_(c)}">'
         f'<img src="{p}lop/{k}__mac-dinh_800.webp" alt="{E_(cfg["ten"])}, {E_(c).lower()} — ảnh render Blender" width="800" height="450" loading="lazy" decoding="async">'
         f'<canvas width="800" height="450" hidden></canvas></button><figcaption>{E_(c)}</figcaption></figure>' for k, c in MAU["goc_anh"])
-    mau_js = {"son": MAU["son"], "xi": [{k: x[k] for k in ("k", "ten", "c", "r", "lop")} for x in MAU["xi"]]}
+    mau_js = {"son": MAU["son"], "xi": [{k: x[k] for k in ("k", "ten", "c", "r", "lop")} for x in MAU["xi"]], "tu": _tu_mau()}
     bar = "".join([
         _nut("home", "Trang chủ", "Về góc nhìn ban đầu (H)"),
         _nut("fit", "Vừa khung", "Thu phóng vừa khung (F)"),
