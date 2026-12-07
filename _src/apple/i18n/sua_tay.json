@@ -1283,5 +1283,33 @@
     "pt": "Estrutura, ciclone, quadro elétrico",
     "es": "Bastidor, ciclón, armario eléctrico",
     "ar": "الهيكل والسيكلون وخزانة الكهرباء"
+  },
+  "Kịch bản phối màu": {
+    "en": "Colour schemes",
+    "fr": "Variantes de couleurs",
+    "pt": "Esquemas de cores",
+    "es": "Esquemas de color",
+    "ar": "مخططات الألوان"
+  },
+  "Tạo kịch bản từ màu đã chọn": {
+    "en": "Generate schemes from chosen colours",
+    "fr": "Créer des variantes avec ces couleurs",
+    "pt": "Gerar esquemas com as cores escolhidas",
+    "es": "Generar esquemas con los colores elegidos",
+    "ar": "أنشئ مخططات من الألوان المختارة"
+  },
+  "Chốt và xuất phiếu PDF": {
+    "en": "Confirm and export PDF request",
+    "fr": "Valider et exporter le PDF",
+    "pt": "Confirmar e exportar o PDF",
+    "es": "Confirmar y exportar el PDF",
+    "ar": "اعتمد وصدّر طلب PDF"
+  },
+  "Chọn 2 hoặc 3 màu sơn ở mục Phối màu và màu xi, rồi bấm tạo: các màu đó được tự phối lên thân máy, mặt trước, khung thành 6 kịch bản, mỗi kịch bản có ảnh render. Bấm một kịch bản để xem đủ các góc; chốt thì xuất phiếu PDF cho đội kỹ thuật.": {
+    "en": "Pick 2 or 3 paint colours under Colour scheme and a stainless finish, then generate: the colours are combined across the body, front plate and frame into 6 schemes, each with a render. Click a scheme to see every angle; once confirmed, export the PDF request for our engineering team.",
+    "fr": "Choisissez 2 ou 3 couleurs de peinture dans Combinaison et une finition inox, puis lancez : les couleurs sont réparties sur le corps, la façade et le châssis en 6 variantes, chacune avec un rendu. Cliquez sur une variante pour voir tous les angles ; une fois validée, exportez le PDF pour notre équipe technique.",
+    "pt": "Escolha 2 ou 3 cores de pintura em Combinação e um acabamento inox e gere: as cores são distribuídas pelo corpo, frente e estrutura em 6 esquemas, cada um com um render. Clique num esquema para ver todos os ângulos; depois de confirmar, exporte o PDF para a nossa equipa técnica.",
+    "es": "Elija 2 o 3 colores de pintura en Combinación y un acabado de inox y genere: los colores se combinan en el cuerpo, el frontal y el bastidor en 6 esquemas, cada uno con un render. Pulse un esquema para ver todos los ángulos; al confirmar, exporte el PDF para nuestro equipo técnico.",
+    "ar": "اختر لونين أو 3 ألوان طلاء في تنسيق الألوان ولون التشطيب المعدني ثم أنشئ المخططات: توزَّع الألوان على جسم الآلة والواجهة والهيكل في 6 مخططات لكل منها صورة. انقر على مخطط لرؤية كل الزوايا، وبعد الاعتماد صدّر ملف PDF لفريقنا الفني."
   }
 }

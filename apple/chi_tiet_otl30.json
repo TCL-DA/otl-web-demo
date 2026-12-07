@@ -1,0 +1,381 @@
+{
+ "01": {
+  "son": [
+   "CT12-3-2",
+   "CT12-5-1",
+   "CT14-2-1",
+   "CT19-4-1",
+   "CT2-4-1",
+   "CT20-4-1",
+   "CT21-1.5-1",
+   "CT21-4-1",
+   "CT22-1.5-1",
+   "CT23-1.5-1",
+   "CT23-2-1",
+   "CT3-4-1",
+   "CT33-3-4 ( 2 phai )",
+   "CT33-3-4 ( 2 trai )",
+   "CT39-2-4",
+   "CT4-2-4 ( 2 phai )",
+   "CT4-4-1",
+   "CT6-1.5-1",
+   "CT6-4-1",
+   "CT7-4-1",
+   "CT8-4-1",
+   "CT9-2-1",
+   "CT9-4-1",
+   "Co mang ( nap )",
+   "Day",
+   "Lung lon",
+   "Lung nho",
+   "Mang tu dien",
+   "Mang tu dien ( nap )",
+   "Mang tu dien ( pat )",
+   "Nap hong phai (dựng bổ sung)",
+   "Tam vach sau",
+   "Thanh ngang tren",
+   "thanh dung giua"
+  ],
+  "bong": [
+   "Kinh quan sat hong 1 vong (dựng bổ sung)",
+   "Kinh quan sat hong 2 vong (dựng bổ sung)"
+  ]
+ },
+ "02": {
+  "son": [
+   "BON TRONG 30KG - La",
+   "BON TRONG 30KG - Tam truot may ca",
+   "BON TRONG 30KG - la 2",
+   "CT1-10-1",
+   "CT1-12-1",
+   "CT1-6-2 ( 1 chan phai )",
+   "CT13-2-1",
+   "CT14-3-1",
+   "CT16-2-1 U",
+   "CT17 & 18-2-1",
+   "CT17 & 41-2-1",
+   "CT18-3-9",
+   "CT18-4-1",
+   "CT20-1.5-1",
+   "CT25-3-1",
+   "CT26-3-1",
+   "CT27-3-2",
+   "CT3-1-1",
+   "CT3-10-1",
+   "CT3-5-2",
+   "CT3-6-1",
+   "CT32-1.5-1",
+   "CT32-2-1 - 1 U",
+   "CT32-2-1 - 2 U",
+   "CT32-2-1 -3 U",
+   "CT32-3-1",
+   "CT33-2-1 - 1 U",
+   "CT33-2-1 - 2 U",
+   "CT33-2-1 - 3 U",
+   "CT33-2-1 - 4 U",
+   "CT33-3-1",
+   "CT34-2-4",
+   "CT4-1-1",
+   "CT4-1.5-1",
+   "CT4-1.5-1 - 2",
+   "CT4-10-1",
+   "CT5-10-1",
+   "CT6-10-1",
+   "CT6-2-1",
+   "CT6-6-1",
+   "CT7-10-1",
+   "Cot treo motor",
+   "Goi sau",
+   "KHUNG TREN 30KG - Pat treo motor 2",
+   "Long den quat cyclone",
+   "Mat giua",
+   "Ong ø90 bon trong )",
+   "SKF 1208",
+   "TY DAI",
+   "Thanh chan ngang 1",
+   "V",
+   "V MIR"
+  ],
+  "xuoc": [
+   "CT1-1-1 - 304 HL",
+   "CT11-3-1 - 304"
+  ]
+ },
+ "03": {
+  "son": [
+   "Bep",
+   "CT20-2-2",
+   "CT22-2-4",
+   "CT24-2-4",
+   "CT27-1.5-1",
+   "CT28-1.5-1",
+   "CT29-1.5-1",
+   "CT30-1.5-1",
+   "CT30-2-2",
+   "CT31-1.5-2 - 1",
+   "CT31-1.5-2 - 2",
+   "Cay chong bep",
+   "Loi bep"
+  ]
+ },
+ "04": {
+  "son": [
+   "Bac tay tu dong",
+   "CT1-1",
+   "CT1-1 - Copy",
+   "CT1-2",
+   "CT1-4",
+   "Long den bac dan truoc",
+   "Mat gang",
+   "Nap mat gang",
+   "SKF 1208",
+   "TP - U sat"
+  ],
+  "xuoc": [
+   "CT1-3",
+   "CT2-10-1 - 304",
+   "INOX KINH",
+   "Nap u inox",
+   "RUT MAY - 001",
+   "RUT MAY - 002",
+   "RUT MAY - 003",
+   "THAM CA - 002",
+   "THAM CA - 003",
+   "TP - U inox"
+  ]
+ },
+ "05": {
+  "son": [
+   "CT1",
+   "CT1-5-2 ( 1 chan phai )",
+   "CT1-5-2 ( 1 chan trai )",
+   "CT10-1.5-1",
+   "CT11-2-2",
+   "CT11-2-2 - 304",
+   "CT11-4-2 ( 1 chan phai )",
+   "CT11-4-2 ( 1 chan trai )",
+   "CT12-4-2",
+   "CT27 & 28-2-1 U",
+   "CT29-2-1",
+   "CT3",
+   "CT31-2-1",
+   "CT4",
+   "CT9-5-6",
+   "Cua nia",
+   "Long den bac dan truoc",
+   "ban le 1",
+   "ban le 2"
+  ],
+  "xuoc": [
+   "CT1-2-1 - 304",
+   "CT2-2-1 - 304",
+   "CT3-1-1 - 304",
+   "CT9 & 10-2-2 - 304",
+   "La 3 phan 5ly - chan luoi nia",
+   "La 3 phan 5ly - vien ngoai nia",
+   "NIA 30KG - 021",
+   "TAY XA 30KG - 001",
+   "TAY XA 30KG - 002",
+   "TAY XA 30KG - 003",
+   "TAY XA 30KG - 004",
+   "TAY XA 30KG - 005",
+   "V 3 cuon tron ø1100"
+  ],
+  "luoi": [
+   "Luoi nia cho anh (dựng bổ sung)"
+  ],
+  "bong": [
+   "Lot trong nia cho anh (dựng bổ sung)",
+   "TayDao OTL30cu Solid1",
+   "TayDao OTL30cu Solid2"
+  ]
+ },
+ "06": {
+  "son": [
+   "CT1-14-1",
+   "CT1-2-2 ( 1 chan trai)",
+   "CT1-2-2 (1 chan phai )",
+   "CT11-1.5-1 U",
+   "CT13-3-1 U",
+   "CT16-3-2",
+   "CT17-4-8",
+   "CT18-3-9",
+   "CT19-1.5-1 U",
+   "CT2-3-1",
+   "CT2-5-1",
+   "CT2-6-1",
+   "CT4 & 5-6-2",
+   "CT4-5-1",
+   "CT40-2-1",
+   "CT7-2-1",
+   "CT8-2-1",
+   "Nap pheu (dựng bổ sung)",
+   "Ong ø42 pheu"
+  ],
+  "xuoc": [
+   "CT1-5-1 - 304",
+   "CT2-5-1 - 304",
+   "PHEU 30KG - Cum lem 49"
+  ],
+  "bong": [
+   "Tay nam nap pheu (dựng bổ sung)"
+  ]
+ },
+ "07": {
+  "son": [
+   "1.5kw",
+   "Bac canh quat",
+   "CT10-3-1",
+   "CT11-3-1",
+   "CT12-3-2",
+   "CT15-1.5-1 U",
+   "CT17-3-1",
+   "CT2-2-2",
+   "CT3-3-1",
+   "CT35-3-2",
+   "CT4-3-1",
+   "CT5-2-2",
+   "CT5-3-1",
+   "Canh quat cho",
+   "Long den pat treo",
+   "QUAT NGUOI 30KG - 011",
+   "Solid1",
+   "Solid2",
+   "Solid3"
+  ]
+ },
+ "08": {
+  "son": [
+   "2.2kw",
+   "Bich vien",
+   "CT12-2-1",
+   "CT13-5-1",
+   "CT14-5-1",
+   "CT16-1.5-1 U",
+   "CT17-4-1",
+   "CT18-1.5-1",
+   "CT18-3-9",
+   "CT19-3-1",
+   "CT20-3-2",
+   "CT21-3-1",
+   "CT22-3-1",
+   "CT23-3-1",
+   "CT24-3-2",
+   "CT25-1.5-1",
+   "CT26-1.5-1 U",
+   "CT28-3-4",
+   "CT29-3-4",
+   "CT3-2-2",
+   "CT35-3-2",
+   "CT36-2-1 U",
+   "CT37-2-1 U",
+   "CT38-2-1",
+   "CT4-2-2",
+   "CYCLONE 30KG - 002",
+   "CYCLONE 30KG - 009",
+   "CYCLONE 30KG - Ong lo xo",
+   "Canh quat nho",
+   "Cui quat cyclone",
+   "Filleted Corners (mm) 3 x 46,8 x 46,8",
+   "Filleted Corners (mm) 5 x 50 x 50",
+   "JIS G 3466 50 x 50 x 1,6 - 1370",
+   "JIS G 3466 50 x 50 x 1,6 - 450",
+   "JIS G 3466 50 x 50 x 1,6 - 550",
+   "Long den pat treo",
+   "Nap",
+   "SKF 6204 - 12-5-26",
+   "Solid1 - 12-5-26",
+   "Solid2 - 12-5-26",
+   "Solid3 - 12-5-26",
+   "TP - Bac quat nho",
+   "VALVE ROTARY - Long den - 12-5-26",
+   "VALVE ROTARY - Nap o do 1 - 12-5-26",
+   "VALVE ROTARY - Nap o do 2 - 12-5-26",
+   "VALVE ROTARY - O do 1 - 12-5-26",
+   "VALVE ROTARY - Pat do motor - 12-5-26",
+   "VALVE ROTARY - Than van - 12-5-26",
+   "Vien ben",
+   "Vien ben - ngoai",
+   "Vien ben - trong",
+   "Vien tren",
+   "Vien tren - ngoai",
+   "Vien tren - trong",
+   "ton cuon"
+  ],
+  "xuoc": [
+   "CT1-2-1 ( quat cyclone )",
+   "CT1-3-1 ( quat cyclone )",
+   "CT2-3-10 ( quat cyclone )"
+  ]
+ },
+ "09": {
+  "son": [
+   "Tay quay trong"
+  ],
+  "xuoc": [
+   "TRONG 2025 - Tay quay trong"
+  ]
+ },
+ "10": {
+  "son": [
+   "Bac ty tu dong",
+   "CT36-3-2",
+   "CT9-10-1",
+   "Cay chong xilanh",
+   "Chot 8ly",
+   "Noi xilanh & ty",
+   "Ong ø49 che xilanh",
+   "Ty tu dong"
+  ]
+ },
+ "11": {
+  "son": [
+   "CT 1",
+   "CT 10",
+   "CT 11",
+   "CT 12",
+   "CT 13",
+   "CT 14",
+   "CT 15",
+   "CT 16",
+   "CT 18",
+   "CT 2 - roi",
+   "CT 4",
+   "CT 5",
+   "CT 6",
+   "CT 7",
+   "CT 8",
+   "CT 9",
+   "Ong 34"
+  ]
+ },
+ "12": {
+  "son": [
+   "Tam PG",
+   "Tam che",
+   "Tam che chan 1",
+   "Tam che chan 2",
+   "Tam che chan 3",
+   "Tam che chan 4",
+   "Tu dien roi - Chan",
+   "Tu dien roi - Pat chan tu",
+   "Tu dien roi - Than 1",
+   "Tu dien roi - Than 2",
+   "Tu dien roi - Than 3",
+   "Tu dien roi - V"
+  ]
+ },
+ "13": {
+  "son": [
+   "HZ AB301-2-1 CAM 0 mm LOCK",
+   "HZ AB301-2-1 Part6",
+   "TUDIEN-014",
+   "Tu dien roi - Nap"
+  ]
+ },
+ "14": {
+  "son": [
+   "Bang dien"
+  ]
+ }
+}

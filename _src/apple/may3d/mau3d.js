@@ -158,12 +158,13 @@ function lopVung(goc, w, ht, xl, z) {
   return kho.get(key);
 }
 // trả về [lớp nền, danh sách số hạng] cho ghepN theo số màu đang phối
-async function boLop(goc, w) {
-  const xl = ST.xi.lop, xiK = heSo(ST.xi.c, 0.8);
-  const m1 = ST.mauVung(1), L = await lop(goc, w, m1.ht, xl);
-  if (ST.so === 1) return [L[0], [[L[1], L[0], heSo(lin(m1.hex), 0.5)], [L[2], L[0], xiK]]];
+// mv(z) → {hex, ht} màu vùng z; mặc định là cấu hình đang chọn (kịch bản phối dùng mv riêng — phoi3d.js)
+async function boLop(goc, w, mv = ST.mauVung, so = ST.so, xi = ST.xi) {
+  const xl = xi.lop, xiK = heSo(xi.c, 0.8);
+  const m1 = mv(1), L = await lop(goc, w, m1.ht, xl);
+  if (so === 1) return [L[0], [[L[1], L[0], heSo(lin(m1.hex), 0.5)], [L[2], L[0], xiK]]];
   const vung = await Promise.all([1, 2, 3].map(async z => {
-    const m = ST.mauVung(z);
+    const m = mv(z);
     const [P, L0] = await Promise.all([lopVung(goc, w, m.ht, xl, z), lop(goc, w, m.ht, xl)]);
     return [P, L0[0], heSo(lin(m.hex), 0.5)];
   }));
@@ -210,6 +211,7 @@ function doiMau() {
     b.title = tenM(ST.mau[i]);
   });
   ST.ap3d && ST.ap3d(ST);
+  ST.sauDoi && ST.sauDoi();
   cancelAnimationFrame(hen);
   hen = requestAnimationFrame(veDai);
   if (lb.open) veLon();
@@ -263,17 +265,32 @@ function chonVung(i) {
   oVung.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
   capNhatO();
 }
+function datSo(n) {
+  ST.so = n; root.dataset.so = n;
+  oSo.forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.so === n)));
+  if (hangVung) hangVung.hidden = n === 1;
+}
 oSo.forEach(b => b.addEventListener('click', () => {
   const n = +b.dataset.so;
   if (n === ST.so) return;
-  ST.so = n; root.dataset.so = n;
-  oSo.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-  if (hangVung) hangVung.hidden = n === 1;
+  datSo(n);
   // vùng mới bật mà chưa chọn màu → bắt đầu bằng màu 1, rồi chọn luôn vùng mới để bấm ô màu là đổi
   for (let i = 1; i < n; i++) if (!ST.mau[i].dat) ST.mau[i] = { ...ST.mau[0], dat: false };
   chonVung(n === 1 ? 0 : n - 1);
   doiMau();
 }));
+// áp một cấu hình (kịch bản phối / mã cấu hình trong link) lên bảng màu, khung 3D và dải ảnh
+ST.apPhoi = (so, mau, xiK) => {
+  mau.forEach((m, i) => { ST.mau[i] = { son: m.son, tuy: m.tuy || null, dat: true }; });
+  datSo(so);
+  if (xiK && XI.has(xiK)) {
+    ST.xi = XI.get(xiK);
+    oXi.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k === xiK)));
+    if (tenXi) tenXi.textContent = TU.xi[xiK];
+  }
+  chonVung(0);
+  doiMau();
+};
 oVung.forEach((b, i) => b.addEventListener('click', () => chonVung(i)));
 oSon.forEach(b => {
   b.addEventListener('click', () => datMau({ son: SON.get(b.dataset.k), tuy: null }));
@@ -335,4 +352,6 @@ lb?.addEventListener('keydown', ev => {
 const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); veDai(); } }, { rootMargin: '600px 0px' });
 io.observe(sec.querySelector('.x3d-shots') || root);
 ST.ghep = ghep; ST.veDai = veDai;
+// dùng chung cho phoi3d.js (kịch bản phối màu + phiếu PDF)
+Object.assign(ST, { ghepN, boLop, tenMau, loaiMau, hoanThien, tenM, lin, SON, XI, TU, MAU, figs });
 })();

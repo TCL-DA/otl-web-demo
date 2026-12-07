@@ -72,6 +72,11 @@ Chọn 168 màu sơn tĩnh điện + xi inox; dải ảnh render Cycles ghép th
 Phối **1, 2 hoặc 3 màu sơn** + 1 màu xi: vùng 1 thân máy, vùng 2 mặt trước + phễu, vùng 3 khung đế + cyclone +
 tủ điện (2 màu: vùng 3 theo màu 1). Xi "Sơn toàn bộ, chừa ốc inox" sơn cả chi tiết inox theo màu thân, ốc vẫn inox.
 Tên màu hiện cạnh mã là tên mô tả tính từ màu đo được, không phải tên chính thức của hãng sơn.
+**Kịch bản phối màu + phiếu PDF** (`may3d/phoi3d.js`): khách chọn 2–3 màu sơn + màu xi, bấm "Tạo kịch bản" → 6 cách
+phối các màu đó lên 3 vùng, mỗi cách có ảnh render; bấm một kịch bản để xem đủ góc. "Chốt và xuất phiếu PDF" dựng ngay
+trên trình duyệt (jsPDF từ CDN + font Tinos Apache 2.0 trong `may3d/font/`) phiếu yêu cầu sơn tiếng Việt cho đội kỹ thuật:
+thể thức văn bản VN, chữ đen, bảng màu theo vùng, ảnh render 3 góc, danh sách chi tiết theo màu (tên chi tiết lấy từ mô
+hình 3D bằng `dung3d/web3d_8_chi_tiet_son.py` → `may3d/chi_tiet_otl30.json`). Mã cấu hình `#phoi=…` mở lại đúng cấu hình.
 Mô hình và ảnh render dựng ngoài repo bằng các script `web3d_*.py` trong thư mục 3D OTL-30 của `112_Quanly\121_Inventor_3D`.
 
 Điều khiển chuột (giống Inventor/EPLAN):

@@ -69,6 +69,23 @@ _TU_MAU = {
 }
 
 
+# 07/12 kịch bản phối màu + phiếu PDF (chữ JS ghi ra lúc chạy; phiếu PDF luôn tiếng Việt cho đội kỹ thuật)
+_TU_KB = {
+    "vi": dict(kb="Kịch bản", ap="Bấm để xem đủ các góc", dung="Đang xem", can2="Chọn ít nhất 2 màu sơn khác nhau ở mục Phối màu (2 màu hoặc 3 màu) rồi bấm tạo lại.",
+               dangpdf="Đang dựng phiếu PDF (ảnh render cỡ lớn)…", xongpdf="Đã tải phiếu PDF — gửi file này cho OTL.", loipdf="Không dựng được phiếu PDF, kiểm tra kết nối mạng rồi thử lại."),
+    "en": dict(kb="Scheme", ap="Click to view every angle", dung="Viewing", can2="Pick at least 2 different paint colours under Colour scheme (2 or 3 colours), then generate again.",
+               dangpdf="Building the PDF request (full-size renders)…", xongpdf="PDF downloaded — send this file to OTL.", loipdf="Could not build the PDF; check your connection and try again."),
+    "fr": dict(kb="Variante", ap="Cliquez pour voir tous les angles", dung="Affichée", can2="Choisissez au moins 2 couleurs différentes dans Combinaison (2 ou 3 couleurs), puis relancez.",
+               dangpdf="Création du PDF (rendus pleine taille)…", xongpdf="PDF téléchargé — envoyez ce fichier à OTL.", loipdf="Impossible de créer le PDF ; vérifiez la connexion et réessayez."),
+    "pt": dict(kb="Esquema", ap="Clique para ver todos os ângulos", dung="Em visualização", can2="Escolha pelo menos 2 cores diferentes em Combinação (2 ou 3 cores) e gere de novo.",
+               dangpdf="A criar o PDF (renders em tamanho grande)…", xongpdf="PDF transferido — envie este ficheiro à OTL.", loipdf="Não foi possível criar o PDF; verifique a ligação e tente de novo."),
+    "es": dict(kb="Esquema", ap="Pulse para ver todos los ángulos", dung="Viendo", can2="Elija al menos 2 colores distintos en Combinación (2 o 3 colores) y vuelva a generar.",
+               dangpdf="Creando el PDF (renders a tamaño completo)…", xongpdf="PDF descargado: envíe este archivo a OTL.", loipdf="No se pudo crear el PDF; compruebe la conexión e inténtelo de nuevo."),
+    "ar": dict(kb="مخطط", ap="انقر لرؤية كل الزوايا", dung="معروض الآن", can2="اختر لونين مختلفين على الأقل في تنسيق الألوان (لونان أو 3 ألوان) ثم أعد الإنشاء.",
+               dangpdf="جارٍ إنشاء ملف PDF (صور بالحجم الكامل)…", xongpdf="تم تنزيل ملف PDF — أرسله إلى OTL.", loipdf="تعذر إنشاء ملف PDF؛ تحقق من الاتصال وحاول مرة أخرى."),
+}
+
+
 def _tu_mau():
     """Bảng chữ cho JS: từ màu theo khoá _W + tên xi / tên màu OTL lấy từ bản dịch (sua_tay thắng dịch máy)."""
     i18n = HERE / "i18n"
@@ -77,7 +94,7 @@ def _tu_mau():
     for ma, d in _TU_MAU.items():
         bo = {} if ma == "vi" else _json.loads((i18n / f"{ma}.json").read_text(encoding="utf-8")) if (i18n / f"{ma}.json").exists() else {}
         dich = (lambda s: s) if ma == "vi" else (lambda s, bo=bo, ma=ma: (st.get(s) or {}).get(ma) or bo.get(s) or s)
-        tu = {k: v for k, v in d.items() if k != "w"}
+        tu = {k: v for k, v in d.items() if k != "w"} | _TU_KB[ma]
         tu["w"] = dict(zip(_W, d["w"].split("|")))
         tu["xi"] = {x["k"]: dich(x["ten"]) for x in MAU["xi"]}
         tu["otlTen"] = dich(MAU["son"][0]["ten"])
@@ -168,6 +185,10 @@ def _muc_3d(cfg, kich_thuoc):
 </div>
 <div class="x3d-shots">{shots}</div>
 <p class="x3d-shots-ten" aria-live="polite">Ảnh render Blender Cycles · sơn đen nhám OTL (màu máy thật) · inox xước HL (như máy thật)</p>
+<div class="x3d-kb"><div class="x3d-kb-dau"><div><h3>Kịch bản phối màu</h3>
+<p>Chọn 2 hoặc 3 màu sơn ở mục Phối màu và màu xi, rồi bấm tạo: các màu đó được tự phối lên thân máy, mặt trước, khung thành 6 kịch bản, mỗi kịch bản có ảnh render. Bấm một kịch bản để xem đủ các góc; chốt thì xuất phiếu PDF cho đội kỹ thuật.</p></div>
+<div class="x3d-kb-nut"><button type="button" class="x3d-kb-tao">Tạo kịch bản từ màu đã chọn</button><button type="button" class="x3d-kb-pdf">Chốt và xuất phiếu PDF</button></div></div>
+<p class="x3d-kb-tb" aria-live="polite" hidden></p><div class="x3d-kb-luoi" hidden></div></div>
 <p class="x3d-note">Màu sơn lấy theo bảng màu sơn tĩnh điện TNP &amp; HD, đo từ ảnh chụp tấm mẫu nên chỉ gần đúng — đối chiếu tấm mẫu thật trước khi chốt. Mô hình và ảnh minh hoạ {E_(cfg["ten"])} bản một tủ điện; cấu hình, màu sơn và kích thước thực tế theo hợp đồng.</p>
 <dialog class="x3d-lb" aria-label="Ảnh render cỡ lớn"><div class="x3d-lb-khung"><canvas width="1920" height="1080"></canvas><p class="x3d-lb-cho">Đang dựng ảnh…</p></div>
 <div class="x3d-lb-dk"><button type="button" data-lb="truoc" aria-label="Ảnh trước">‹</button><p class="x3d-lb-ten"></p><button type="button" data-lb="sau" aria-label="Ảnh sau">›</button>
@@ -187,9 +208,13 @@ def main():
     _main_may3d()
     src = HERE / "may3d"
     v = {}
-    for f in ("mau3d.js", "xem3d.js", "xem3d.css"):
+    for f in ("mau3d.js", "phoi3d.js", "xem3d.js", "xem3d.css", "chi_tiet_otl30.json"):
         shutil.copy(src / f, OUT / f)
         v[f] = hashlib.md5((src / f).read_bytes()).hexdigest()[:8]
+    # 07/12 phiếu yêu cầu sơn PDF: font Tinos (Apache 2.0, tương đương Times New Roman) — nạp khi bấm xuất
+    (OUT / "font").mkdir(exist_ok=True)
+    for f in (src / "font").iterdir():
+        shutil.copy(f, OUT / "font" / f.name)
     for slug, cfg in MAY3D.items():
         trang = OUT / f"{slug}.html"
         thu = OUT / cfg["thu_muc"]
@@ -202,7 +227,8 @@ def main():
         i = h.rfind("<section", 0, i) if i > 0 else h.find('<section class="sec bg-c cta-band')
         h = h[:i] + muc + "\n" + h[i:]
         h = h.replace("</head>", f'<link rel="stylesheet" href="xem3d.css?v={v["xem3d.css"]}">{_IMPORTMAP}</head>', 1)
-        h = h.replace("</body>", f'<script defer src="mau3d.js?v={v["mau3d.js"]}"></script><script defer src="xem3d.js?v={v["xem3d.js"]}"></script></body>', 1)
+        h = h.replace("</body>", f'<script defer src="mau3d.js?v={v["mau3d.js"]}"></script><script defer src="phoi3d.js?v={v["phoi3d.js"]}"></script>'
+                      f'<script defer src="xem3d.js?v={v["xem3d.js"]}"></script></body>', 1)
         trang.write_text(h, encoding="utf-8")
         print(f"[may3d] {slug}: {len(kt)} cum, {sum(kt.values()) / 1e6:.2f} MB")
 

@@ -175,3 +175,31 @@ html.x3d-khoa,html.x3d-khoa body{overflow:hidden}
 :root[data-theme="light"] .x3d-sw button:hover i{outline-color:#aeaeb2}
 .x3d-tabs button{border-color:#76767b}
 :root[data-theme="light"] .x3d-tabs button{border-color:#86868b}
+
+/* 07/12 kịch bản phối màu: 6 thẻ ảnh render (mặt trước) + nút tạo / xuất phiếu PDF. Không gradient, không bóng đổ. */
+.x3d-kb{margin-top:34px;padding-top:26px;border-top:1px solid var(--line,#333336)}
+.x3d-kb-dau{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 28px}
+.x3d-kb-dau h3{margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.x3d-kb-dau p{margin:0;max-width:62ch;color:var(--ink2,#a1a1a6);font-size:14px}
+.x3d-kb-nut{display:flex;flex-wrap:wrap;gap:8px}
+.x3d-kb-nut button{height:44px;padding:0 18px;border-radius:999px;border:1px solid #76767b;background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.x3d-kb-nut button:hover{border-color:#a1a1a6}
+.x3d-kb-nut .x3d-kb-pdf{background:#dc2626;border-color:#dc2626;color:#fff}
+.x3d-kb-nut .x3d-kb-pdf:hover{background:#b91c1c;border-color:#b91c1c}
+.x3d-kb-nut button:disabled{opacity:.55;cursor:progress}
+.x3d-kb-nut button:focus-visible,.x3d-kb-the:focus-visible{outline:2px solid #dc2626;outline-offset:2px}
+.x3d-kb-tb{margin:14px 0 0;font-size:14px;color:var(--ink2,#a1a1a6)}
+.x3d-kb-luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:18px}
+.x3d-kb-the{display:block;width:100%;padding:0 0 12px;border:1px solid #3a3a3e;border-radius:14px;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer;overflow:hidden}
+.x3d-kb-the:hover{border-color:#76767b}
+.x3d-kb-the[aria-pressed="true"]{border:2px solid #dc2626;padding-bottom:11px}
+.x3d-kb-the canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#e4e5e8}
+.x3d-kb-the b{display:flex;justify-content:space-between;gap:8px;padding:10px 14px 4px;font-size:15px;font-weight:600}
+.x3d-kb-the b em{font-style:normal;font-weight:600;font-size:12.5px}
+.x3d-kb-the ul{margin:0;padding:0 14px;list-style:none;font-size:13px;color:var(--ink2,#a1a1a6)}
+.x3d-kb-the li{display:flex;align-items:center;gap:8px;padding:2px 0}
+.x3d-kb-the li i{flex:0 0 14px;width:14px;height:14px;border-radius:50%;border:1px solid #ffffff38}
+.x3d-kb-the small{display:block;padding:6px 14px 0;font-size:12.5px;color:var(--ink2,#a1a1a6)}
+:root[data-theme="light"] .x3d-kb-the{border-color:#c7c7cc}
+:root[data-theme="light"] .x3d-kb-the:hover,:root[data-theme="light"] .x3d-kb-nut button{border-color:#86868b}
+:root[data-theme="light"] .x3d-kb-the li i{border-color:#0000004d}
