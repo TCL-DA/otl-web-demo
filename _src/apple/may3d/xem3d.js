@@ -221,7 +221,8 @@ async function boot() {
     S.background = new T.Color(nguocToneMap(nen.r), nguocToneMap(nen.g), nguocToneMap(nen.b)).multiplyScalar(1 / R.toneMappingExposure);
   }
   datNen();
-  function draw() { if (comp) comp.render(); else R.render(S, cam); }
+  let veCube = null;                           // ViewCube (gán ở mục khung nhìn)
+  function draw() { if (comp) comp.render(); else R.render(S, cam); if (veCube) veCube(); }
   function size() {
     const w = Math.max(cv.clientWidth, 1), h = Math.max(cv.clientHeight, 1);
     R.setSize(w, h, false);
@@ -349,6 +350,54 @@ async function boot() {
   }
   const veNha = (anim = true) => { const s = bound(); flyTo(s.center, HOME, s.radius, anim); };
 
+  // ViewCube kiểu Inventor (07/12 lắp lại sau khi lỡ gỡ 06/12): bấm mặt / cạnh / góc → nhìn theo 26 hướng.
+  // Nhãn mặt lấy từ thẻ chữ ẩn trong HTML (đã dịch theo thứ tiếng trang); thứ tự mặt BoxGeometry: +X −X +Y −Y +Z −Z.
+  const cubeBox = $('.x3d-cube');
+  if (cubeBox) {
+    const VR = new T.WebGLRenderer({ alpha: true, antialias: true });
+    VR.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    VR.setSize(cubeBox.clientWidth || 96, cubeBox.clientHeight || 96, false);
+    cubeBox.prepend(VR.domElement);
+    const VS = new T.Scene(), VC = new T.OrthographicCamera(-1.75, 1.75, 1.75, -1.75, 0.1, 10);
+    const nhan = [...cubeBox.querySelectorAll('[data-mat]')].map(e => e.textContent.trim());
+    const cube = new T.Mesh(new T.BoxGeometry(2, 2, 2), nhan.map(n => new T.MeshBasicMaterial({ map: nhanMat(T, n) })));
+    VS.add(cube, new T.LineSegments(new T.EdgesGeometry(cube.geometry), new T.LineBasicMaterial({ color: 0x55575c })));
+    const diem = new T.Mesh(new T.SphereGeometry(0.36, 16, 12),
+      new T.MeshBasicMaterial({ color: 0xdc2626, transparent: true, opacity: 0.55, depthTest: false }));
+    diem.visible = false;
+    VS.add(diem);
+    const tia = new T.Raycaster(), nc = new T.Vector2();
+    veCube = () => {
+      VC.position.copy(cam.position).sub(ctl.target).normalize().multiplyScalar(4);
+      VC.up.copy(cam.up);
+      VC.lookAt(0, 0, 0);
+      VR.render(VS, VC);
+    };
+    const huong = ev => {
+      const r = VR.domElement.getBoundingClientRect();
+      nc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+      tia.setFromCamera(nc, VC);
+      const h = tia.intersectObject(cube, false)[0];
+      if (!h) return null;
+      const p = h.point, v = new T.Vector3(...[p.x, p.y, p.z].map(a => (Math.abs(a) > 0.55 ? Math.sign(a) : 0)));
+      return v.lengthSq() ? v : null;
+    };
+    VR.domElement.addEventListener('pointermove', ev => {
+      const v = huong(ev);
+      diem.visible = !!v;
+      if (v) diem.position.copy(v).multiplyScalar(0.98);
+      VR.domElement.style.cursor = v ? 'pointer' : 'default';
+      req();
+    });
+    VR.domElement.addEventListener('pointerleave', () => { diem.visible = false; req(); });
+    VR.domElement.addEventListener('click', ev => {
+      const v = huong(ev);
+      if (!v) return;
+      const s = bound();
+      flyTo(s.center, v.normalize(), s.radius);
+    });
+  }
+
   // nhấp đúp: lấy điểm trên máy làm tâm xoay (như Inventor)
   const ray = new T.Raycaster(), nd = new T.Vector2();
   R.domElement.addEventListener('dblclick', ev => {
@@ -420,7 +469,11 @@ async function boot() {
       gl.scene.traverse(o => {
         if (!o.isMesh) return;
         o.castShadow = o.receiveShadow = true;
-        if (!mats.has(o.material)) { chuanBi(o.material); o.material.userData.vung = d.v || 1; o.material.userData.cum = { v: d.v || 1, c: d.c || 0 }; mats.add(o.material); }
+        if (!mats.has(o.material)) {
+          // d.m: vật liệu riêng trong cụm thuộc chi tiết khác (07/12: ống thoát khói nằm trong cụm khung trên)
+          const c = d.m && o.material.name in d.m ? d.m[o.material.name] : d.c || 0;
+          chuanBi(o.material); o.material.userData.vung = d.v || 1; o.material.userData.cum = { v: d.v || 1, c }; mats.add(o.material);
+        }
         if (o.material.name === 'OTL_InoxLuoi') luoiDucLo(o);
         // 06/12: màu hạt cà phê rang (Blender pha màu ngẫu nhiên theo hạt — glTF không mang được, đặt màu rang vừa ở đây)
         if (o.material.name === 'OTL_CaPheRang') { o.material.color.set('#4a2d1c'); o.material.roughness = 0.42; o.material.metalness = 0; }
@@ -443,5 +496,23 @@ async function boot() {
   stt.textContent = loi.length ? `Thiếu ${loi.length} cụm do lỗi mạng — tải lại trang để xem đủ.`
     : `${DS.length} cụm · ${Math.round(tris).toLocaleString('vi-VN')} tam giác`;
   window.__x3d = { S, R, M, cam: () => cam, ctl: () => ctl, draw, apMau, ST, DEN, KHUECH_TAN, T, flyTo, veNha, datNen };
+}
+
+// nhãn một mặt ViewCube: chữ in hoa, cỡ chữ co theo độ dài (nhãn tiếng Pháp / Tây Ban Nha dài hơn)
+function nhanMat(T, t) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = '#f4f4f5'; g.fillRect(0, 0, 128, 128);
+  g.strokeStyle = '#c9cacd'; g.lineWidth = 4; g.strokeRect(2, 2, 124, 124);
+  g.fillStyle = '#2c2e33';
+  const s = t.toLocaleUpperCase(document.documentElement.lang || 'vi');
+  g.font = `600 ${Math.min(28, Math.floor(180 / Math.max(s.length, 1)))}px Inter, system-ui, sans-serif`;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(s, 64, 66, 116);
+  const tx = new T.CanvasTexture(c);
+  tx.colorSpace = T.SRGBColorSpace;
+  tx.anisotropy = 4;
+  return tx;
 }
 })();

@@ -34,12 +34,15 @@ MAY3D = {
         chi_tiet=[("01", "Thân máy và trống", ("02", "03", "09")), ("02", "Mặt gang", ("04",)), ("03", "Phễu nạp liệu", ("06",)),
                   ("04", "Khay làm nguội", ("05",)), ("05", "Xi-lanh cửa xả", ("10",)), ("06", "Khung đế", ("01",)),
                   ("07", "Quạt làm nguội", ("07",)), ("08", "Cyclone", ("08",)), ("09", "Hộp điều khiển", ("11",)),
-                  ("10", "Vỏ tủ điện", ("12", "14")), ("11", "Cửa tủ điện", ("13",))],
+                  ("10", "Vỏ tủ điện", ("12", "14")), ("11", "Cửa tủ điện", ("13",)), ("12", "Ống thoát khói", ("02",))],
+        # 07/12 Thành: "đoạn ống khói airflow ko có chọn màu dc à" → ống nằm trong cụm 02 nên tách theo VẬT LIỆU riêng
+        # (web3d_2c_ong_khoi.py gán OTL_SonVo_Ong); cụm 02 vẫn thuộc chi tiết 01, lưới vật liệu này thuộc chi tiết 12.
+        vat_lieu_ct={"OTL_SonVo_Ong": "12"},
         # Thành 07/12: chỉ chi tiết ngoại quan → cụm bên trong không ghi vào phiếu sơn (giữ màu tiêu chuẩn xưởng)
         trong=("03", "14"),
         # diện tích nhìn thấy từng chi tiết (tỉ lệ số điểm ảnh lớp __cNN sáng rõ, 3 góc render) → tự phối 60-30-10
-        dien_tich={"01": 0.114, "02": 0.146, "03": 0.103, "04": 0.081, "05": 0.013, "06": 0.104, "07": 0.027,
-                   "08": 0.31, "09": 0.029, "10": 0.033, "11": 0.04},
+        dien_tich={"01": 0.076, "02": 0.138, "03": 0.101, "04": 0.08, "05": 0.013, "06": 0.103, "07": 0.026,
+                   "08": 0.307, "09": 0.029, "10": 0.032, "11": 0.04, "12": 0.054},
     ),
 }
 
@@ -167,8 +170,16 @@ def _nut(a, nhan, goi_y, bat=None):
 
 def _muc_3d(cfg, kich_thuoc):
     E_ = _html.escape
-    cum_ct = {c: i for i, (_, _, cs) in enumerate(cfg.get("chi_tiet", [])) for c in cs}
+    cum_ct = {}
+    for i, (_, _, cs) in enumerate(cfg.get("chi_tiet", [])):
+        for c in cs:
+            cum_ct.setdefault(c, i)                       # chi tiết tách theo vật liệu không giành cả cụm
+    so_ct = {k: (i, cs) for i, (k, _, cs) in enumerate(cfg.get("chi_tiet", []))}
+    # vật liệu riêng trong cụm → chỉ số chi tiết (xem3d.js tô lưới vật liệu đó theo chi tiết này)
+    vl_cum = {ma: {vl: so_ct[k][0] for vl, k in cfg.get("vat_lieu_ct", {}).items() if ma in so_ct[k][1]}
+              for ma in (f[:2] for f, _, _ in cfg["cum"])}
     ds = [dict(f=f, n=n, bytes=kich_thuoc[f], v=cfg.get("vung", {}).get(f[:2], 1), c=cum_ct.get(f[:2], 0),
+               **({"m": vl_cum[f[:2]]} if vl_cum[f[:2]] else {}),
                **({"t": 1} if f[:2] in cfg.get("trong", ()) else {})) for f, n, _ in cfg["cum"]]
     tong = sum(kich_thuoc.values()) / 1e6
     # 06/12 Thành: "chỉ đơn giản là render xem màu máy" → bỏ cây mô hình, mở tủ, đo, tách rời, kiểu hiển thị
@@ -232,6 +243,7 @@ def _muc_3d(cfg, kich_thuoc):
 {mau}
 <div class="x3d-vp"><img class="x3d-poster" src="{p}home_1920.webp" alt="{E_(cfg["ten"])} — ảnh dựng 3D" width="1920" height="1080" decoding="async" loading="lazy">
 <div class="x3d-cv"></div>
+<div class="x3d-cube" aria-hidden="true"><span data-mat hidden>Phải</span><span data-mat hidden>Trái</span><span data-mat hidden>Trên</span><span data-mat hidden>Dưới</span><span data-mat hidden>Trước</span><span data-mat hidden>Sau</span></div>
 <div class="x3d-loadbox"><p class="x3d-msg">Mô hình 3D · {tong:.1f} MB</p><div class="x3d-prog"><i></i></div><button type="button" class="x3d-go">Tải mô hình 3D</button></div>
 <button type="button" class="x3d-cham" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5l4.2.8a2 2 0 0 1 1.6 2.3L17 18a3 3 0 0 1-3 2.5h-2.6a3 3 0 0 1-2.4-1.2L5.5 14.6a1.5 1.5 0 0 1 2.3-1.9L9 14"/></svg><span>Chạm để xoay 3D</span></button>
 </div>
@@ -240,7 +252,7 @@ def _muc_3d(cfg, kich_thuoc):
 <div class="x3d-shots">{shots}</div>
 <p class="x3d-shots-ten" aria-live="polite">Ảnh render Blender Cycles · sơn đen nhám OTL (màu máy thật) · inox xước HL (như máy thật)</p>
 <div class="x3d-kb"><div class="x3d-kb-dau"><div><h3>Kịch bản phối màu</h3>
-<p>Chọn từ 1 đến 4 màu: bấm một màu ở bảng Màu sơn rồi bấm Thêm vào bảng phối. Hệ thống tự phối các màu đó lên 11 chi tiết ngoại quan thành 10 kịch bản đẹp nhất, mỗi kịch bản có ảnh render. Bấm một kịch bản để xem đủ các góc và chỉnh tiếp từng chi tiết; chốt thì xuất phiếu PDF cho đội kỹ thuật.</p></div>
+<p>Chọn từ 1 đến 4 màu: bấm một màu ở bảng Màu sơn rồi bấm Thêm vào bảng phối. Hệ thống tự phối các màu đó lên 12 chi tiết ngoại quan thành 10 kịch bản đẹp nhất, mỗi kịch bản có ảnh render. Bấm một kịch bản để xem đủ các góc và chỉnh tiếp từng chi tiết; chốt thì xuất phiếu PDF cho đội kỹ thuật.</p></div>
 <div class="x3d-kb-nut"><button type="button" class="x3d-kb-tao">Tạo 10 kịch bản</button><button type="button" class="x3d-kb-pdf">Chốt và xuất phiếu PDF</button></div></div>
 <div class="x3d-kb-bang"><b>Bảng phối</b><div class="x3d-kb-chip" aria-live="polite"></div><button type="button" class="x3d-kb-them">Thêm vào bảng phối</button></div>
 <p class="x3d-kb-tb" aria-live="polite" hidden></p><div class="x3d-kb-luoi" hidden></div></div>

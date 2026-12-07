@@ -245,3 +245,8 @@ html.m-on .m-split.m-split{opacity:1}
 :root[data-theme="light"] :is(.st7,.st8) .mini .in{--ink:#1d1d1f;--ink2:#6e6e73;--line:#d2d2d7;--wash:#fff;--white:#fff;background:#fff;border:1px solid #d2d2d7;color:var(--ink)}
 /* viên giá nổi phong cách 8 (nền xám đen) → giao diện sáng: nền trắng, viền xám */
 :root[data-theme="light"] .st8 .g-buy{background:#fff;border-color:#d2d2d7;color:#1d1d1f;--ink2:#6e6e73}
+/* 07/12 trang chủ: dải đầu home-hero có màu chữ ghi cứng cho nền đen (site.css) → bản sáng đổi theo nền trắng */
+:root[data-theme="light"] .home-hero{border-bottom-color:#d2d2d7}
+:root[data-theme="light"] .home-hero :is(.sub,.family figcaption){color:#6e6e73}
+:root[data-theme="light"] .home-hero .eyebrow{color:#b64400}
+:root[data-theme="light"] .home-hero .btn-o{border-color:#86868b;color:#1d1d1f}

@@ -20,19 +20,20 @@ const khoa = m => (m.tuy ? 't' + m.tuy.slice(1).toLowerCase() : m.son.k);
 const ngan = m => (m.tuy ? `${TU.tuy} ${m.tuy.toUpperCase()}` : m.son.k === 'otl' ? TU.otlTen : `${m.son.ma} · ${ST.tenMau(m.son.hex, m.son.nhom)}`);
 function baoTin(s) { tb.hidden = !s; tb.textContent = s || ''; }
 
-// ---------------------------------------------------------------- bảng phối 1–4 màu → 10 kịch bản trên 11 chi tiết ngoại quan
+// ---------------------------------------------------------------- bảng phối 1–4 màu → 10 kịch bản trên 12 chi tiết ngoại quan
 // Thành 07/12: khách chọn ra 1–4 màu, hệ thống tự phối lên máy sao cho đẹp nhất, 10 kịch bản.
 // Cách chấm: mẫu bố cục (vai trò từng chi tiết: H màu chủ đạo, S màu khung / kết cấu, A màu nhấn, D màu nhấn thứ hai)
 // × mọi cách gán màu vào vai trò; điểm = tỉ lệ diện tích gần 60-30-10 + màu hợp vai trò (S trầm, H nhiều sắc,
 // A tương phản độ sáng với H) + màu đầu tiên khách chọn chiếm diện tích lớn nhất + mẫu ưu tiên. Lấy 10 cách khác nhau tốt nhất.
 // Chi tiết: 0 thân + trống, 1 mặt gang, 2 phễu, 3 khay nguội, 4 xi-lanh, 5 khung đế, 6 quạt nguội, 7 cyclone,
-// 8 hộp điều khiển, 9 vỏ tủ điện, 10 cửa tủ điện.
+// 8 hộp điều khiển, 9 vỏ tủ điện, 10 cửa tủ điện, 11 ống thoát khói (tách khỏi thân máy 07/12 —
+// ống nối thân với cyclone nên mang cùng vai trò với cyclone).
 const MAU_BO = [
   [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1], [0, 2, 2, 0, 2, 1, 1, 1, 2, 1, 2], [0, 2, 0, 1, 2, 1, 1, 0, 1, 1, 0],
   [0, 0, 0, 2, 2, 1, 1, 0, 2, 1, 1], [0, 2, 0, 0, 2, 0, 0, 0, 2, 0, 2], [0, 0, 0, 1, 2, 1, 1, 0, 2, 1, 1],
   [0, 1, 2, 2, 1, 1, 1, 0, 1, 1, 2], [0, 2, 0, 0, 2, 1, 1, 1, 3, 3, 3], [1, 2, 1, 1, 2, 0, 0, 0, 2, 0, 0],
   [0, 3, 3, 0, 2, 1, 1, 1, 2, 1, 2], [0, 2, 3, 0, 2, 1, 1, 3, 2, 1, 3], [1, 2, 1, 1, 2, 1, 1, 0, 2, 1, 1],
-];
+].map(b => [...b, b[7]]);
 const TI_LE = { 2: [0.65, 0.35], 3: [0.6, 0.3, 0.1], 4: [0.5, 0.25, 0.15, 0.1] };
 function oklab(hex) {
   const [r, g, b] = ST.lin(hex);
@@ -157,7 +158,7 @@ function taoKB() {
 nutTao?.addEventListener('click', taoKB);
 
 // ---------------------------------------------------------------- mã cấu hình trong link: #phoi=3~M2089A~M7050W~M6090WS~xuoc
-// từng chi tiết: #phoi=4~<màu chi tiết 1>~…~<màu chi tiết 11>~xi
+// từng chi tiết: #phoi=4~<màu chi tiết 1>~…~<màu chi tiết 12>~xi
 const soMau = so => (so === 4 ? ST.CT.length : so);
 function maCauHinh() { return ['phoi=' + ST.so, ...(ST.so === 4 ? ST.mauCT : ST.mau.slice(0, ST.so)).map(khoa), ST.xi.k].join('~'); }
 function docMa(s) {
@@ -165,6 +166,8 @@ function docMa(s) {
   const so = +p[0];
   if (![1, 2, 3, 4].includes(so) || (so === 4 && !ST.CT.length)) return false;
   const n = soMau(so);
+  // link cũ trước 07/12 chỉ có 11 chi tiết (ống thoát khói nằm trong thân máy) → ống lấy màu thân
+  if (so === 4 && p.length === n + 1) { p.splice(n, 0, p[1]); }
   if (p.length !== n + 2) return false;
   const mau = p.slice(1, n + 1).map(k => (/^t[0-9a-f]{6}$/.test(k)
     ? { son: { ...ST.SON.get('otl'), k: 'tuy', ht: 'tron' }, tuy: '#' + k.slice(1) } : ST.SON.has(k) ? { son: ST.SON.get(k) } : null));
@@ -348,6 +351,10 @@ function vePhieu(doc, ct, anh) {
   const so = `${String(bay.getFullYear()).slice(2)}${p2(bay.getMonth() + 1)}${p2(bay.getDate())}-${p2(bay.getHours())}${p2(bay.getMinutes())}`;
   // cụm ngoại quan (t = cụm bên trong: buồng đốt, tấm lắp tủ điện — không theo phiếu); VUNG = các dòng màu của phiếu
   const tatCa = JSON.parse(root.dataset.files || '[]').filter(d => d.f !== '15-ca-phe');
+  const maCum = f => (/^\d\do$/.test(f) ? f : f.slice(0, 2));
+  // phần tách theo vật liệu (ống thoát khói trong cụm 02) → dòng riêng; danh sách chi tiết ở khoá <mã cụm>o
+  tatCa.slice().forEach(d => Object.values(d.m || {}).forEach(i =>
+    tatCa.push({ f: d.f.slice(0, 2) + 'o', n: ST.CT[i].ten, v: d.v, c: i })));
   const cum = tatCa.filter(d => !d.t), TRONG = tatCa.filter(d => d.t);
   const mauV = [0, 1, 2].map(z => ST.mau[[0, ST.so === 1 ? 0 : 1, ST.so === 3 ? 2 : 0][z]]);
   const VUNG = ST.so === 1 ? [{ ten: 'Toàn máy', cum, m: ST.mau[0] }]
@@ -436,10 +443,10 @@ function vePhieu(doc, ct, anh) {
     const t = tenMauVi(n.m);
     can(24);
     doan(`${CHU[i]}. Màu sơn ${t.ma}: ${t.ten}, ${t.ht} (${n.z.map(x => x.ten.toLowerCase()).join('; ')})`, { st: 'bolditalic', sz: 12.5, sau: 1 });
-    n.z.flatMap(x => x.cum).forEach(d => ds(d.n, (ct[d.f.slice(0, 2)] || {}).son || []));
+    n.z.flatMap(x => x.cum).forEach(d => ds(d.n, (ct[maCum(d.f)] || {}).son || []));
   });
   const inox = cum.map(d => {
-    const c = ct[d.f.slice(0, 2)] || {};
+    const c = ct[maCum(d.f)] || {};
     return [d.n, [...(c.xuoc || []), ...(c.bong || []).map(x => x + ' (bóng)'), ...(c.luoi || []).map(x => x + ' (lưới đục lỗ)')]];
   }).filter(x => x[1].length);
   can(24);

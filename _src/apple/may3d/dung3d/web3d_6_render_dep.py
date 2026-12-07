@@ -153,9 +153,14 @@ VUNG = {"1": ("02", "05", "09", "10"), "2": ("04", "06"), "3": ("01", "07", "08"
 # 07/12 Thanh: "them nhieu chi tiet nua, de kha nang custom chi tiet them" -> 11 CHI TIET sơn rieng (moi chi tiet
 # nam tron trong 1 vung lon o tren, nen che do 1/2/3 mau giu nguyen). Khop CHI_TIET trong _src/apple/may3d.py.
 CHI_TIET = {"01": ("02", "03", "09"), "02": ("04",), "03": ("06",), "04": ("05",), "05": ("10",), "06": ("01",),
-            "07": ("07",), "08": ("08",), "09": ("11",), "10": ("12", "14"), "11": ("13",)}
+            "07": ("07",), "08": ("08",), "09": ("11",), "10": ("12", "14"), "11": ("13",),
+            "12": ("02",)}     # 07/12 ong thoat khoi: trong C02 nhung vat lieu rieng OTL_SonVo_Ong (web3d_2c)
 VUNG_CT = {ct: next((z for z, v in VUNG.items() if cs[0] in v), "1") for ct, cs in CHI_TIET.items()}
 TEN_SON = ("OTL_SonVo", "OTL_SonTu", "OTL_Gang")
+
+
+runpy.run_path(os.path.join(DIR, "web3d_2c_ong_khoi.py"), run_name="web3d_2c")["tach_ong"]()
+TEN_SON = TEN_SON + ("OTL_SonVo_Ong",)
 
 
 def tach_vung():
@@ -184,7 +189,8 @@ SON = []
 for m in list(bpy.data.materials):
     goc = m.name.split("__C")[0]
     if goc in TEN_SON and m.use_nodes and pb(m):
-        SON.append((*son_tinh_dien(m), m.name.split("__C")[1] if "__C" in m.name else "01", goc == "OTL_SonTu"))
+        c = m.name.split("__C")[1] if "__C" in m.name else ("12" if goc == "OTL_SonVo_Ong" else "01")
+        SON.append((*son_tinh_dien(m), c, goc == "OTL_SonTu"))
 INOX = pb(bpy.data.materials["OTL_Inox"])
 INOX.inputs["Anisotropic"].default_value = 0.0
 # 06/12 doi chieu anh may that (kho anh): them 2 loai inox, cung mau xi (ghep lop tren web van tuyen tinh theo F0)

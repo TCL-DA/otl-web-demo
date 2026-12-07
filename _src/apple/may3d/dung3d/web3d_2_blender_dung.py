@@ -331,7 +331,14 @@ print("cua dong: hop", tuple(round(x, 3) for x in mc), tuple(round(x, 3) for x i
 # 06/12 bo sung chi tiet CAD thieu: nap hong, nap pheu, thiet bi cua tu, OC, 15 kg ca phe (Thanh)
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "web3d_2b_bo_sung.py"), encoding="utf-8").read())
 sc.unit_settings.system = "METRIC"
+# 07/12 Thanh: co cau tay gat mat gang la inox (STEP gan nham son)
+runpy_ = __import__("runpy")
+print("inox tay gat:", runpy_.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "web3d_2d_inox_tay_gat.py"),
+                                       run_name="web3d_2d")["sua_tay_gat"](), flush=True)
 bpy.ops.wm.save_as_mainfile(filepath=BLEND)
+# 07/12 ong thoat khoi -> vat lieu OTL_SonVo_Ong (chi luc xuat GLB, .blend giu nguyen; web3d_6/8 tu tach lai)
+import runpy
+runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "web3d_2c_ong_khoi.py"), run_name="web3d_2c")["tach_ong"]()
 print("da luu", BLEND, flush=True)
 
 # ------------------------------------------------------------------ xuat GLB tung cum

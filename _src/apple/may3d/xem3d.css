@@ -236,3 +236,9 @@ html.x3d-khoa,html.x3d-khoa body{overflow:hidden}
 :root[data-theme="light"] .x3d-kb-bang{border-color:#c7c7cc}
 :root[data-theme="light"] .x3d-kb-chip button,:root[data-theme="light"] .x3d-kb-them{border-color:#86868b}
 :root[data-theme="light"] .x3d-kb-chip button i{border-color:#0000004d}
+/* ViewCube (07/12 lắp lại): góc phải trên khung 3D, chỉ hiện khi mô hình đã tải */
+.x3d-cube{position:absolute;top:10px;right:10px;width:96px;height:96px;z-index:3}
+.x3d-cube canvas{width:96px!important;height:96px!important;display:block}
+.x3d:not(.x3d-ready) .x3d-cube{display:none}
+[dir=rtl] .x3d-cube{right:auto;left:10px}
+@media (max-width:760px){.x3d-cube{width:76px;height:76px}.x3d-cube canvas{width:76px!important;height:76px!important}}

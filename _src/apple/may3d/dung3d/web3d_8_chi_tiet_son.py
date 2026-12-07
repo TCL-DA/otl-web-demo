@@ -12,6 +12,11 @@ import re
 import sys
 
 import bpy
+import os
+import runpy
+
+# 07/12: ong thoat khoi trong C02 -> vat lieu OTL_SonVo_Ong, liet ke rieng o khoa "02o" (phieu: chi tiet 12)
+runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "web3d_2c_ong_khoi.py"), run_name="web3d_2c")["tach_ong"]()
 
 LOAI = {"OTL_SonVo": "son", "OTL_SonTu": "son", "OTL_Gang": "son",
         "OTL_Inox": "xuoc", "OTL_InoxBong": "bong", "OTL_InoxLuoi": "luoi"}
@@ -35,7 +40,7 @@ ra = {}
 for col in sorted(bpy.data.collections, key=lambda c: c.name):
     if not (len(col.name) > 2 and col.name[0] == "C" and col.name[1:3].isdigit()):
         continue
-    d = ra.setdefault(col.name[1:3], {})
+    ma = col.name[1:3]
     for o in col.all_objects:
         if o.type != "MESH":
             continue
@@ -43,6 +48,10 @@ for col in sorted(bpy.data.collections, key=lambda c: c.name):
             m = sl.material
             k = LOAI.get(m.name.split("__V")[0]) if m else None
             n = ten(o)
+            if m and m.name == "OTL_SonVo_Ong":
+                k, d = "son", ra.setdefault(ma + "o", {})
+            else:
+                d = ra.setdefault(ma, {})
             if k and n:
                 d.setdefault(k, set()).add(n)
 out = {c: {k: sorted(v) for k, v in d.items()} for c, d in ra.items() if d}

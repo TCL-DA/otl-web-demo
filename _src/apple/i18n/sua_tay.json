@@ -1424,11 +1424,60 @@
     "es": "Generar 10 esquemas",
     "ar": "إنشاء 10 مخططات"
   },
-  "Chọn từ 1 đến 4 màu: bấm một màu ở bảng Màu sơn rồi bấm Thêm vào bảng phối. Hệ thống tự phối các màu đó lên 11 chi tiết ngoại quan thành 10 kịch bản đẹp nhất, mỗi kịch bản có ảnh render. Bấm một kịch bản để xem đủ các góc và chỉnh tiếp từng chi tiết; chốt thì xuất phiếu PDF cho đội kỹ thuật.": {
-    "en": "Choose 1 to 4 colours: pick a colour under Paint colour, then click Add to palette. The system arranges those colours across the 11 visible parts into the 10 best-looking schemes, each with a render. Click a scheme to see every angle and fine-tune each part; once you decide, export the PDF request for the technical team.",
-    "fr": "Choisissez de 1 à 4 couleurs : cliquez sur une couleur dans Couleur de peinture, puis sur Ajouter à la palette. Le système répartit ces couleurs sur les 11 pièces visibles en 10 variantes les plus harmonieuses, chacune avec un rendu. Cliquez sur une variante pour voir tous les angles et ajuster chaque pièce ; une fois décidé, exportez la demande PDF pour l'équipe technique.",
-    "pt": "Escolha de 1 a 4 cores: clique numa cor em Cor da pintura e depois em Adicionar à paleta. O sistema distribui essas cores pelas 11 peças visíveis em 10 esquemas mais harmoniosos, cada um com render. Clique num esquema para ver todos os ângulos e ajustar cada peça; quando decidir, exporte o pedido em PDF para a equipa técnica.",
-    "es": "Elija de 1 a 4 colores: pulse un color en Color de pintura y luego Añadir a la paleta. El sistema reparte esos colores por las 11 piezas visibles en los 10 esquemas más armoniosos, cada uno con su render. Pulse un esquema para ver todos los ángulos y ajustar cada pieza; cuando decida, exporte la solicitud en PDF para el equipo técnico.",
-    "ar": "اختر من 1 إلى 4 ألوان: انقر لونًا من لون الطلاء ثم انقر إضافة إلى اللوحة. يوزّع النظام هذه الألوان على القطع الخارجية الإحدى عشرة في أجمل 10 مخططات، لكل منها صورة معروضة. انقر مخططًا لرؤية كل الزوايا وضبط كل قطعة؛ وعند القرار صدّر طلب PDF للفريق الفني."
+  "Chọn từ 1 đến 4 màu: bấm một màu ở bảng Màu sơn rồi bấm Thêm vào bảng phối. Hệ thống tự phối các màu đó lên 12 chi tiết ngoại quan thành 10 kịch bản đẹp nhất, mỗi kịch bản có ảnh render. Bấm một kịch bản để xem đủ các góc và chỉnh tiếp từng chi tiết; chốt thì xuất phiếu PDF cho đội kỹ thuật.": {
+    "en": "Choose 1 to 4 colours: pick a colour under Paint colour, then click Add to palette. The system arranges those colours across the 12 visible parts into the 10 best-looking schemes, each with a render. Click a scheme to see every angle and fine-tune each part; once you decide, export the PDF request for the technical team.",
+    "fr": "Choisissez de 1 à 4 couleurs : cliquez sur une couleur dans Couleur de peinture, puis sur Ajouter à la palette. Le système répartit ces couleurs sur les 12 pièces visibles en 10 variantes les plus harmonieuses, chacune avec un rendu. Cliquez sur une variante pour voir tous les angles et ajuster chaque pièce ; une fois décidé, exportez la demande PDF pour l'équipe technique.",
+    "pt": "Escolha de 1 a 4 cores: clique numa cor em Cor da pintura e depois em Adicionar à paleta. O sistema distribui essas cores pelas 12 peças visíveis em 10 esquemas mais harmoniosos, cada um com render. Clique num esquema para ver todos os ângulos e ajustar cada peça; quando decidir, exporte o pedido em PDF para a equipa técnica.",
+    "es": "Elija de 1 a 4 colores: pulse un color en Color de pintura y luego Añadir a la paleta. El sistema reparte esos colores por las 12 piezas visibles en los 10 esquemas más armoniosos, cada uno con su render. Pulse un esquema para ver todos los ángulos y ajustar cada pieza; cuando decida, exporte la solicitud en PDF para el equipo técnico.",
+    "ar": "اختر من 1 إلى 4 ألوان: انقر لونًا من لون الطلاء ثم انقر إضافة إلى اللوحة. يوزّع النظام هذه الألوان على القطع الخارجية الاثنتي عشرة في أجمل 10 مخططات، لكل منها صورة معروضة. انقر مخططًا لرؤية كل الزوايا وضبط كل قطعة؛ وعند القرار صدّر طلب PDF للفريق الفني."
+  },
+  "Ống thoát khói": {
+    "en": "Exhaust duct",
+    "fr": "Conduit d'évacuation des fumées",
+    "pt": "Conduta de exaustão",
+    "es": "Conducto de salida de humos",
+    "ar": "مجرى العادم"
+  },
+  "Phải": {
+    "en": "Right",
+    "fr": "Droite",
+    "pt": "Direita",
+    "es": "Derecha",
+    "ar": "يمين"
+  },
+  "Trái": {
+    "en": "Left",
+    "fr": "Gauche",
+    "pt": "Esquerda",
+    "es": "Izquierda",
+    "ar": "يسار"
+  },
+  "Trên": {
+    "en": "Top",
+    "fr": "Dessus",
+    "pt": "Topo",
+    "es": "Arriba",
+    "ar": "أعلى"
+  },
+  "Dưới": {
+    "en": "Bottom",
+    "fr": "Dessous",
+    "pt": "Base",
+    "es": "Abajo",
+    "ar": "أسفل"
+  },
+  "Trước": {
+    "en": "Front",
+    "fr": "Avant",
+    "pt": "Frente",
+    "es": "Frente",
+    "ar": "أمام"
+  },
+  "Sau": {
+    "en": "Back",
+    "fr": "Arrière",
+    "pt": "Trás",
+    "es": "Atrás",
+    "ar": "خلف"
   }
 }
