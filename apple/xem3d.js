@@ -282,7 +282,9 @@ async function boot() {
     for (const m0 of mats) {
       const laSon = LA_SON.test(m0.name);
       if (laSon || (sonHet && LA_XI.test(m0.name))) {
-        const c = mv(laSon ? m0.userData.vung || 1 : 1);
+        // từng chi tiết (mau3d.js ST.so = 4): màu theo chi tiết của cụm; inox sơn toàn bộ theo chi tiết 0 (thân máy)
+        const d = laSon ? m0.userData.cum || {} : { v: 1, c: 0 };
+        const c = st.mauCum ? st.mauCum(d) : mv(d.v || 1);
         m0.color.set(c.hex);                     // hex sRGB → three đổi sang tuyến tính (như Blender)
         m0.metalness = 0;
         m0.roughness = (c.ht === 'san' ? 0.58 : 0.30) + (/SonTu/.test(m0.name) ? 0.12 : 0);
@@ -418,7 +420,7 @@ async function boot() {
       gl.scene.traverse(o => {
         if (!o.isMesh) return;
         o.castShadow = o.receiveShadow = true;
-        if (!mats.has(o.material)) { chuanBi(o.material); o.material.userData.vung = d.v || 1; mats.add(o.material); }
+        if (!mats.has(o.material)) { chuanBi(o.material); o.material.userData.vung = d.v || 1; o.material.userData.cum = { v: d.v || 1, c: d.c || 0 }; mats.add(o.material); }
         if (o.material.name === 'OTL_InoxLuoi') luoiDucLo(o);
         // 06/12: màu hạt cà phê rang (Blender pha màu ngẫu nhiên theo hạt — glTF không mang được, đặt màu rang vừa ở đây)
         if (o.material.name === 'OTL_CaPheRang') { o.material.color.set('#4a2d1c'); o.material.roughness = 0.42; o.material.metalness = 0; }

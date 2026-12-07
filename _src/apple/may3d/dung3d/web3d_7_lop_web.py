@@ -85,9 +85,10 @@ for g in GOC:
                     ghi(co_lai(A[k], wh)[..., :3], LOP / f"{ten}__{k}_{w}.webp")
             print("lop", ten, flush=True)
         # 07/12 phoi 2-3 mau: lop rieng tung vung son (vung do son 0,5, vung khac den) - thu muc R10 chi co cac lop nay
+        # 07/12 tung chi tiet (11 chi tiet, R11): lop __c01..__c11 bo xuoc (+ c01 bo son) - cung cach ma hoa
         for lp in KHOA:
-            for z in "123":
-                ten = f"{g}__{ht}__{lp}__p{z}"
+            for z in ["1", "2", "3"] + [f"c{i:02d}" for i in range(1, 12)]:
+                ten = f"{g}__{ht}__{lp}__{z if z[0] == 'c' else 'p' + z}"
                 if not (VAO / f"{ten}.exr").exists():
                     continue
                 A = tm.doc_exr(str(VAO / f"{ten}.exr"))
@@ -136,6 +137,21 @@ if f.exists() and (LOP / "truoc__tron__xuoc__p1_1920.webp").exists():
     d = np.abs(that - gh)
     print(f"KIEM 3 mau: sai so TB {d.mean():.2f}/255, 99% diem <= {np.percentile(d, 99):.0f}", flush=True)
     Image.fromarray(np.hstack([that, gh]).astype(np.uint8)).resize((1920, 540)).save(VAO / "KIEM_truoc__3mau__so_sanh.jpg", quality=88)
+
+f = VAO / "KIEM_truoc__11ct.exr"
+if f.exists() and (LOP / "truoc__tron__xuoc__c01_1920.webp").exists():
+    MAU11 = ["#8a1c1c", "#d8d2c4", "#1d3b2a", "#c9a227", "#2b4c8c", "#5a5a5a", "#7a3e9d", "#e07b39", "#2e8b57", "#b0b7c0", "#3a2418"]
+    L0 = np.asarray(Image.open(LOP / "truoc__tron__xuoc__0_1920.webp"))
+    a = L0[..., 3:4].astype(np.float32) / 255
+    i0 = giai_ma(L0[..., :3])
+    rgb = i0 + (np.array((.8, .8, .8)) / 0.8) * (giai_ma(np.asarray(Image.open(LOP / "truoc__tron__xuoc__x_1920.webp"))[..., :3]) - i0)
+    for i, h in enumerate(MAU11):
+        rgb = rgb + (lin(h) / 0.5) * (giai_ma(np.asarray(Image.open(LOP / f"truoc__tron__xuoc__c{i + 1:02d}_1920.webp"))[..., :3]) - i0)
+    that = tm.ra_anh(co_lai(tm.doc_exr(str(f)), CO[1920]), EV).astype(int)
+    gh = tm.ra_anh(np.dstack([rgb, a]), 0.0).astype(int)
+    d = np.abs(that - gh)
+    print(f"KIEM 11 chi tiet: sai so TB {d.mean():.2f}/255, 99% diem <= {np.percentile(d, 99):.0f}", flush=True)
+    Image.fromarray(np.hstack([that, gh]).astype(np.uint8)).resize((1920, 540)).save(VAO / "KIEM_truoc__11ct__so_sanh.jpg", quality=88)
 
 if HOME:
     im = Image.open(HOME).convert("RGBA")

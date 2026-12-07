@@ -15,9 +15,16 @@ ST.son = MAU.son[0]; ST.xi = MAU.xi[0];
 // luôn là màu của vùng đang chọn). Vùng 1 thân máy, 2 mặt trước + phễu, 3 khung + cyclone + tủ; 2 màu: vùng 3 theo màu 1.
 ST.so = 1; ST.v = 0;
 ST.mau = [0, 1, 2].map(() => ({ son: MAU.son[0], tuy: null }));
-const chiSo = z => (ST.so === 1 ? 0 : ST.so === 2 ? (z === 2 ? 1 : 0) : z - 1);
+// 07/12 Thành: thêm nhiều chi tiết để tự chỉnh → ST.so = 4 là chế độ từng chi tiết: ST.mauCT[i] = màu chi tiết i
+// (MAU.ct: 11 chi tiết, v = vùng lớn chứa chi tiết đó); lớp ảnh riêng __c01..__c11 (bộ xi xuoc, chi tiết 01 thêm bộ son)
+const CT = MAU.ct || [];
+ST.mauCT = CT.map(() => ({ son: MAU.son[0], tuy: null }));
+const chiSo = (z, so = ST.so) => (so === 1 ? 0 : so === 2 ? (z === 2 ? 1 : 0) : z - 1);
 const hexM = m => m.tuy || m.son.hex, htM = m => (m.tuy ? 'tron' : m.son.ht || 'tron');
-ST.mauVung = z => { const m = ST.mau[chiSo(z)]; return { hex: hexM(m), ht: htM(m) }; };
+const dangMau = () => (ST.so === 4 ? ST.mauCT : ST.mau);
+ST.mauVung = z => { const m = ST.so === 4 ? ST.mauCT[0] : ST.mau[chiSo(z)]; return { hex: hexM(m), ht: htM(m) }; };
+// màu của một cụm 3D (data-files: v = vùng, c = chi tiết) — khung 3D dùng
+ST.mauCum = d => { if (ST.so !== 4) return ST.mauVung(d.v || 1); const m = ST.mauCT[d.c || 0]; return { hex: hexM(m), ht: htM(m) }; };
 
 const M = 4;
 // ---------------------------------------------------------------- toán màu (khớp web3d_tonemap.py)
@@ -157,10 +164,30 @@ function lopVung(goc, w, ht, xl, z) {
   }
   return kho.get(key);
 }
+// lớp riêng một chi tiết: c = 0..10 → __c01..__c11
+function lopCT(goc, w, ht, xl, c) {
+  const key = `${goc}__${ht}__${xl}__c${String(c + 1).padStart(2, '0')}_${w}`;
+  if (!kho.has(key)) {
+    const p = napAnh(`${LOP}${key}.webp`);
+    p.catch(() => kho.delete(key));
+    kho.set(key, p);
+  }
+  return kho.get(key);
+}
 // trả về [lớp nền, danh sách số hạng] cho ghepN theo số màu đang phối
 // mv(z) → {hex, ht} màu vùng z; mặc định là cấu hình đang chọn (kịch bản phối dùng mv riêng — phoi3d.js)
-async function boLop(goc, w, mv = ST.mauVung, so = ST.so, xi = ST.xi) {
+async function boLop(goc, w, mv = ST.mauVung, so = ST.so, xi = ST.xi, mc = ST.mauCT) {
   const xl = xi.lop, xiK = heSo(xi.c, 0.8);
+  if (so === 4) {
+    // lớp chi tiết render với inox F0 = 0 (bộ xuoc) → trừ nền CÙNG bộ xuoc; xi sơn toàn bộ: chi tiết 01 dùng bộ son
+    const m1 = mc[0], L = await lop(goc, w, htM(m1), xl);
+    const ds = await Promise.all(mc.map(async (m, c) => {
+      const xc = xl === 'son' && c === 0 ? 'son' : 'xuoc';
+      const [P, L0] = await Promise.all([lopCT(goc, w, htM(m), xc, c), lop(goc, w, htM(m), xc)]);
+      return [P, L0[0], heSo(lin(hexM(m)), 0.5)];
+    }));
+    return [L[0], [...ds, [L[2], L[0], xiK]]];
+  }
   const m1 = mv(1), L = await lop(goc, w, m1.ht, xl);
   if (so === 1) return [L[0], [[L[1], L[0], heSo(lin(m1.hex), 0.5)], [L[2], L[0], xiK]]];
   const vung = await Promise.all([1, 2, 3].map(async z => {
@@ -178,7 +205,8 @@ const tenAnh = sec.querySelector('.x3d-shots-ten');
 function moTa() {
   const mt = m => (m.tuy ? `${TU.mautuy} ${m.tuy.toUpperCase()} (${tenMau(m.tuy)})`
     : m.son.k === 'otl' ? TU.otl : `${m.son.ma} ${tenMau(m.son.hex, m.son.nhom)} (${hoanThien(m.son)})`);
-  const s = ST.mau.slice(0, ST.so).map(mt).join(' / ');
+  const ds = ST.so === 4 ? ST.mauCT : ST.mau.slice(0, ST.so), co = new Set();
+  const s = ds.map(mt).filter(t => !co.has(t) && co.add(t)).join(' / ');
   return TU.mota.replace('{s}', s).replace('{x}', TU.xi[ST.xi.k].toLowerCase());
 }
 let luot = 0;
@@ -209,6 +237,10 @@ function doiMau() {
   oVung.forEach((b, i) => {
     b.querySelector('i').style.background = hexM(ST.mau[i]);
     b.title = tenM(ST.mau[i]);
+  });
+  oCT.forEach((b, i) => {
+    b.querySelector('i').style.background = hexM(ST.mauCT[i]);
+    b.title = tenM(ST.mauCT[i]);
   });
   ST.ap3d && ST.ap3d(ST);
   ST.sauDoi && ST.sauDoi();
@@ -249,39 +281,47 @@ tim?.addEventListener('input', () => loc(ST.loc || 'den'));
 const tenM = m => (m.tuy ? `${TU.tuy} ${m.tuy.toUpperCase()} · ${tenMau(m.tuy)} · ${TU.tron}` : tenS(m.son));
 // ô màu, ô tự chọn, tên màu theo màu của vùng đang chọn
 function capNhatO() {
-  const m = ST.mau[ST.v];
+  const m = dangMau()[ST.v];
   ST.son = m.son; ST.tuy = m.tuy;
   oSon.forEach(x => x.setAttribute('aria-pressed', String(!m.tuy && x.dataset.k === m.son.k)));
   root.querySelector('.x3d-tuy')?.classList.toggle('on', !!m.tuy);
   if (m.tuy && tuy) tuy.value = m.tuy;
   if (tenSon) tenSon.textContent = tenM(m);
 }
-function datMau(m) { ST.mau[ST.v] = { ...m, dat: true }; capNhatO(); doiMau(); }
+function datMau(m) { dangMau()[ST.v] = { ...m, dat: true }; capNhatO(); doiMau(); }
 const oSo = [...root.querySelectorAll('.x3d-so button[data-so]')];
 const oVung = [...root.querySelectorAll('.x3d-vung button[data-v]')];
-const hangVung = root.querySelector('.x3d-vung');
+const oCT = [...root.querySelectorAll('.x3d-ctiet button[data-c]')];
+const hangVung = root.querySelector('.x3d-vung'), hangCT = root.querySelector('.x3d-ctiet');
 function chonVung(i) {
   ST.v = i;
-  oVung.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+  (ST.so === 4 ? oCT : oVung).forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
   capNhatO();
 }
 function datSo(n) {
   ST.so = n; root.dataset.so = n;
   oSo.forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.so === n)));
-  if (hangVung) hangVung.hidden = n === 1;
+  if (hangVung) hangVung.hidden = n === 1 || n === 4;
+  if (hangCT) hangCT.hidden = n !== 4;
 }
 oSo.forEach(b => b.addEventListener('click', () => {
-  const n = +b.dataset.so;
-  if (n === ST.so) return;
+  const n = +b.dataset.so, cu = ST.so;
+  if (n === cu) return;
+  if (n === 4) {
+    // vào chế độ từng chi tiết: chi tiết chưa chọn màu lấy màu vùng lớn của nó theo kiểu phối đang xem
+    CT.forEach((c, i) => { if (!ST.mauCT[i].dat) ST.mauCT[i] = { ...ST.mau[chiSo(c.v, cu)], dat: false }; });
+  }
   datSo(n);
   // vùng mới bật mà chưa chọn màu → bắt đầu bằng màu 1, rồi chọn luôn vùng mới để bấm ô màu là đổi
-  for (let i = 1; i < n; i++) if (!ST.mau[i].dat) ST.mau[i] = { ...ST.mau[0], dat: false };
-  chonVung(n === 1 ? 0 : n - 1);
+  if (n !== 4) for (let i = 1; i < n; i++) if (!ST.mau[i].dat) ST.mau[i] = { ...ST.mau[0], dat: false };
+  chonVung(n === 1 || n === 4 ? 0 : n - 1);
   doiMau();
 }));
 // áp một cấu hình (kịch bản phối / mã cấu hình trong link) lên bảng màu, khung 3D và dải ảnh
+// so = 4: mau là danh sách màu từng chi tiết
 ST.apPhoi = (so, mau, xiK) => {
-  mau.forEach((m, i) => { ST.mau[i] = { son: m.son, tuy: m.tuy || null, dat: true }; });
+  const dich = so === 4 ? ST.mauCT : ST.mau;
+  mau.forEach((m, i) => { dich[i] = { son: m.son, tuy: m.tuy || null, dat: true }; });
   datSo(so);
   if (xiK && XI.has(xiK)) {
     ST.xi = XI.get(xiK);
@@ -292,6 +332,7 @@ ST.apPhoi = (so, mau, xiK) => {
   doiMau();
 };
 oVung.forEach((b, i) => b.addEventListener('click', () => chonVung(i)));
+oCT.forEach((b, i) => b.addEventListener('click', () => chonVung(i)));
 oSon.forEach(b => {
   b.addEventListener('click', () => datMau({ son: SON.get(b.dataset.k), tuy: null }));
   // rê chuột lên ô sần / trơn khác loại đang xem → tải sẵn bộ lớp đó để bấm là đổi liền
@@ -353,5 +394,5 @@ const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) 
 io.observe(sec.querySelector('.x3d-shots') || root);
 ST.ghep = ghep; ST.veDai = veDai;
 // dùng chung cho phoi3d.js (kịch bản phối màu + phiếu PDF)
-Object.assign(ST, { ghepN, boLop, tenMau, loaiMau, hoanThien, tenM, lin, SON, XI, TU, MAU, figs });
+Object.assign(ST, { ghepN, boLop, tenMau, loaiMau, hoanThien, tenM, lin, SON, XI, TU, MAU, figs, CT });
 })();

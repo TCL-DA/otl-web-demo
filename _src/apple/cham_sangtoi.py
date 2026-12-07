@@ -1,6 +1,6 @@
 """Chấm GIAO DIỆN SÁNG + TỐI của bản demo apple/ theo ≥ 200 tiêu chí (Claude 06/12/2026, Thành: "chế độ sáng và tối của
 page, đánh giá bằng ít nhất 200 tiêu chí, chấm điểm đi và sửa lên 10/10").
-Mỗi giao diện (S = sáng, T = tối) 101 tiêu chí + 15 tiêu chí nút chuyển / đồng bộ (X) = 217.
+Mỗi giao diện (S = sáng, T = tối) 102 tiêu chí + 15 tiêu chí nút chuyển / đồng bộ (X) = 219.
   S/T-Cxx  tương phản chữ WCAG AA theo 13 nhóm × 4 cỡ màn (1440, 1024, 768, 390) + menu điện thoại + menu bay
   S/T-Nxx  phần tử không phải chữ ≥ 3:1 (ô nhập, nút viền, vòng focus, biểu tượng, nút đổi giao diện, ô chọn, link
            trong đoạn, chữ gợi ý ≥ 4,5:1) — máy tính và điện thoại
@@ -57,7 +57,9 @@ for th, ten_th in (("S", "sáng"), ("T", "tối")):
            (f"{th}-D14", th, f"[{ten_th}] Không phần tử kẹt ẩn sau khi lướt"),
            (f"{th}-D15", th, f"[{ten_th}] Không ảnh hỏng"),
            (f"{th}-D16", th, f"[{ten_th}] CLS < 0,1"),
-           (f"{th}-D17", th, f"[{ten_th}] Không chữ trùng màu nền (< 1,2:1)")]
+           (f"{th}-D17", th, f"[{ten_th}] Không chữ trùng màu nền (< 1,2:1)"),
+           # 07/12 Thành chấm 2/10: "sáng với tối chả khác nhau mấy" — bản sáng vẫn đen nửa trang (dải .dk) mà bộ chấm không bắt
+           (f"{th}-D18", th, f"[{ten_th}] Mọi dải nội dung đúng tông {ten_th}: nền lạc tông ≤ 1 % diện tích trang (không kể ảnh)")]
     for i, vung in enumerate(("thanh trên", "nội dung", "chân trang", "menu điện thoại", "menu bay", "hộp thoại"), 1):
         TC.append((f"{th}-R{i}", th, f"[{ten_th}] Không chữ tàng hình (< 1,5:1) — {vung}"))
     for k in range(1, 9):
@@ -153,6 +155,15 @@ DONG_BO = r"""(th)=>{const T=window.__TP,q=s=>[...document.querySelectorAll(s)],
  for(let k=1;k<=8;k++)o['P'+k]=P[k]===undefined?null:P[k].slice(0,3);
  return o}"""
 
+# nền lạc tông: lấy mẫu lưới 80 × 60 px cả trang, màu nền tính được (đi ngược lên cha khi trong suốt), bỏ ảnh / canvas
+LAC_TONG = r"""(th)=>{const W=innerWidth,Hh=document.documentElement.scrollHeight;let n=0,sai=0;const y0=[];
+ const nen=el=>{for(;el&&el!==document.documentElement;el=el.parentElement){const m=getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+  if(m&&(m.length<4||+m[3]>.5))return m.map(Number)}return getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g).map(Number)};
+ for(let y=40;y<Hh;y+=60){scrollTo(0,Math.max(0,y-innerHeight/2));const yy=y-scrollY;
+  for(let x=20;x<W;x+=80){const el=document.elementFromPoint(x,yy);if(!el||el.closest('img,picture,canvas,video,svg,iframe,.x3d-vp,dialog'))continue;
+   const c=nen(el),L=.2126*c[0]+.7152*c[1]+.0722*c[2];n++;if(th==='light'?L<70:L>200){sai++;if(y0.length<5)y0.push(Math.round(y))}}}
+ scrollTo(0,0);return {ti:n?sai/n:0,y:y0}}"""
+
 CLS = r"""()=>new Promise(r=>{let s=0;new PerformanceObserver(l=>l.getEntries().forEach(e=>{if(!e.hadRecentInput)s+=e.value})).observe({type:'layout-shift',buffered:true});setTimeout(()=>r(s),1200)})"""
 
 
@@ -189,6 +200,9 @@ def cham_theme(b, url, th):
     N = pg.evaluate(KHONG_CHU); F = pg.evaluate(FOCUS)
     D = pg.evaluate(DONG_BO, th)
     stuck = pg.evaluate(K.STUCK)
+    lac = pg.evaluate(LAC_TONG, th)
+    G[f"{TH}-D18"] = lac["ti"] <= 0.01
+    lac["ti"] > 0.01 and chi.__setitem__(f"{TH}-D18", f"{100 * lac['ti']:.1f} % nền lạc tông, vd y = {lac['y']}")
     anh = pg.evaluate("[...document.images].filter(i=>i.complete&&!i.naturalWidth&&(i.currentSrc||i.src)).map(i=>i.getAttribute('src')).slice(0,3)")
     # menu bay
     fly = None; fly_tong = None

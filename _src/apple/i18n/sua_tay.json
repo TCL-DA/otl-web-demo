@@ -1311,5 +1311,124 @@
     "pt": "Escolha 2 ou 3 cores de pintura em Combinação e um acabamento inox e gere: as cores são distribuídas pelo corpo, frente e estrutura em 6 esquemas, cada um com um render. Clique num esquema para ver todos os ângulos; depois de confirmar, exporte o PDF para a nossa equipa técnica.",
     "es": "Elija 2 o 3 colores de pintura en Combinación y un acabado de inox y genere: los colores se combinan en el cuerpo, el frontal y el bastidor en 6 esquemas, cada uno con un render. Pulse un esquema para ver todos los ángulos; al confirmar, exporte el PDF para nuestro equipo técnico.",
     "ar": "اختر لونين أو 3 ألوان طلاء في تنسيق الألوان ولون التشطيب المعدني ثم أنشئ المخططات: توزَّع الألوان على جسم الآلة والواجهة والهيكل في 6 مخططات لكل منها صورة. انقر على مخطط لرؤية كل الزوايا، وبعد الاعتماد صدّر ملف PDF لفريقنا الفني."
+  },
+  "Từng chi tiết": {
+    "en": "Each part",
+    "fr": "Pièce par pièce",
+    "pt": "Peça a peça",
+    "es": "Pieza a pieza",
+    "ar": "كل قطعة"
+  },
+  "Chi tiết đang chọn màu": {
+    "en": "Part being coloured",
+    "fr": "Pièce en cours de coloration",
+    "pt": "Peça a colorir",
+    "es": "Pieza que se colorea",
+    "ar": "القطعة التي يتم تلوينها"
+  },
+  "Thân máy và trống": {
+    "en": "Body and drum",
+    "fr": "Corps et tambour",
+    "pt": "Corpo e tambor",
+    "es": "Cuerpo y tambor",
+    "ar": "الجسم والأسطوانة"
+  },
+  "Mặt gang": {
+    "en": "Cast-iron front",
+    "fr": "Façade en fonte",
+    "pt": "Frente em ferro fundido",
+    "es": "Frente de fundición",
+    "ar": "الواجهة الحديدية"
+  },
+  "Phễu nạp liệu": {
+    "en": "Bean hopper",
+    "fr": "Trémie",
+    "pt": "Funil de carga",
+    "es": "Tolva de carga",
+    "ar": "قمع التعبئة"
+  },
+  "Khay làm nguội": {
+    "en": "Cooling tray",
+    "fr": "Bac de refroidissement",
+    "pt": "Bandeja de arrefecimento",
+    "es": "Bandeja de enfriamiento",
+    "ar": "صينية التبريد"
+  },
+  "Xi-lanh cửa xả": {
+    "en": "Discharge door cylinder",
+    "fr": "Vérin de porte de vidange",
+    "pt": "Cilindro da porta de descarga",
+    "es": "Cilindro de la puerta de descarga",
+    "ar": "أسطوانة باب التفريغ"
+  },
+  "Khung đế": {
+    "en": "Base frame",
+    "fr": "Châssis de base",
+    "pt": "Estrutura de base",
+    "es": "Bastidor base",
+    "ar": "الهيكل القاعدي"
+  },
+  "Quạt làm nguội": {
+    "en": "Cooling fan",
+    "fr": "Ventilateur de refroidissement",
+    "pt": "Ventilador de arrefecimento",
+    "es": "Ventilador de enfriamiento",
+    "ar": "مروحة التبريد"
+  },
+  "Cyclone": {
+    "en": "Cyclone",
+    "fr": "Cyclone",
+    "pt": "Ciclone",
+    "es": "Ciclón",
+    "ar": "السيكلون"
+  },
+  "Hộp điều khiển": {
+    "en": "Control box",
+    "fr": "Boîtier de commande",
+    "pt": "Caixa de comando",
+    "es": "Caja de control",
+    "ar": "صندوق التحكم"
+  },
+  "Vỏ tủ điện": {
+    "en": "Control cabinet body",
+    "fr": "Caisson de l'armoire électrique",
+    "pt": "Corpo do quadro elétrico",
+    "es": "Cuerpo del armario eléctrico",
+    "ar": "جسم خزانة الكهرباء"
+  },
+  "Cửa tủ điện": {
+    "en": "Control cabinet door",
+    "fr": "Porte de l'armoire électrique",
+    "pt": "Porta do quadro elétrico",
+    "es": "Puerta del armario eléctrico",
+    "ar": "باب خزانة الكهرباء"
+  },
+  "Bảng phối": {
+    "en": "Palette",
+    "fr": "Palette",
+    "pt": "Paleta",
+    "es": "Paleta",
+    "ar": "اللوحة"
+  },
+  "Thêm vào bảng phối": {
+    "en": "Add to palette",
+    "fr": "Ajouter à la palette",
+    "pt": "Adicionar à paleta",
+    "es": "Añadir a la paleta",
+    "ar": "إضافة إلى اللوحة"
+  },
+  "Tạo 10 kịch bản": {
+    "en": "Generate 10 schemes",
+    "fr": "Générer 10 variantes",
+    "pt": "Gerar 10 esquemas",
+    "es": "Generar 10 esquemas",
+    "ar": "إنشاء 10 مخططات"
+  },
+  "Chọn từ 1 đến 4 màu: bấm một màu ở bảng Màu sơn rồi bấm Thêm vào bảng phối. Hệ thống tự phối các màu đó lên 11 chi tiết ngoại quan thành 10 kịch bản đẹp nhất, mỗi kịch bản có ảnh render. Bấm một kịch bản để xem đủ các góc và chỉnh tiếp từng chi tiết; chốt thì xuất phiếu PDF cho đội kỹ thuật.": {
+    "en": "Choose 1 to 4 colours: pick a colour under Paint colour, then click Add to palette. The system arranges those colours across the 11 visible parts into the 10 best-looking schemes, each with a render. Click a scheme to see every angle and fine-tune each part; once you decide, export the PDF request for the technical team.",
+    "fr": "Choisissez de 1 à 4 couleurs : cliquez sur une couleur dans Couleur de peinture, puis sur Ajouter à la palette. Le système répartit ces couleurs sur les 11 pièces visibles en 10 variantes les plus harmonieuses, chacune avec un rendu. Cliquez sur une variante pour voir tous les angles et ajuster chaque pièce ; une fois décidé, exportez la demande PDF pour l'équipe technique.",
+    "pt": "Escolha de 1 a 4 cores: clique numa cor em Cor da pintura e depois em Adicionar à paleta. O sistema distribui essas cores pelas 11 peças visíveis em 10 esquemas mais harmoniosos, cada um com render. Clique num esquema para ver todos os ângulos e ajustar cada peça; quando decidir, exporte o pedido em PDF para a equipa técnica.",
+    "es": "Elija de 1 a 4 colores: pulse un color en Color de pintura y luego Añadir a la paleta. El sistema reparte esos colores por las 11 piezas visibles en los 10 esquemas más armoniosos, cada uno con su render. Pulse un esquema para ver todos los ángulos y ajustar cada pieza; cuando decida, exporte la solicitud en PDF para el equipo técnico.",
+    "ar": "اختر من 1 إلى 4 ألوان: انقر لونًا من لون الطلاء ثم انقر إضافة إلى اللوحة. يوزّع النظام هذه الألوان على القطع الخارجية الإحدى عشرة في أجمل 10 مخططات، لكل منها صورة معروضة. انقر مخططًا لرؤية كل الزوايا وضبط كل قطعة؛ وعند القرار صدّر طلب PDF للفريق الفني."
   }
 }

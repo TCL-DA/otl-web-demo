@@ -29,6 +29,17 @@ MAY3D = {
         # 1 thân máy · 2 mặt trước + phễu · 3 khung đế, quạt nguội, cyclone, hộp điều khiển, tủ điện. 2 màu: vùng 3 theo màu 1.
         vung={"01": 3, "02": 1, "03": 1, "04": 2, "05": 1, "06": 2, "07": 3, "08": 3, "09": 1, "10": 1,
               "11": 3, "12": 3, "13": 3, "14": 3, "15": 1},
+        # 07/12 Thành: thêm nhiều chi tiết để khách tự chỉnh → chế độ "Từng chi tiết": 11 chi tiết, mỗi chi tiết một màu
+        # (khớp CHI_TIET trong web3d_6_render_dep.py; lớp ảnh __c01..__c11). Mỗi chi tiết nằm trọn trong một vùng ở trên.
+        chi_tiet=[("01", "Thân máy và trống", ("02", "03", "09")), ("02", "Mặt gang", ("04",)), ("03", "Phễu nạp liệu", ("06",)),
+                  ("04", "Khay làm nguội", ("05",)), ("05", "Xi-lanh cửa xả", ("10",)), ("06", "Khung đế", ("01",)),
+                  ("07", "Quạt làm nguội", ("07",)), ("08", "Cyclone", ("08",)), ("09", "Hộp điều khiển", ("11",)),
+                  ("10", "Vỏ tủ điện", ("12", "14")), ("11", "Cửa tủ điện", ("13",))],
+        # Thành 07/12: chỉ chi tiết ngoại quan → cụm bên trong không ghi vào phiếu sơn (giữ màu tiêu chuẩn xưởng)
+        trong=("03", "14"),
+        # diện tích nhìn thấy từng chi tiết (tỉ lệ số điểm ảnh lớp __cNN sáng rõ, 3 góc render) → tự phối 60-30-10
+        dien_tich={"01": 0.114, "02": 0.146, "03": 0.103, "04": 0.081, "05": 0.013, "06": 0.104, "07": 0.027,
+                   "08": 0.31, "09": 0.029, "10": 0.033, "11": 0.04},
     ),
 }
 
@@ -86,6 +97,39 @@ _TU_KB = {
 }
 
 
+# 07/12 bảng phối 1–4 màu → 10 kịch bản: chữ bảng phối + tên 12 mẫu bố cục (thứ tự khớp MAU_BO trong phoi3d.js)
+_TU_PHOI = {
+    "vi": dict(bo="Bỏ", trong="Chưa có màu — bấm một màu ở bảng Màu sơn rồi bấm Thêm vào bảng phối.", co="Màu này đã có trong bảng phối.",
+               du4="Bảng phối đã đủ 4 màu.", mot="Chỉ 1 màu: các kịch bản khác nhau ở màu xi chi tiết inox.",
+               mb="Thân nổi, khung tối|Mặt trước nhấn màu|Thân đồng bộ cyclone|Khay làm nguội nhấn|Một khối, chi tiết nhấn|Hai tầng trên dưới|"
+                  "Phễu và khay nhấn|Tủ điện nổi bật|Khung nổi bật|Mặt trước riêng màu|Bốn màu cân bằng|Cyclone nổi bật"),
+    "en": dict(bo="Remove", trong="No colours yet — pick a colour under Paint colour, then click Add to palette.", co="This colour is already in the palette.",
+               du4="The palette already has 4 colours.", mot="Only 1 colour: the schemes differ in the finish of the stainless parts.",
+               mb="Bold body, dark frame|Accented front|Body matches cyclone|Accented cooling tray|Monochrome with accents|Two-tone upper and lower|"
+                  "Accented hopper and tray|Featured control cabinet|Featured frame|Separate front colour|Balanced four colours|Featured cyclone"),
+    "fr": dict(bo="Retirer", trong="Aucune couleur — choisissez une couleur dans Couleur de peinture, puis cliquez sur Ajouter à la palette.",
+               co="Cette couleur est déjà dans la palette.", du4="La palette contient déjà 4 couleurs.",
+               mot="Une seule couleur : les variantes diffèrent par la finition des pièces inox.",
+               mb="Corps affirmé, châssis sombre|Façade accentuée|Corps assorti au cyclone|Bac de refroidissement accentué|Monochrome avec accents|Deux tons haut et bas|"
+                  "Trémie et bac accentués|Armoire électrique en vedette|Châssis en vedette|Façade d'une autre couleur|Quatre couleurs équilibrées|Cyclone en vedette"),
+    "pt": dict(bo="Remover", trong="Ainda sem cores — escolha uma cor em Cor da pintura e clique em Adicionar à paleta.",
+               co="Esta cor já está na paleta.", du4="A paleta já tem 4 cores.",
+               mot="Só 1 cor: os esquemas diferem no acabamento das peças inox.",
+               mb="Corpo em destaque, estrutura escura|Frente em destaque|Corpo igual ao ciclone|Bandeja de arrefecimento em destaque|Monocromático com detalhes|Dois tons em cima e em baixo|"
+                  "Funil e bandeja em destaque|Quadro elétrico em destaque|Estrutura em destaque|Frente com cor própria|Quatro cores equilibradas|Ciclone em destaque"),
+    "es": dict(bo="Quitar", trong="Aún no hay colores: elija un color en Color de pintura y pulse Añadir a la paleta.",
+               co="Este color ya está en la paleta.", du4="La paleta ya tiene 4 colores.",
+               mot="Solo 1 color: los esquemas cambian el acabado de las piezas de inox.",
+               mb="Cuerpo destacado, bastidor oscuro|Frente destacado|Cuerpo a juego con el ciclón|Bandeja de enfriamiento destacada|Monocromo con detalles|Dos tonos arriba y abajo|"
+                  "Tolva y bandeja destacadas|Armario eléctrico destacado|Bastidor destacado|Frente de otro color|Cuatro colores equilibrados|Ciclón destacado"),
+    "ar": dict(bo="إزالة", trong="لا توجد ألوان بعد — اختر لونًا من لون الطلاء ثم انقر إضافة إلى اللوحة.",
+               co="هذا اللون موجود في اللوحة.", du4="اللوحة تضم 4 ألوان بالفعل.",
+               mot="لون واحد فقط: تختلف المخططات في تشطيب القطع الفولاذية.",
+               mb="جسم بارز وهيكل داكن|واجهة مميزة|الجسم بلون السيكلون|صينية تبريد مميزة|لون واحد مع لمسات|لونان علوي وسفلي|"
+                  "قمع وصينية مميزان|خزانة كهرباء بارزة|هيكل بارز|واجهة بلون مستقل|أربعة ألوان متوازنة|سيكلون بارز"),
+}
+
+
 def _tu_mau():
     """Bảng chữ cho JS: từ màu theo khoá _W + tên xi / tên màu OTL lấy từ bản dịch (sua_tay thắng dịch máy)."""
     i18n = HERE / "i18n"
@@ -94,7 +138,8 @@ def _tu_mau():
     for ma, d in _TU_MAU.items():
         bo = {} if ma == "vi" else _json.loads((i18n / f"{ma}.json").read_text(encoding="utf-8")) if (i18n / f"{ma}.json").exists() else {}
         dich = (lambda s: s) if ma == "vi" else (lambda s, bo=bo, ma=ma: (st.get(s) or {}).get(ma) or bo.get(s) or s)
-        tu = {k: v for k, v in d.items() if k != "w"} | _TU_KB[ma]
+        tu = {k: v for k, v in d.items() if k != "w"} | _TU_KB[ma] | {k: v for k, v in _TU_PHOI[ma].items() if k != "mb"}
+        tu["mb"] = _TU_PHOI[ma]["mb"].split("|")
         tu["w"] = dict(zip(_W, d["w"].split("|")))
         tu["xi"] = {x["k"]: dich(x["ten"]) for x in MAU["xi"]}
         tu["otlTen"] = dich(MAU["son"][0]["ten"])
@@ -122,7 +167,9 @@ def _nut(a, nhan, goi_y, bat=None):
 
 def _muc_3d(cfg, kich_thuoc):
     E_ = _html.escape
-    ds = [dict(f=f, n=n, bytes=kich_thuoc[f], v=cfg.get("vung", {}).get(f[:2], 1)) for f, n, _ in cfg["cum"]]
+    cum_ct = {c: i for i, (_, _, cs) in enumerate(cfg.get("chi_tiet", [])) for c in cs}
+    ds = [dict(f=f, n=n, bytes=kich_thuoc[f], v=cfg.get("vung", {}).get(f[:2], 1), c=cum_ct.get(f[:2], 0),
+               **({"t": 1} if f[:2] in cfg.get("trong", ()) else {})) for f, n, _ in cfg["cum"]]
     tong = sum(kich_thuoc.values()) / 1e6
     # 06/12 Thành: "chỉ đơn giản là render xem màu máy" → bỏ cây mô hình, mở tủ, đo, tách rời, kiểu hiển thị
     p = cfg["thu_muc"]
@@ -142,12 +189,16 @@ def _muc_3d(cfg, kich_thuoc):
     xi = "".join(f'<button type="button" data-k="{x["k"]}" aria-pressed="{str(i == 0).lower()}" title="{E_(x["ten"])}" '
                  f'aria-label="Màu xi {E_(x["ten"])}"><i style="background:{x["hex"]}"></i></button>' for i, x in enumerate(MAU["xi"]))
     so = "".join(f'<button type="button" data-so="{n}" aria-pressed="{str(n == 1).lower()}">{n} màu</button>' for n in (1, 2, 3))
+    so += '<button type="button" data-so="4" aria-pressed="false">Từng chi tiết</button>' if cfg.get("chi_tiet") else ""
     vung = ('<button type="button" data-v="0" aria-pressed="true"><i></i><span class="v2">Thân và khung</span><span class="v3">Thân máy</span></button>'
             '<button type="button" data-v="1" aria-pressed="false"><i></i><span>Mặt trước và phễu</span></button>'
             '<button type="button" data-v="2" aria-pressed="false"><i></i><span>Khung, cyclone, tủ điện</span></button>')
+    ctiet = "".join(f'<button type="button" data-c="{i}" aria-pressed="{str(i == 0).lower()}"><i></i><span>{E_(t)}</span></button>'
+                    for i, (_, t, _) in enumerate(cfg.get("chi_tiet", [])))
     mau = f'''<div class="x3d-mau">
 <div class="x3d-khoi x3d-phoi"><div class="x3d-hang"><b>Phối màu</b><div class="x3d-so" role="group" aria-label="Số màu sơn">{so}</div></div>
-<div class="x3d-vung" role="group" aria-label="Vùng đang chọn màu" hidden>{vung}</div></div>
+<div class="x3d-vung" role="group" aria-label="Vùng đang chọn màu" hidden>{vung}</div>
+<div class="x3d-ctiet" role="group" aria-label="Chi tiết đang chọn màu" hidden>{ctiet}</div></div>
 <div class="x3d-khoi"><div class="x3d-hang"><b>Màu sơn</b><span class="x3d-ten" data-ten="son" aria-live="polite">{E_(s0["ten"])}</span></div>
 <div class="x3d-loc"><div class="x3d-tabs" role="tablist" aria-label="Nhóm màu sơn">{tabs}</div>
 <label class="x3d-tim"><span class="sr">Tìm mã màu</span><input type="search" inputmode="search" autocomplete="off" placeholder="Tìm mã, vd M9668A"></label></div>
@@ -161,7 +212,10 @@ def _muc_3d(cfg, kich_thuoc):
         f'<figure data-goc="{k}"><button type="button" aria-label="Xem lớn: {E_(c)}">'
         f'<img src="{p}lop/{k}__mac-dinh_800.webp" alt="{E_(cfg["ten"])}, {E_(c).lower()} — ảnh render Blender" width="800" height="450" loading="lazy" decoding="async">'
         f'<canvas width="800" height="450" hidden></canvas></button><figcaption>{E_(c)}</figcaption></figure>' for k, c in MAU["goc_anh"])
-    mau_js = {"son": MAU["son"], "xi": [{k: x[k] for k in ("k", "ten", "c", "r", "lop")} for x in MAU["xi"]], "tu": _tu_mau()}
+    mau_js = {"son": MAU["son"], "xi": [{k: x[k] for k in ("k", "ten", "c", "r", "lop")} for x in MAU["xi"]], "tu": _tu_mau(),
+              # tên chi tiết tiếng Việt cho phiếu PDF (đội kỹ thuật); nút trên trang lấy chữ đã dịch
+              # a = diện tích nhìn thấy (tỉ lệ, đo từ lớp ảnh render 3 góc) để tự phối theo 60-30-10
+              "ct": [dict(k=k, ten=t, v=cfg["vung"][cs[0]], a=cfg.get("dien_tich", {}).get(k, 1)) for k, t, cs in cfg.get("chi_tiet", [])]}
     bar = "".join([
         _nut("home", "Trang chủ", "Về góc nhìn ban đầu (H)"),
         _nut("fit", "Vừa khung", "Thu phóng vừa khung (F)"),
@@ -186,8 +240,9 @@ def _muc_3d(cfg, kich_thuoc):
 <div class="x3d-shots">{shots}</div>
 <p class="x3d-shots-ten" aria-live="polite">Ảnh render Blender Cycles · sơn đen nhám OTL (màu máy thật) · inox xước HL (như máy thật)</p>
 <div class="x3d-kb"><div class="x3d-kb-dau"><div><h3>Kịch bản phối màu</h3>
-<p>Chọn 2 hoặc 3 màu sơn ở mục Phối màu và màu xi, rồi bấm tạo: các màu đó được tự phối lên thân máy, mặt trước, khung thành 6 kịch bản, mỗi kịch bản có ảnh render. Bấm một kịch bản để xem đủ các góc; chốt thì xuất phiếu PDF cho đội kỹ thuật.</p></div>
-<div class="x3d-kb-nut"><button type="button" class="x3d-kb-tao">Tạo kịch bản từ màu đã chọn</button><button type="button" class="x3d-kb-pdf">Chốt và xuất phiếu PDF</button></div></div>
+<p>Chọn từ 1 đến 4 màu: bấm một màu ở bảng Màu sơn rồi bấm Thêm vào bảng phối. Hệ thống tự phối các màu đó lên 11 chi tiết ngoại quan thành 10 kịch bản đẹp nhất, mỗi kịch bản có ảnh render. Bấm một kịch bản để xem đủ các góc và chỉnh tiếp từng chi tiết; chốt thì xuất phiếu PDF cho đội kỹ thuật.</p></div>
+<div class="x3d-kb-nut"><button type="button" class="x3d-kb-tao">Tạo 10 kịch bản</button><button type="button" class="x3d-kb-pdf">Chốt và xuất phiếu PDF</button></div></div>
+<div class="x3d-kb-bang"><b>Bảng phối</b><div class="x3d-kb-chip" aria-live="polite"></div><button type="button" class="x3d-kb-them">Thêm vào bảng phối</button></div>
 <p class="x3d-kb-tb" aria-live="polite" hidden></p><div class="x3d-kb-luoi" hidden></div></div>
 <p class="x3d-note">Màu sơn lấy theo bảng màu sơn tĩnh điện TNP &amp; HD, đo từ ảnh chụp tấm mẫu nên chỉ gần đúng — đối chiếu tấm mẫu thật trước khi chốt. Mô hình và ảnh minh hoạ {E_(cfg["ten"])} bản một tủ điện; cấu hình, màu sơn và kích thước thực tế theo hợp đồng.</p>
 <dialog class="x3d-lb" aria-label="Ảnh render cỡ lớn"><div class="x3d-lb-khung"><canvas width="1920" height="1080"></canvas><p class="x3d-lb-cho">Đang dựng ảnh…</p></div>
